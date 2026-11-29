@@ -121,6 +121,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .wv .wm{position:absolute;top:-16px;right:-12px;font-size:22px;filter:drop-shadow(0 0 6px rgba(255,191,31,.9))}
 .wbig{display:grid;place-items:center;width:120px;height:120px;margin:0 auto 18px;border-radius:26px;font:84px/1 Lalezar,Naskh;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
 @media (max-width:380px){.wv .ar{font-size:12px}}
+.shot{margin-top:14px;padding:14px;border-radius:var(--r2);background:#fff7d6;box-shadow:inset 0 0 0 2px #ffe08a;text-align:center;font:900 17px/1.4 Nunito;color:#7a5200}
 </style></head><body><div class="app" id="app"></div>
 <script>
 /*DATA*/
@@ -159,6 +160,7 @@ function build(){
  pick(okB,P.build??2).forEach(i=>Q.push({t:'build',i}));
  pick(okG,P.gap??2).forEach(i=>{const ws=toks(i).map(clean);const cand=ws.map((w,j)=>j).filter(j=>ws[j].length>2);Q.push({t:'gap',i,j:cand[Math.random()*cand.length|0]??0})});
  pick(LINES,P.ld??2).forEach(i=>Q.push({t:'ld',i}));
+ if(P.ru){pick(PW.filter(k=>W[k].ru),P.ru.lru||0).forEach(k=>Q.push({t:'lru',k}));pick(PW.filter(k=>W[k].ru),P.ru.rul||0).forEach(k=>Q.push({t:'rul',k}))}
  if(D.wk&&P.wk){const n=P.wk,r=()=>Math.random()*7|0;for(let j=0;j<(n.find||0);j++)Q.push({t:'wfind',d:r()});for(let j=0;j<(n.gap||0);j++)Q.push({t:'wgap',d:r()});
   pick([1,2,3,4,5,6],n.num||0).forEach(d=>Q.push({t:'wnum',d}));pick([0,1,2,3,4,5,6],n.night||0).forEach(d=>Q.push({t:'wnight',d}))}
  (P.prev?pick((PV||[]).map(w=>w.k),P.prev):[]).forEach(k=>Q.push({t:Math.random()<.5?'lp':'rp',k,prev:1}));
@@ -248,6 +250,15 @@ const R={
   const oth=pick(D.dialog.map((_,i)=>i).filter(i=>i!==q.i&&clean(D.dialog[i][1])!==clean(D.dialog[q.i][1])),2);
   const opts=shuffle([q.i,...oth]).map(i=>({i,el:h(`<button class="o ar one" style="font-size:25px">${D.dialog[i][1]}</button>`)}));const g=h('<div class="opts"></div>');opts.forEach(o=>g.append(o.el));b.append(g);
   choose(b,opts,o=>o.i===q.i,ok=>mark(ok,null,ok?'':D.dialog[q.i][1]));setTimeout(()=>p.click(),350)},
+ // ----- перевод (P.ru): слушай → русское значение, русское → арабское слово -----
+ lru(q){const b=frame('Послушай. Что это значит?');const p=plBtn(W[q.k].aud);b.append(p);
+  const ks=shuffle([q.k,...others(q.k,3,PW.length>=4?PW:null).filter(k=>W[k].ru&&W[k].ru!==W[q.k].ru)]).slice(0,4);if(!ks.includes(q.k))ks[0]=q.k;
+  const g=h('<div class="opts"></div>');const opts=shuffle(ks).map(k=>({k,el:h(`<button class="o">${W[k].ru}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>mark(ok,q.k,W[q.k].w+' — '+W[q.k].ru));setTimeout(()=>p.click(),350)},
+ rul(q){const b=frame('Как это по-арабски?');b.append(h(`<div class="big" style="font:900 34px/1.3 Nunito;color:var(--g4)">${W[q.k].ru}</div>`));
+  const ks=shuffle([q.k,...others(q.k,3,PW.length>=4?PW:null)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(k=>({k,el:h(`<button class="o ar">${W[k].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>{mark(ok,q.k,W[q.k].w+' — '+W[q.k].ru);play(W[q.k].aud)})},
  // ----- «Поезд недели» (D.wk): найди вагон, какой пропал, какой по счёту, чей это вечер -----
  wfind(q){const b=frame('Послушай и найди вагон');const p=plBtn(W[D.wk.days[q.d]].aud,1);b.append(h('<div style="display:flex;justify-content:center;margin-bottom:14px"></div>'));b.lastChild.append(p);
   const t=mini();b.append(t.el);let done=false;t.w.forEach((w,i)=>w.onclick=()=>{if(done)return;done=true;const ok=i===q.d;w.classList.add(ok?'ok':'bad');if(!ok)t.w[q.d].classList.add('ok');mark(ok,D.wk.days[q.d],dayLine(q.d));play(W[D.wk.days[q.d]].aud)});setTimeout(()=>p.click(),350)},
@@ -273,9 +284,10 @@ function finish(){const sc=Object.values(first).filter(Boolean).length,n=QS.leng
   <div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'':'off'}">⭐</span>`).join('')}</div></div>
   <div class="card"><div class="who">${nm} · урок ${+D.num} · часть ${P.i} · ${dt}</div>
   ${ew.length||el.length?`<div class="rep"><p>Повтори эти слова:</p><div class="rw">${ew.map(w=>`<span class="ar">${w}</span>`).join('')}</div>${el.length?`<p style="margin-top:10px">И фразы:</p><div class="rw">${el.map(w=>`<span class="ar" style="font-size:21px">${w}</span>`).join('')}</div>`:''}</div>`:'<div class="rep"><p>Всё верно с первого раза! 🌟</p></div>'}
-  <button class="btn grn" id="wa">📲 Отправить учителю</button><button class="link" id="again">↺ Пройти ещё раз</button></div>`;
- const txt=`Домашка «${D.ru}», урок ${+D.num}, часть ${P.i} (${P.t}).\nИмя: ${nm}\nВерно с первого раза: ${sc} из ${n} ${'⭐'.repeat(st)}${ew.length?`\nОшибки: ${ew.join('، ')}`:''}${el.length?`\nФразы: ${el.length}`:''}`;
- $('#wa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(txt)};$('#again').onclick=start;
+  <div class="shot">📸 Сделай скриншот этого экрана<br>и отправь его учителю</div><button class="link" id="again">↺ Пройти ещё раз</button></div>`;
+// (текст для учителя не нужен: ребёнок присылает скриншот итога)
+ const _txt=`Домашка «${D.ru}», урок ${+D.num}, часть ${P.i} (${P.t}).\nИмя: ${nm}\nВерно с первого раза: ${sc} из ${n} ${'⭐'.repeat(st)}${ew.length?`\nОшибки: ${ew.join('، ')}`:''}${el.length?`\nФразы: ${el.length}`:''}`;
+ $('#again').onclick=start;
  if(st>=2&&A.ok)play(A.ok)}
 start();
 </script></body></html>

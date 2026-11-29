@@ -881,10 +881,10 @@ return Object.assign(L8,{NOTES:NOTES8});
 // ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l8-N.html) ----------
 // Прежняя домашка HW (docs/hw/l8-*.html) остаётся для старого сайта; «Учителю» и главная «живой книги» дают ссылки на DZ.
 LESSONS[8].DZ=[
- // wk — вопросы «Поезда недели»: find (слушай → вагон), gap (какой вагон пропал), num (цифра → день), night (لَيْلَةَ X — вечер какого дня)
- {t:'Дни недели · стр. 73',words:['sabt','ahad','ithnayn','thulatha','arbia','khamis','jumua'],per:1,match:2,wk:{find:3,gap:3,num:3,night:2},build:1,gap:1,ld:2,prev:1},
- {t:'Навещаем родных · стр. 73–77',words:['yazur','khala','layla','wasat','usbu'],per:2,match:2,wk:{find:1,gap:1,num:1,night:3},build:2,gap:2,ld:2,prev:1},
- {t:'Весь урок · стр. 73–82',per:1,match:2,wk:{find:1,gap:1,num:1,night:1},build:2,gap:2,ld:2,prev:1}];
+ // решение Джо 29.11: дни недели связываем с переводом (ru: lru — слушай → перевод, rul — перевод → арабское слово); «Поезд недели» убран
+ {t:'Дни недели · стр. 73',words:['sabt','ahad','ithnayn','thulatha','arbia','khamis','jumua'],per:1,ru:{lru:7,rul:7},match:1,build:1,gap:1,ld:1},
+ {t:'Навещаем родных · стр. 73–77',words:['yazur','khala','layla','wasat','usbu'],per:2,ru:{lru:5,rul:5},match:1,build:1,gap:1,ld:1,prev:1},
+ {t:'Весь урок · стр. 73–82',per:1,ru:{lru:4,rul:4},match:1,build:1,gap:1,ld:1,prev:1}];
 
 // ---------- «Поезд недели» и «Неделя Мухаммада» (живая книга стр. ٧٣ и домашка) ----------
 // Опора для каждого дня — то, что дети уже знают: числа ١–٥ из книги 1 (الْأَحَد ← وَاحِد/أَحَد …), 🕌 у الْجُمُعَة.
@@ -945,7 +945,7 @@ return {
   'غِنَى تَأْخُذُ وَرَقَةً كَبِيرَةً.':'Гина берёт большой лист.'},
  // развороты: half = половина разворота (одна страница книги или её часть); на телефоне — страница целиком
  spreads:[
-  {halves:[{p:'٧٣',ex:['dialog','u8week']},{p:'٧٣',ex:['words','u8train']}],note:'dialog'},
+  {halves:[{p:'٧٣',ex:['dialog']},{p:'٧٣',ex:['words']}],note:'dialog'},
   {halves:[{p:'٧٤',ex:['tree','sil']},{p:'٧٥',ex:['x3','x4','x5']}]},
   {halves:[{p:'٧٦',ex:['pic76','p1']},{p:'٧٧',ex:['p2','p3','p4']}]},
   {halves:[{p:'٧٨',ex:['snake']},{p:'٧٩',ex:['x9']}]},

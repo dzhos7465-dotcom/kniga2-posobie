@@ -45,7 +45,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     n = int(re.search(r'urok(\d+)$', d).group(1))
     if not os.path.exists(f'{d}/data.js'): continue
     js = "const LESSONS={};" + book + open(f'{d}/data.js', encoding='utf-8').read() + \
-         f"const L=LESSONS[{n}];console.log(JSON.stringify({{dz:L.DZ||null,meta:L.meta,words:L.words.map(w=>({{k:w.k,w:w.w}})),dialog:L.dialog,wk:L.WEEK||null}}))"
+         f"const L=LESSONS[{n}];console.log(JSON.stringify({{dz:L.DZ||null,meta:L.meta,words:L.words.map(w=>({{k:w.k,w:w.w,ru:w.ru}})),dialog:L.dialog,wk:L.WEEK||null}}))"
     WL[n] = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
 for n, L in WL.items():
     if not L['dz']: continue

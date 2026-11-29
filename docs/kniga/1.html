@@ -613,6 +613,25 @@ body.tch #tchip{display:block}
 .u8-tray div.u8-ok .u8-face{box-shadow:0 0 0 3px var(--ok)}
 @media (max-width:820px){.u8-wag{height:112px}.u8-wag .u8-d{font-size:13px}.u8-wag .u8-n{width:28px;height:28px;font-size:18px}.u8-wag .u8-r{display:none}.u8-loco{width:34px}
  .u8-col .u8-h{font-size:11px}.u8-cell{height:52px}.u8-face{width:32px;height:32px;border-width:2px}.u8-wag .ru{font-size:9px}}
+/* ---------- урок 4: игра «تَكَلَّمْ عَمَّا تَرَى» (стр. ٤٠) ---------- */
+.u4-game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.u4-board{border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);background:#fff}
+.u4-board img{width:100%;display:block}
+.u4-side{display:flex;flex-direction:column;gap:14px}
+.u4-teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u4-team{padding:12px;border-radius:var(--r2);background:linear-gradient(180deg,#fff,#f7f1e2);box-shadow:var(--sh);text-align:center;transition:box-shadow .25s}
+.u4-team.on{box-shadow:0 0 0 3px var(--gold,#f0b429),0 0 22px rgba(240,180,41,.45)}
+.u4-team b{display:block;font:30px/1.2 var(--fh,inherit)}
+.u4-team span{font-size:14px;color:var(--mute)}
+.u4-die{display:grid;place-items:center;height:120px;border-radius:var(--r2);background:linear-gradient(180deg,#fffaf0,#f3e7c7);box-shadow:var(--sh);font:72px/1 var(--fh,inherit);color:#7a5200}
+.u4-die.roll{animation:u4r .5s}
+@keyframes u4r{0%{transform:rotate(0) scale(.8)}60%{transform:rotate(14deg) scale(1.1)}100%{transform:none}}
+.u4-path{display:flex;flex-wrap:wrap;gap:8px;direction:rtl}
+.u4-cell{position:relative;min-width:54px;padding:8px 10px;border-radius:12px;background:#fff;box-shadow:var(--sh);font-size:19px;text-align:center}
+.u4-cell .u4-i{position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:#efe6cf;font:12px/20px inherit;color:#7a5200}
+.u4-cell.t1{box-shadow:0 0 0 3px #2f80d1}.u4-cell.t2{box-shadow:0 0 0 3px #e8794a}.u4-cell.t1.t2{box-shadow:0 0 0 3px #2f80d1,0 0 0 6px #e8794a}
+.u4-now{padding:14px;border-radius:var(--r2);background:#fff;box-shadow:var(--sh);text-align:center;font-size:26px;min-height:64px}
+@media (max-width:760px){.u4-game{grid-template-columns:1fr}.u4-die{height:96px;font-size:58px}}
 </style>
 </head>
 <body>
@@ -1289,6 +1308,21 @@ R.u8week=(box)=>{const W=D.WEEK,V=W.visits;let step=0,need=new Set();
  return [{t:'▶ Вопрос и ответ',gold:1,fn:()=>$('.pl',who)?.click()},
   {t:'👁 Показать',teach:1,fn:()=>{if(step>=V.length)return;need.forEach(k=>cells[k].append(h(`<img class="u8-face" src="${A(V[step].img)}" alt="">`)));need.clear();step++;show()}},
   {t:'↺ Заново',fn:()=>rerender()}]};
+// ---------- урок 4: игра по клеткам (стр. ٤٠). D.GAME {img, max, cells} ----------
+R.u4game=(box)=>{const G=D.GAME;const N=G.cells.length;let pos=[0,0],prev=[0,0],turn=0;
+ const w=h(`<div class="u4-game"><div class="u4-board"><img src="${A(G.img)}" alt="Игра: дорожка от البداية до النهاية"></div><div class="u4-side">
+  <div class="u4-teams"><div class="u4-team"><b class="ar">فَرِيقٌ ١</b><span></span></div><div class="u4-team"><b class="ar">فَرِيقٌ ٢</b><span></span></div></div>
+  <div class="u4-die">🎲</div><div class="u4-now"></div><div class="u4-path"></div></div></div>`);box.append(w);
+ const die=$('.u4-die',w),now=$('.u4-now',w),path=$('.u4-path',w),tm=[...w.querySelectorAll('.u4-team')];
+ const cells=G.cells.map((c,i)=>{const e=h(`<div class="u4-cell ar"><span class="u4-i">${an(i+1)}</span>${c}</div>`);path.append(e);return e});
+ const fin=h('<div class="u4-cell ar">🏁 النِّهَايَةُ</div>');path.append(fin);
+ const draw=()=>{tm.forEach((t,j)=>{t.classList.toggle('on',j===turn);$('span',t).textContent=pos[j]?(pos[j]>N?'финиш!':'клетка '+pos[j]):'старт'});
+  [...cells,fin].forEach((c,i)=>{c.classList.toggle('t1',pos[0]===i+1||(i===N&&pos[0]>N));c.classList.toggle('t2',pos[1]===i+1||(i===N&&pos[1]>N))});
+  const p=pos[turn];now.innerHTML=p&&p<=N?G.cells[p-1]:(p>N?'🏆':'')};
+ const roll=()=>{if(pos[turn]>N)return;const k=1+Math.random()*G.max|0;die.textContent=an(k);die.classList.remove('roll');void die.offsetWidth;die.classList.add('roll');
+  prev[turn]=pos[turn];pos[turn]=Math.min(N+1,pos[turn]+k);draw()};
+ draw();
+ return [{t:'🎲 Тянуть номер',gold:1,fn:roll},{t:'✓ Ответили',fn:()=>{turn=1-turn;draw()}},{t:'✕ Назад',fn:()=>{pos[turn]=prev[turn];turn=1-turn;draw()}},{t:'↺ Заново',fn:()=>rerender()}]};
 
 // ---------- навигация ----------
 const SP=K.spreads,PAGES=[...new Set(SP.flatMap(s=>s.halves.map(x=>x.p)))];

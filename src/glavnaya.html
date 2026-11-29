@@ -173,7 +173,8 @@ function render(){document.body.classList.toggle('kid',!teacher);document.body.c
 function openOv(h){$('#win').innerHTML='<button class="x" title="Закрыть">✕</button>'+h;$('#ov').classList.add('show');$('#win .x').onclick=closeOv}
 function closeOv(){$('#ov').classList.remove('show')}
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeOv()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-function hwRows(n){return (HWP[n]||[]).map((t,i)=>`<div class="hwl"><a href="../hw/l${n}-${i+1}.html" target="_blank">Урок ${n} · часть ${i+1}<small>${t}</small></a><button class="cp" data-u="../hw/l${n}-${i+1}.html">Копировать</button></div>`).join('')}
+// домашка нового вида (LESSONS[N].DZ) лежит в dz/, прежняя — в ../hw/
+function hwRows(n){const u=i=>((typeof DZN!=='undefined'&&DZN.includes(+n))?'dz':'../hw')+`/l${n}-${i+1}.html`;return (HWP[n]||[]).map((t,i)=>`<div class="hwl"><a href="${u(i)}" target="_blank">Урок ${n} · часть ${i+1}<small>${t}</small></a><button class="cp" data-u="${u(i)}">Копировать</button></div>`).join('')}
 function bindCopy(){$$('#win [data-u]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(new URL(b.dataset.u,location.href).href);b.textContent='Скопировано ✓'})}
 function hwWin(n){openOv(`<h3>🔗 Домашка · урок ${n}</h3><p class="n">Ссылки для детей, по частям урока.</p>${hwRows(n)}`);bindCopy()}
 $('#hwb').onclick=()=>{openOv('<h3>🔗 Домашки по урокам</h3>'+Object.keys(HWP).map(n=>`<h4>Урок ${n}</h4>${hwRows(n)}`).join(''));bindCopy()};

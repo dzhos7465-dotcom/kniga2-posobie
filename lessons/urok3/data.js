@@ -115,3 +115,9 @@ return {
   letters:'<h4>Чтение и письмо</h4><div class="n">Стр. 28: карточки с записью (<span class="ar">سَيَّارَة، حَقِيبَة، قَلَم</span> — книга 1), «такое же слово», «лишняя фраза». Стр. 29: письмо по образцу в тетради.</div>',
   activity:'<h4>نَشَاط</h4><div class="n">Выбрать букву в таблице и найти её во всех шариках. Пример книги: <span class="ar">ص</span> — 5 раз.</div>'}
 };})();
+
+// ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l3-N.html) ----------
+LESSONS[3].DZ=[
+ {t:'Первая — седьмая · стр. 21',words:['ula','thaniya','thalitha','rabia','khamisa','sadisa','sabia'],per:2,build:2,gap:2,ld:3,prev:2},
+ {t:'Восьмая — десятая и другие слова · стр. 21',words:['thamina','tasia','ashira','ukht','yaskut','mubarak','lan'],per:2,build:2,gap:2,ld:3,prev:2},
+ {t:'Весь урок · стр. 21–30',per:1,match:2,build:2,gap:2,ld:3,prev:2}];

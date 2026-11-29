@@ -35,8 +35,45 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
             f'const N={n},ASSET=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';']
     open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(src.replace('/*DATA*/', '\n'.join(data)))
     print(f'docs/kniga/{n}.html')
+# ---------- домашка «живой книги»: LESSONS[N].DZ -> docs/kniga/dz/lN-i.html (src/domashka.html) ----------
+# Превью ссылок: node tools/make_dz_previews.js -> docs/kniga/dz/lN-i.jpg (запускать до этой сборки).
+SITE = 'https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/dz/'
+dzsrc = open(f'{root}/src/domashka.html', encoding='utf-8').read()
+os.makedirs(f'{root}/docs/kniga/dz', exist_ok=True)
+DZP, WL = {}, {}
+for d in sorted(glob.glob(f'{root}/lessons/urok*')):
+    n = int(re.search(r'urok(\d+)$', d).group(1))
+    if not os.path.exists(f'{d}/data.js'): continue
+    js = "const LESSONS={};" + book + open(f'{d}/data.js', encoding='utf-8').read() + \
+         f"const L=LESSONS[{n}];console.log(JSON.stringify({{dz:L.DZ||null,meta:L.meta,words:L.words.map(w=>({{k:w.k,w:w.w}})),dialog:L.dialog}}))"
+    WL[n] = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+for n, L in WL.items():
+    if not L['dz']: continue
+    d = f'{root}/lessons/urok{n}'
+    A = {k: '../' + v for k, v in assets(d, n).items()}
+    PV = []
+    if n - 1 in WL:
+        pa = {k: '../' + v for k, v in assets(f'{root}/lessons/urok{n-1}', n - 1).items()}
+        PV = [{'k': 'p_' + w['k'], 'w': w['w'], 'img': pa['w_' + w['k']], 'aud': pa['a_' + w['k']]} for w in WL[n - 1]['words'] if 'w_' + w['k'] in pa and 'a_' + w['k'] in pa]
+    D = {'n': L['meta']['n'], 'num': n, 't': L['meta']['t'], 'ru': L['meta']['t'], 'words': L['words'], 'dialog': L['dialog']}
+    DZP[n] = [p['t'] for p in L['dz']]
+    for i, P in enumerate(L['dz'], 1):
+        P = dict(P, i=i)
+        name = f'l{n}-{i}'
+        jpg = f'{root}/docs/kniga/dz/{name}.jpg'
+        v = hashlib.md5(open(jpg, 'rb').read()).hexdigest()[:8] if os.path.exists(jpg) else '0'
+        title = f'Домашка · урок {n} · часть {i}'
+        meta = (f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{P["t"]}">\n'
+                f'<meta property="og:type" content="website">\n<meta property="og:url" content="{SITE}{name}.html">\n'
+                f'<meta property="og:image" content="{SITE}{name}.jpg?v={v}">\n<meta property="og:image:width" content="1200">\n'
+                f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
+        data = 'const D=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ',P=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')) + \
+               ',A=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ',PV=' + json.dumps(PV, ensure_ascii=False, separators=(',', ':')) + ';'
+        open(f'{root}/docs/kniga/dz/{name}.html', 'w', encoding='utf-8').write(
+            dzsrc.replace('/*TITLE*/', title).replace('/*META*/', meta).replace('/*DATA*/', data))
+    print(f'docs/kniga/dz/l{n}-*.html', len(L['dz']))
 g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
 J = lambda o: json.dumps({str(k): v for k, v in o.items()}, ensure_ascii=False, separators=(',', ':'))
-g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J(HWP)};')
+g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))};')
 open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8').write(g)
 print('docs/kniga/index.html', list(KN), list(SCENE), list(HWP))

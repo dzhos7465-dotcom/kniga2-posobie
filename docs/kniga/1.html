@@ -746,6 +746,12 @@ LESSONS[1]={
   activity:'<h4>نَشَاط</h4><div class="n">От паломника (12) к Каабе (100), каждый раз +2, только соседние клетки. Дети называют числа по-арабски: <span class="ar">اثْنَا عَشَرَ…</span> — можно по-русски, если числа больше 10 ещё не пройдены.</div>'}
 };
 
+// ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l1-N.html) ----------
+// per — сколько отдельных вопросов на слово; match — раундов «соедини» (по 4 пары); build/gap/ld — фразы диалога; prev — слова прошлого урока. Итого ≤ 25.
+LESSONS[1].DZ=[
+ {t:'Слова и диалог · стр. 1',per:2,build:2,gap:2,ld:3},
+ {t:'Весь урок · стр. 1–10',per:1,match:4,build:4,gap:4,ld:5}];
+
 // ================= «Живая книга» · урок 1 · раскладка по страницам книги =================
 // Тексты, картинки и звук — из LESSONS[1] (data.js). Здесь порядок как в книге, заголовки заданий,
 // переводы фраз для кнопки «Ру» и заметки учителю. Новые задания урока — функции шаблона с префиксом u1.
@@ -1255,7 +1261,7 @@ $('#zak').onclick=()=>{let pool=wordsIn($('#book'));if(pool.length<4)pool=D.word
 const NOTEKEY=K.NOTEKEY||[['dialog','words'],['tree','listen'],['pairs'],['sounds','listen'],['read','letters'],['activity']];
 $('#tch').onclick=()=>{const ks=NOTEKEY[spreadOf(cur)]||[];
  openOv('<h3>📖 Учителю · страницы '+viewPages().map(p=>p.replace(/[٠-٩]/g,d=>DIG.indexOf(d))).join('–')+'</h3>'+ks.map(k=>D.NOTES[k]||'').join('')+
- `<h4>Домашка (ссылки для детей)</h4>${(D.HW||[]).length?'':'<div class="n">Домашки к этому уроку пока нет.</div>'}${(D.HW||[]).map((p,i)=>`<div class="hwl"><a href="../hw/l${N}-${i+1}.html" target="_blank">Часть ${i+1}<small>${p.t}</small></a><button class="chip" data-u="hw/l${N}-${i+1}.html">Копировать</button></div>`).join('')}`);
+ `<h4>Домашка (ссылки для детей)</h4>${(D.DZ||D.HW||[]).length?'':'<div class="n">Домашки к этому уроку пока нет.</div>'}${(D.DZ||D.HW||[]).map((p,i)=>`<div class="hwl"><a href="${D.DZ?'dz':'../hw'}/l${N}-${i+1}.html" target="_blank">Часть ${i+1}<small>${p.t}</small></a><button class="chip" data-u="${D.DZ?'kniga/dz':'hw'}/l${N}-${i+1}.html">Копировать</button></div>`).join('')}`);
  $$('#win [data-u]').forEach(b=>b.onclick=()=>{const u=new URL('../'+b.dataset.u,location.href).href;navigator.clipboard?.writeText(u);b.textContent='Скопировано ✓'})};
 // ---------- вход учителя: долгое нажатие на номер урока ----------
 function longPress(el){let t=null,fired=false;

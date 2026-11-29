@@ -1324,7 +1324,7 @@ $('#zak').onclick=()=>{let pool=wordsIn($('#book'));if(pool.length<4)pool=D.word
 const NOTEKEY=K.NOTEKEY||[['dialog','words'],['tree','listen'],['pairs'],['sounds','listen'],['read','letters'],['activity']];
 $('#tch').onclick=()=>{const ks=NOTEKEY[spreadOf(cur)]||[];
  openOv('<h3>📖 Учителю · страницы '+viewPages().map(p=>p.replace(/[٠-٩]/g,d=>DIG.indexOf(d))).join('–')+'</h3>'+ks.map(k=>D.NOTES[k]||'').join('')+
- `<h4>Домашка (ссылки для детей)</h4>${(D.HW||[]).length?'':'<div class="n">Домашки к этому уроку пока нет.</div>'}${(D.HW||[]).map((p,i)=>`<div class="hwl"><a href="../hw/l${N}-${i+1}.html" target="_blank">Часть ${i+1}<small>${p.t}</small></a><button class="chip" data-u="hw/l${N}-${i+1}.html">Копировать</button></div>`).join('')}`);
+ `<h4>Домашка (ссылки для детей)</h4>${(D.DZ||D.HW||[]).length?'':'<div class="n">Домашки к этому уроку пока нет.</div>'}${(D.DZ||D.HW||[]).map((p,i)=>`<div class="hwl"><a href="${D.DZ?'dz':'../hw'}/l${N}-${i+1}.html" target="_blank">Часть ${i+1}<small>${p.t}</small></a><button class="chip" data-u="${D.DZ?'kniga/dz':'hw'}/l${N}-${i+1}.html">Копировать</button></div>`).join('')}`);
  $$('#win [data-u]').forEach(b=>b.onclick=()=>{const u=new URL('../'+b.dataset.u,location.href).href;navigator.clipboard?.writeText(u);b.textContent='Скопировано ✓'})};
 // ---------- вход учителя: долгое нажатие на номер урока ----------
 function longPress(el){let t=null,fired=false;

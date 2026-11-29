@@ -100,3 +100,9 @@ return {
   letters:'<h4>Буквы</h4><div class="n">Стр. 18: названия 28 букв (запись). Стр. 19: лишнее слово различается одной огласовкой или буквой (<span class="ar">مُعَلِّمَة، حَالُكِ</span> в уроке не звучат — только узнать).</div>',
   activity:'<h4>نَشَاط · нашид «الْوُضُوءُ»</h4><div class="n">Записи нашида в материалах издателя нет. Читайте сами или пришлите запись — добавим.</div>'}
 };})();
+
+// ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l2-N.html) ----------
+LESSONS[2].DZ=[
+ {t:'Первый — седьмой · стр. 11',words:['awwal','thani','thalith','rabi','khamis','sadis','sabi'],per:2,build:2,gap:2,ld:3,prev:2},
+ {t:'Восьмой — десятый и другие слова · стр. 11',words:['thamin','tasi','ashir','akhir','marid','nahif','samin'],per:2,build:2,gap:2,ld:3,prev:2},
+ {t:'Весь урок · стр. 11–20',per:1,match:2,build:2,gap:2,ld:3,prev:2}];

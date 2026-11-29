@@ -113,7 +113,6 @@ img{display:block;max-width:100%}
 .ok::before,.bad::before{position:absolute;top:-9px;left:-9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 14px var(--fr);color:#fff;z-index:3;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.2)}
 .ok::before{content:'✓';background:linear-gradient(180deg,#3fcf86,#1f9c5f)}
 .bad::before{content:'✕';background:linear-gradient(180deg,#f2686c,#cf2f35)}
-@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
 /* ---------- дерево ---------- */
 .treew{position:relative;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);background:#fff}
@@ -775,6 +774,17 @@ body.kid .u6-model,body.kid .u6-okb{display:none!important}
  .u6-grid{grid-template-columns:28px repeat(3,1fr);gap:6px;padding:10px}
  .u6-gc{width:30px;height:30px;font-size:16px}.u6-gr{width:28px;height:28px;font-size:16px}
 }
+/* ---------- мягкие звуки и эффекты (вся книга; анимации только после действия ребёнка) ---------- */
+@keyframes shk{0%,100%{transform:none}30%{transform:translateX(-3px)}65%{transform:translateX(2px)}}
+@keyframes fxpop{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes fxring{0%{opacity:.55;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes fxin{from{opacity:.0;transform:translateX(var(--fxd,0))}to{opacity:1;transform:none}}
+.fx-pop{animation:fxpop .45s cubic-bezier(.3,1.4,.5,1)}
+.fx-pop::after{content:'';position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 0 3px rgba(63,207,134,.55),0 0 22px rgba(63,207,134,.45);pointer-events:none;animation:fxring .6s ease-out forwards}
+#book.fx-turn{animation:fxin .32s ease-out}
+#sfx.off{opacity:.55}
+@media (min-width:821px){#sfx{position:fixed;left:18px;bottom:22px;z-index:26}}
+@media (prefers-reduced-motion:reduce){.fx-pop,.fx-pop::after,#book.fx-turn{animation:none}}
 </style>
 </head>
 <body>
@@ -784,6 +794,7 @@ body.kid .u6-model,body.kid .u6-okb{display:none!important}
  <main id="stage"><div id="book"></div></main>
  <footer id="bar">
   <div id="ctx"></div><div class="sp"></div>
+  <button class="bt ar2" id="sfx" title="Звуки нажатий и ответов">🔔</button>
   <button class="bt ar2" id="prev" title="Назад">‹</button>
   <label class="tg"><span>Перевод детям</span><button class="sw" id="ruSw" aria-label="Перевод детям"></button></label>
   <button class="bt bz" id="zak">🎯 Закрепить</button>
@@ -1695,7 +1706,7 @@ function render(){stopAll();const book=$('#book');book.innerHTML='';acts={};acti
 function actBtn(x){if(x.teach&&!teacher)return document.createComment('');const b=h(`<button class="bt${x.gold?' gold':''}">${x.t}</button>`);b.onclick=()=>x.fn(b);return b}
 function setActive(id){if(activeEx===id)return;activeEx=id;const c=$('#ctx');c.innerHTML='';(acts[id]||[]).forEach(x=>c.append(actBtn(x)));drawNote()}
 function rerender(){const y=$$('.pg').map(p=>p.scrollTop);render();$$('.pg').forEach((p,i)=>p.scrollTop=y[i]||0)}
-function go(p){cur=p;LS.set('pg',p);render()}
+function go(p){const d=PAGES.indexOf(p)-PAGES.indexOf(cur);cur=p;LS.set('pg',p);render();if(d)FX.turn(d)}
 try{localStorage.setItem('knLast',N)}catch(e){}
 function step(d){if(isPhone()){const i=PAGES.indexOf(cur)+d;if(PAGES[i]&&isOpen(PAGES[i]))go(PAGES[i])}else{const s=spreadOf(cur)+d;if(SP[s]&&isOpen(SP[s].halves[0].p))go(SP[s].halves[0].p)}}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
@@ -1744,6 +1755,45 @@ function pinWin(){openOv('<h3>Учительская версия</h3><div class
  $('button',box).onclick=go1;inp.onkeydown=e=>{if(e.key==='Enter')go1()};setTimeout(()=>inp.focus(),50)}
 function tchMenu(){openOv('<h3>Учительская версия включена</h3><p class="n">На этом устройстве открыты все страницы и панель учителя.</p><button class="big" id="kidv">Выйти: детский вид</button>');
  $('#kidv').onclick=()=>{try{localStorage.removeItem('knT')}catch(e){}teacher=false;setMode();closeOv();render()}}
+// ---------- мягкие звуки интерфейса: верно, ошибка, нажатие, перелистывание, задание решено ----------
+// Синтез в браузере (без файлов), тихо, без музыки. Выключатель 🔔 внизу, запоминается на устройстве для всей книги.
+const FX=(()=>{let ctx=null,on=true,lastUser=-1e9,lastOk=0,lastBad=0,pend=false;
+ try{on=localStorage.getItem('knSfx')!=='0'}catch(e){}
+ const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ // мягкий «колокольчик»: синус + тихий обертон, плавная атака и затухание
+ function bell(f,t0,dur,vol){const c=ac();if(!c)return;const t=c.currentTime+t0;
+  [[1,1],[2.01,.18],[3,.05]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(m>1?.5:1));o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)})}
+ function boop(){const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+  o.type='triangle';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(205,t+.22);f.type='lowpass';f.frequency.value=900;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.35)}
+ function tick(){const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(620,t+.05);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.028,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.09)}
+ function swish(){const c=ac();if(!c)return;const t=c.currentTime,n=c.sampleRate*.35|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(2200,t);f.frequency.exponentialRampToValueAtTime(500,t+.3);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.32);s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+.35)}
+ const user=()=>performance.now()-lastUser<1500;
+ const api={
+  ok(el){const n=performance.now();if(el&&user()){el.classList.remove('fx-pop');void el.offsetWidth;el.classList.add('fx-pop');setTimeout(()=>el.classList.remove('fx-pop'),650)}
+   pend=false;if(!on||!user()||n-lastOk<150)return;lastOk=n;bell(784,0,.55,.07);bell(1175,.09,.7,.055)},
+  bad(){const n=performance.now();pend=false;if(!on||!user()||n-lastBad<300)return;lastBad=n;boop()},
+  win(){if(!on||!user())return;[784,988,1175,1568].forEach((f,i)=>bell(f,.25+i*.11,.8,.05))},
+  turn(d){const b=document.getElementById('book');if(user()){b.style.setProperty('--fxd',(d>0?-14:14)+'px');b.classList.remove('fx-turn');void b.offsetWidth;b.classList.add('fx-turn')}if(on&&user())swish()},
+  toggle(){on=!on;try{localStorage.setItem('knSfx',on?'1':'0')}catch(e){}return on},get on(){return on}};
+ const mark=()=>{lastUser=performance.now();ac()};
+ document.addEventListener('pointerdown',mark,true);document.addEventListener('keydown',mark,true);
+ // нажатие: тихий щелчок, если за этим нажатием не последовал ✓ / ✕ и это не листание страниц
+ document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button,[role=button],.pick,.wc,.ln .bub');if(!b||b.closest('#prev,#next,.pgb,#sfx'))return;pend=true;setTimeout(()=>{if(pend&&on)tick();pend=false},0)},true);
+ // ✓ / ✕ и «решено» ловятся по классам и счёту «N из N», поэтому работают во всех заданиях всех уроков
+ const obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const el=m.target,old=m.oldValue||'';
+    if(el.classList.contains('ok')&&!/(^|\s)ok(\s|$)/.test(old))api.ok(el);else if(el.classList.contains('bad')&&!/(^|\s)bad(\s|$)/.test(old))api.bad()}
+   else{const sc=(m.target.nodeType===3?m.target.parentNode:m.target);if(sc&&sc.classList&&sc.classList.contains('sc')){const r=sc.textContent.match(/(\d+) из (\d+)/);if(r&&+r[1]>0&&r[1]===r[2])api.win()}}}})
+ obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true,childList:true,characterData:true});
+ // то, что задание само отмечает при отрисовке (пример из книги, «Пройдено»), не звучит
+ api.quiet=fn=>{const r=fn();obs.takeRecords();return r};
+ return api})();
+{const r0=render;render=function(){return FX.quiet(r0)}}
+{const b=$('#sfx');const s=()=>{b.textContent=FX.on?'🔔':'🔕';b.classList.toggle('off',!FX.on)};s();b.onclick=()=>{FX.toggle();s();if(FX.on)FX.ok(null)}}
 (async()=>{try{teacher=localStorage.getItem('knT')===TEACH_H}catch(e){}setMode();render()})();
 </script>
 </body>

@@ -211,3 +211,10 @@ const NOTES8={
 };
 return Object.assign(L8,{NOTES:NOTES8});
 })();
+
+// ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l8-N.html) ----------
+// Прежняя домашка HW (docs/hw/l8-*.html) остаётся для старого сайта; «Учителю» и главная «живой книги» дают ссылки на DZ.
+LESSONS[8].DZ=[
+ {t:'Дни недели · стр. 73',words:['sabt','ahad','ithnayn','thulatha','arbia','khamis','jumua'],per:2,match:2,build:2,gap:2,ld:3,prev:2},
+ {t:'Навещаем родных · стр. 73–77',words:['yazur','khala','layla','wasat','usbu'],per:2,match:2,build:3,gap:3,ld:4,prev:3},
+ {t:'Весь урок · стр. 73–82',per:1,match:3,build:3,gap:2,ld:3,prev:2}];

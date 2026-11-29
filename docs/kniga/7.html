@@ -707,6 +707,74 @@ body.tch #tchip{display:block}
  .u5-wd{padding:3px 8px;min-width:0;border-width:4px}.u5-wd .ar{font-size:15px}
  .u5-g4{grid-template-columns:repeat(2,1fr)!important}
 }
+/* ---------- урок 6 ---------- */
+.u6-tf{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.u6-tfi img{width:100%;max-height:300px;object-fit:contain;border-radius:var(--r2);background:#fff;box-shadow:var(--sh)}
+.u6-tfq{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.u6-tfl{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:var(--r2);background:#fff;box-shadow:var(--sh)}
+.u6-tfl .ar{font-size:26px;flex:1}
+.u6-yn{display:flex;gap:14px;justify-content:center}
+.u6-yn .tfb{width:74px;height:58px;font-size:26px}
+.u6-tfq .after{padding:10px 14px;border-radius:14px;background:var(--goldl);box-shadow:0 0 0 2px var(--gold);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.u6-tfq .after .ar{font-size:22px;flex:1}
+.u6-nav{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.u6-cloud{position:relative;aspect-ratio:1/.9;border-radius:46% 54% 50% 50%/48% 44% 56% 52%;background:radial-gradient(ellipse at 50% 45%,#fffaf0,#f6ead2);box-shadow:inset 0 0 0 4px #b98a5e,inset 0 0 0 9px #fff4e2,var(--sh)}
+.u6-cloud svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.u6-cw,.u6-cp{position:absolute;transform:translate(-50%,-50%);z-index:2;transition:box-shadow .2s}
+.u6-cw{min-width:84px;padding:10px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 3px #b98a5e,0 5px 12px rgba(0,0,0,.12)}
+.u6-cw .ar{font-size:22px}
+.u6-cp{width:clamp(64px,13%,104px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #eadcc4,0 6px 14px rgba(0,0,0,.12);padding:6px}
+.u6-cp img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.u6-cp .lt{position:absolute;bottom:-6px;right:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2px #8a5a3c;font:700 15px var(--fa);color:#8a5a3c}
+.u6-cw.on,.u6-cp.on{box-shadow:0 0 0 4px var(--gold),0 0 22px 6px rgba(255,194,26,.55)}
+.u6-cw.ok::before,.u6-cp.ok::before{top:-10px;left:-10px;width:22px;height:22px;font-size:12px}
+.u6-mr{margin-top:12px}
+.u6-hid{display:none}.u6-hid.show{display:block}
+.u6-mr>.chip{margin:8px 0}
+.u6-room{text-align:center}
+.u6-room img{width:100%;max-height:360px;object-fit:contain;border-radius:var(--r2);box-shadow:var(--sh);background:#fff}
+.u6-bank{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:12px auto;max-width:560px;padding:12px 18px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 3px #c9a27a,var(--sh)}
+.u6-bank .ar{font-size:20px}.u6-bank i{color:#c9a27a;font-style:normal}
+.u6-chk{box-shadow:0 0 0 3px #b9a6d9,0 0 16px rgba(160,130,220,.45)!important}
+.u6-tq{font:800 13px var(--fr);color:var(--mute)}
+body.kid .u6-ta{display:none}
+.u6-nos{font-style:normal;font-size:13px;margin-inline-start:4px;opacity:.7}
+.tfb.u6-ex{box-shadow:0 0 0 3px #c0453a55;opacity:.85}
+.u6-more{display:none}.u6-more.show{display:flex}
+.u6-rules{margin-bottom:12px;padding:10px 14px;border-radius:14px;background:#eaf6fd;box-shadow:inset 0 0 0 2px #9fd0ee;font:700 14px var(--fr);color:var(--ink)}
+.u6-rules summary{cursor:pointer;font-weight:900}
+.u6-rules ol{margin:8px 0 0;padding-inline-start:22px}
+.u6-gw{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.u6-grid{display:grid;grid-template-columns:34px repeat(3,1fr);gap:8px;padding:14px;border-radius:28px;background:linear-gradient(180deg,#5ec4e8,#3399d0);box-shadow:inset 0 0 0 6px rgba(255,255,255,.35),var(--sh)}
+.u6-gc,.u6-gr{display:grid;place-items:center;font:700 20px var(--fa);color:#fff}
+.u6-gc{width:38px;height:38px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#d9453a)}
+.u6-gr{width:34px;height:34px;align-self:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6b8ff,#8e5ad6)}
+.u6-cell{position:relative;aspect-ratio:1.15;border-radius:16px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 4px #c6e36a,0 4px 10px rgba(0,0,0,.15);padding:4px;transition:.2s}
+.u6-cell img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.u6-tag{position:absolute;bottom:6px;right:6px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.9);font:700 13px var(--fa);color:#2f6b9a}
+.u6-cell.on{box-shadow:inset 0 0 0 4px var(--gold),0 0 22px 6px rgba(255,194,26,.6);transform:scale(1.03)}
+.u6-cell.ok img{opacity:.45;filter:saturate(.5)}
+.u6-big{position:sticky;top:10px;padding:14px;border-radius:var(--r2);background:#fff;box-shadow:var(--sh);text-align:center;min-height:200px}
+.u6-bc{font:800 15px var(--fr);color:var(--mute);padding:40px 10px;direction:ltr}
+.u6-bimg{position:relative}
+.u6-bimg img{width:100%;max-height:250px;object-fit:contain;border-radius:16px;background:#f4f8fb}
+.u6-bimg .u6-tag{font-size:18px;padding:3px 12px}
+.u6-bq{font:700 22px var(--fa);color:var(--g2);margin:10px 0}
+.u6-bb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.u6-model{display:none;margin-top:10px;padding:8px 12px;border-radius:14px;background:var(--goldl)}
+.u6-model.show{display:block}
+.u6-ml .ar{font-size:22px}
+body.kid .u6-model,body.kid .u6-okb{display:none!important}
+@media (max-width:820px){
+ .u6-tf{grid-template-columns:1fr}
+ .u6-cloud{aspect-ratio:1/1.15}
+ .u6-cw{min-width:0;padding:5px 9px}.u6-cw .ar{font-size:16px}
+ .u6-cp{width:17%;padding:3px}.u6-cp .lt{width:20px;height:20px;font-size:12px}
+ .u6-gw{grid-template-columns:1fr}
+ .u6-big{position:static}
+ .u6-grid{grid-template-columns:28px repeat(3,1fr);gap:6px;padding:10px}
+ .u6-gc{width:30px;height:30px;font-size:16px}.u6-gr{width:28px;height:28px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1469,13 +1537,13 @@ function u5quiz(items,letters){const q=h('<div class="u7-quiz u5-quiz"></div>');
   letters.forEach(x=>{const b=h(`<button>${x}</button>`);b.onclick=()=>{if(L===x){b.classList.add('ok');if(first)qok++;qn++;setTimeout(ask,900)}else{first=false;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700)}};ls.append(b)});
   q.append(ls,h(`<span class="sc2">✓ ${qok}</span>`));setTimeout(()=>pl.click(),250)}
  return [q,{t:'🎧 Какой звук?',fn:b=>{const on=q.classList.toggle('show');b.classList.toggle('on',on);if(on){qn=0;qok=0;ask()}else stopAll()}}]}
-const u5S2=()=>D.TOWERS.cols.flat().flatMap((pr,i)=>[['s2_'+(i*2),'ش'],['s2_'+(i*2+1),'س']]);
+const u5S2=()=>{const [a,b]=D.TOWERS.hd;return D.TOWERS.cols.flat().flatMap((pr,i)=>[['s2_'+(i*2),a],['s2_'+(i*2+1),b]])};
 // башенки ش / س + «Какой звук?»
-R.u5towers=(box)=>{const a=R.u1towers(box);const [q,act]=u5quiz(u5S2(),['ش','س']);$('.u1-towers',box).before(q);return [a[0],act,...a.slice(1)]};
+R.u5towers=(box)=>{const a=R.u1towers(box);const [q,act]=u5quiz(u5S2(),D.TOWERS.hd);$('.u1-towers',box).before(q);return [a[0],act,...a.slice(1)]};
 // اُنْطِقْ: два шара как в книге; нажатие — слово из башенки с этим звуком
-R.u5pron=(box)=>{const w=h('<div class="u5-balls"></div>');const bs=[['ش','s2_0','u5-bg'],['س','s2_1','u5-by']].map(([l,k,c])=>{const b=h(`<button class="u5-ball ${c}"><span class="ar">${l}</span></button>`);b.onclick=()=>{stopAll();play(k,b)};w.append(b);return [k,b]});
- const [q,act]=u5quiz(u5S2(),['ش','س']);box.append(q,w,h('<div class="hint">Нажми на шар, послушай и произнеси звук</div>'));
- return [{t:'▶ شَادَ · سَادَ',gold:1,fn:()=>seq(bs,1600)},act]};
+R.u5pron=(box)=>{const w=h('<div class="u5-balls"></div>');const bs=(D.U5BALLS||[['ش','s2_0'],['س','s2_1']]).map(([l,k],i)=>[l,k,i?'u5-by':'u5-bg']).map(([l,k,c])=>{const b=h(`<button class="u5-ball ${c}"><span class="ar">${l}</span></button>`);b.onclick=()=>{stopAll();play(k,b)};w.append(b);return [k,b]});
+ const [q,act]=u5quiz(u5S2(),D.TOWERS.hd);box.append(q,w,h('<div class="hint">Нажми на шар, послушай и произнеси звук</div>'));
+ return [{t:'▶ '+D.TOWERS.cols[0][0].join(' · '),gold:1,fn:()=>seq(bs,1600)},act]};
 // картинка над парами (стр. ٤٦) целиком, без обрезки
 R.u5pic=(box)=>{box.classList.add('u5-pic');box.innerHTML=`<img src="${A('scene2')}" alt="${D.meta.sceneAlt}">`;return []};
 // упр. ٤ стр. ٤٧ «вопрос-сюрприз», перевод ответа из RU урока
@@ -1545,6 +1613,94 @@ R.u5act=(box)=>{const A5=D.U5ACT;const f=h('<div class="u5-act"><svg></svg></div
  // пример из книги уже соединён
  const ex=A5.pairs[A5.ex];[Wd[ex[0]],Wd[ex[1]]].forEach(x=>x.classList.add('ok'));finish(ex,false);
  return [{t:'👁 Показать ответы',teach:1,fn:()=>{A5.pairs.forEach(p=>{if(!T[p[2]].classList.contains('ok')){[Wd[p[0]],Wd[p[1]]].forEach(x=>x.classList.add('ok'));finish(p,false)}});pend=null}},{t:'↺ Заново',fn:()=>rerender()}]};
+
+// ---------- урок 6 (id и CSS с префиксом u6, данные — в data.js / kniga.js урока) ----------
+// «Правда или нет?» по картинке сцены (TFS): фраза, ✓ / ✕, после ответа — верная фраза
+R.u6tf=(box)=>{const Q=D.TFS;let i=0,got=0;const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const done=new Set();const upd=()=>sc.textContent=got+' из '+Q.length;upd();
+ const w=h('<div class="u6-tf"><div class="u6-tfi"><img alt=""></div><div class="u6-tfq"></div></div>');box.append(h('<div class="hint">Правда или нет? Посмотри на картинку</div>'),w);const q=$('.u6-tfq',w),img=$('img',w);
+ function show(){const t=Q[i];img.src=A(t.img);q.innerHTML='';let first=true;
+  const y=h('<button class="tfb y">✓</button>'),n=h('<button class="tfb n">✕</button>');
+  const ln=h(`<div class="u6-tfl"><span class="num">${an(i+1)}</span>${AR(t.line)}</div>`);const ru=h(`<div class="ru">${ruOf(t.line)}</div>`);ln.append(ruBtn(ln,ru),ru);q.append(ln,h('<div class="u6-yn"></div>'));$('.u6-yn',q).append(y,n);count(t.line);
+  [y,n].forEach((b,v)=>b.onclick=()=>{if(q.dataset.d==i)return;if((v===0)===t.ok){b.classList.add('ok');q.dataset.d=i;if(first&&!done.has(i)){got++;upd()}done.add(i);
+    const f=h(`<div class="after">${AR(t.fix)}<div class="ru">${ruOf(t.fix)}</div></div>`);f.append(ruBtn(f,$('.ru',f)));q.append(f);count(t.fix)}
+   else{first=false;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),800)}})}
+ const nav=h('<div class="u6-nav"></div>');const pv=h('<button class="chip">‹ Назад</button>'),nx=h('<button class="chip on">Дальше ›</button>');nav.append(pv,nx);box.append(nav);
+ pv.onclick=()=>{i=(i+Q.length-1)%Q.length;q.dataset.d='';show()};nx.onclick=()=>{i=(i+1)%Q.length;q.dataset.d='';show()};show();
+ return [{t:'Дальше ›',gold:1,fn:()=>nx.click()},{t:'↺ Заново',fn:()=>rerender()}]};
+// صِلْ «облако» (стр. ٥٤ упр. ٢): слова по краю, картинки внутри; слово → звук → картинка → линия
+R.u6cloud=(box)=>{const C=D.U6CLOUD;const f=h('<div class="u6-cloud"><svg></svg></div>');box.append(h('<div class="hint">Нажми слово (звучит диктор), потом его картинку</div>'),f);
+ const svg=$('svg',f),Wd={},Pc={},links=[];let sel=null,got=0;const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+C.words.length;upd();
+ C.words.forEach(([k,x,y])=>{const e=h(`<button class="u6-cw" style="left:${x}%;top:${y}%">${AR(W[k].w)}</button>`);f.append(e);Wd[k]=e;
+  e.onclick=()=>{if(e.classList.contains('ok'))return;Object.values(Wd).forEach(b=>b.classList.remove('on'));sel=k;e.classList.add('on');stopAll();play('a_'+k,e);count(W[k].w)}});
+ C.pics.forEach(([l,k,x,y])=>{const e=h(`<button class="u6-cp" style="left:${x}%;top:${y}%"><img src="${A('w_'+k)}" alt=""><span class="lt">${l}</span></button>`);f.append(e);Pc[k]=e;
+  e.onclick=()=>{if(!sel||e.classList.contains('ok'))return;if(k===sel){[Wd[k],e].forEach(b=>{b.classList.remove('on');b.classList.add('ok')});links.push(k);sel=null;got++;upd();lines()}
+   else{e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),700)}}});
+ function lines(){const R0=f.getBoundingClientRect();svg.innerHTML='';links.forEach(k=>{const a=Wd[k].getBoundingClientRect(),b=Pc[k].getBoundingClientRect();
+  const x1=a.left+a.width/2-R0.left,y1=a.top+a.height/2-R0.top,x2=b.left+b.width/2-R0.left,y2=b.top+b.height/2-R0.top;
+  svg.insertAdjacentHTML('beforeend',`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a5a3c" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>`)})}
+ new ResizeObserver(lines).observe(f);
+ return [{t:'👁 Показать ответы',teach:1,fn:()=>{C.words.forEach(([k])=>{if(!links.includes(k)){links.push(k);[Wd[k],Pc[k]].forEach(b=>b.classList.add('ok'))}});lines()}},{t:'↺ Заново',fn:()=>rerender()}]};
+// картинка над парами (стр. ٥٦) целиком
+R.u6pic=(box)=>{box.classList.add('u5-pic');box.innerHTML=`<img src="${A('scene')}" alt="${D.meta.sceneAlt}">`;return []};
+// هَاتِ جُمَلًا (стр. ٥٧ упр. ٤): образец книги и карточки пар; ответ — та же фраза наоборот
+R.u6mirror=(box)=>{const P=D.PAIRS[3];let g=0;const gen=h('<span class="gen"><button class="chip on">мальчику</button><button class="chip">девочке</button></span>');$('.exh',box).append(gen);
+ const ch=h('<div class="chips"></div>'),st=h('<div class="u6-mr"></div>');box.append(ch,st);let cur=0;
+ $$('.chip',gen).forEach((b,i)=>b.onclick=()=>{g=i;$$('.chip',gen).forEach((x,j)=>x.classList.toggle('on',j===i));show(cur)});
+ P.items.forEach((it,i)=>{const b=h(`<button class="nb">${an(i+1)}</button>`);b.onclick=()=>show(i);ch.append(b)});
+ function show(i){cur=i;const it=P.items[i];$$('.nb',ch).forEach((b,j)=>b.classList.toggle('on',j===i));st.innerHTML='';
+  const q=it.q[g]||it.q[0],a=it.a[g]||it.a[0];st.append(line(q,{cls:'s1',who:'أ'}));count(q);
+  const ans=h('<div class="u6-hid"></div>');ans.append(line(a,{cls:'s2',who:'ب'}));const op=h('<button class="chip">👁 Ответ</button>');op.onclick=()=>{ans.classList.add('show');op.remove();count(a)};st.append(op,ans)}
+ show(0);return [{t:'Следующая пара ›',gold:1,fn:()=>show((cur+1)%P.items.length)}]};
+// حَاوِرْ زَمِيلَكَ (стр. ٥٧ упр. ٥): картинка комнаты, рамка слов, вопрос-сюрприз; сначала показать на картинке, потом ответить
+R.u6room=(box)=>{const P=D.PAIRS[4];let g=0,last=-1;const gen=h('<span class="gen"><button class="chip on">мальчику</button><button class="chip">девочке</button></span>');$('.exh',box).append(gen);
+ box.append(h(`<div class="u6-room"><img src="${A(P.img)}" alt="Комната: мальчики играют машинками"></div>`),h(`<div class="u6-bank">${P.wordBank.map(w=>`<span class="ar">${w}</span>`).join('<i>/</i>')}</div>`));
+ const ch=h('<div class="chips"></div>'),st=h('<div></div>');box.append(ch,st);
+ $$('.chip',gen).forEach((b,i)=>b.onclick=()=>{g=i;$$('.chip',gen).forEach((x,j)=>x.classList.toggle('on',j===i));show(last)});
+ const go=h('<button class="big">🎲 Вопрос-сюрприз</button>');go.onclick=()=>{let i;do{i=Math.random()*P.items.length|0}while(i===last&&P.items.length>1);show(i)};ch.append(go);
+ P.items.forEach((it,i)=>{const b=h(`<button class="nb">${it.n||an(i+1)}</button>`);b.onclick=()=>show(i);ch.append(b)});
+ function show(i){if(i<0)return;last=i;const it=P.items[i];st.innerHTML='';$$('.nb',ch).forEach((b,j)=>b.classList.toggle('on',j===i));
+  const q=it.q[g]||it.q[0];st.append(line(q,{cls:'s1',who:'أ'}),h('<div class="hint">Сначала покажи на картинке, потом ответь</div>'));count(q);const s=h('<div class="surp"></div>');st.append(s);
+  it.cues.forEach(([img,a])=>{const c=h(`<button class="cue"><img src="${A(img)}" alt=""><span class="ar hid">${a}</span><div class="ru">${ruOf(a)||''}</div></button>`);c.onclick=()=>{$('.ar',c).classList.remove('hid');count(a)};s.append(c)})}
+ return [{t:'🎲 Вопрос-сюрприз',gold:1,fn:()=>go.click()}]};
+// «подними руку» с пометкой неясных слогов (RAISE.sure: 0 — ответ проверяет учитель, ребёнок не получает ✕)
+R.u6raise=(box)=>{const Q=D.RAISE;let i=-1,got=0;const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+Q.key.length;upd();
+ const st=h(`<div class="u1-raise"><div class="u1-board">${Q.show.map(l=>`<span class="ar">${l}</span>`).join('')}</div><div class="u1-rz"><button class="u1-hand" aria-label="Слушать">🔊</button><div class="u1-yn"><button class="tfb y">✋</button><button class="tfb n">✕</button></div><div class="u1-rq"></div></div></div>`);box.append(st);
+ const nums=h('<div class="nums"></div>');const nb=Q.key.map((k,j)=>{const b=h(`<button class="nb">${an(j+1)}</button>`);b.onclick=()=>pick(j);nums.append(b);return b});box.append(nums);
+ const rq=$('.u1-rq',st),y=$('.y',st),n=$('.n',st);
+ function pick(j){i=j;nb.forEach((b,x)=>b.classList.toggle('on',x===j));rq.innerHTML='';[y,n].forEach(b=>b.classList.remove('ok','bad','u6-chk'));stopAll();play(Q.pre+'_'+j,$('.u1-hand',st))}
+ $('.u1-hand',st).onclick=()=>{if(i<0)pick(0);else{stopAll();play(Q.pre+'_'+i,$('.u1-hand',st))}};
+ [y,n].forEach((b,v)=>b.onclick=()=>{if(i<0||nb[i].classList.contains('used'))return;
+  if(Q.sure&&!Q.sure[i]){b.classList.add('u6-chk');nb[i].classList.add('used');got++;upd();rq.innerHTML=`<span class="u6-tq">Проверит учитель</span><span class="ar u6-ta">${Q.key[i]}</span>`;return}
+  const yes=Q.key[i]===Q.t;if((v===0)===yes){b.classList.add('ok');nb[i].classList.add('used');got++;upd();rq.innerHTML=`<span class="ar">${Q.key[i]}</span>`}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),800)}});
+ return [{t:'▶ Следующий звук',gold:1,fn:()=>pick((i+1)%Q.key.length)},{t:'🔁 Ещё раз',fn:()=>$('.u1-hand',st).click()},{t:'↺ Заново',fn:()=>rerender()}]};
+// اُنْطِقِ الْكَلِمَاتِ (стр. ٥٩): домик слов, каждое слово звучит голосом диктора (записи из башенок), + «Какой звук?»
+R.u6pron2=(box)=>{const [a,b]=D.TOWERS.hd;const w=h('<div class="u1-house u6-house"></div>');const items=[];
+ D.S6.forEach(([w1,w2,k1,k2],i)=>{const r=h(`<div class="u1-hrow"><span class="num">${an(i+1)}</span></div>`);
+  [[w1,k1,a],[w2,k2,b]].forEach(([wd,k,L])=>{const e=h(`<button class="u1-hw2">${u1hl(wd,D.TOWERS.hl)}${k?'':'<i class="u6-nos" title="Записи нет — читает учитель">🗣</i>'}</button>`);
+   e.onclick=()=>{$$('.u1-hw2.on',w).forEach(x=>x.classList.remove('on'));e.classList.add('on');count(wd);if(k){stopAll();play(k,e)}};r.append(e);if(k)items.push([k,L])});w.append(r)});
+ const [q,act]=u5quiz(items,[a,b]);box.append(q,w);return [act]};
+// текст для чтения стр. ٦١ (шаблонное rtext: ✓ / ✕ книги) + «Ещё вопросы» с вариантами ответа
+R.u6text=(box)=>{const a=R.rtext(box);const ls={};$$('.rtext .rl',box).forEach((l,j)=>ls[D.RTEXT[j][0]]=l);
+ const ex=D.RQ.find(q=>q.book&&q.example);if(ex){const r=$$('.tfq',box)[D.RQ.filter(q=>q.book).indexOf(ex)];$$('.tfb',r)[ex.a].classList.add('u6-ex')}
+ const more=h('<div class="u5-qs u6-more"></div>');box.append(more);
+ D.RQ.filter(q=>!q.book).forEach((q,i)=>{const r=h(`<div class="u5-q"><span class="num">${an(i+1)}</span>${AR(q.q)}<div class="u7-ch"></div><div class="ru" style="width:100%">${ruOf(q.q)}</div></div>`);
+  q.ch.forEach((c,j)=>{const b=h(`<button>${c}</button>`);b.onclick=()=>{if(r.dataset.d)return;Object.values(ls).forEach(e=>e.classList.remove('ev'));
+   if(j===q.a){r.dataset.d=1;b.classList.add('ok');ls[q.ev]&&ls[q.ev].classList.add('ev');count(q.q+' '+c)}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),800)}};$('.u7-ch',r).append(b)});
+  r.append(ruBtn(r,$('.ru',r)));more.append(r)});
+ return [{t:'➕ Ещё вопросы',tog:1,fn:b=>{const on=more.classList.toggle('show');b.classList.toggle('on',on)}},...a]};
+// نَشَاط تَكَلَّمْ عَمَّارِي (стр. ٦٢): сетка 4×3, клетка открывается крупно, команда описывает картинку
+R.u6grid=(box)=>{const G=D.GRID;let got=0,cur=null;const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+G.cells.length;upd();
+ const rules=h(`<details class="u6-rules"><summary>Правила игры</summary><ol>${G.rulesRu.map(r=>`<li>${r}</li>`).join('')}</ol></details>`);
+ const wrap=h('<div class="u6-gw"><div class="u6-grid"></div><div class="u6-big"><div class="u6-bc">Назовите клетку: ряд и столбец, например <span class="ar">أ ١</span></div></div></div>');box.append(rules,wrap);
+ const g=$('.u6-grid',wrap),big=$('.u6-big',wrap);g.append(h('<i></i>'));G.cols.forEach(c=>g.append(h(`<span class="u6-gc">${c}</span>`)));
+ const cells={};G.rows.forEach(r=>{g.append(h(`<span class="u6-gr">${r}</span>`));G.cols.forEach(c=>{const d=G.cells.find(x=>x.c===r+c);
+  const e=h(`<button class="u6-cell"><img src="${A(d.img)}" alt=""><span class="u6-tag">${r} ${c}</span></button>`);e.onclick=()=>open(d,e);g.append(e);cells[d.c]=e})});
+ function open(d,e){cur=d;Object.values(cells).forEach(x=>x.classList.remove('on'));e.classList.add('on');big.innerHTML='';
+  const ok=h('<button class="bt gold u6-okb">✓ Верно</button>');ok.onclick=()=>{if(e.classList.contains('ok'))return;e.classList.add('ok');got++;upd();d.m.forEach(count)};
+  const m=h(`<div class="u6-model">${d.m.map(x=>`<div class="u6-ml">${AR(x)}</div>`).join('')}</div>`);const mb=h('<button class="bt teach">💬 Образец фразы</button>');mb.onclick=()=>m.classList.toggle('show');
+  big.append(h(`<div class="u6-bimg"><img src="${A(d.img)}" alt=""><span class="u6-tag">${d.c.split('').join(' ')}</span></div>`),h('<div class="u6-bq">صِفِ الصُّورَةَ</div>'),h('<div class="u6-bb"></div>'),m);$('.u6-bb',big).append(mb,ok);if(matchMedia('(max-width:820px)').matches)big.scrollIntoView({block:'center',behavior:'smooth'})}
+ const rnd=()=>{const free=G.cells.filter(d=>!cells[d.c].classList.contains('ok'));if(!free.length)return;const d=free[Math.random()*free.length|0];open(d,cells[d.c]);big.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ return [{t:'🎲 Случайная клетка',gold:1,fn:rnd},{t:'↺ Заново',fn:()=>rerender()}]};
 
 // ---------- навигация ----------
 const SP=K.spreads,PAGES=[...new Set(SP.flatMap(s=>s.halves.map(x=>x.p)))];

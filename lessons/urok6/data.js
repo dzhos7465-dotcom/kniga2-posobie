@@ -226,3 +226,10 @@ const NOTES6={
 };
 return Object.assign(L6,{NOTES:NOTES6});
 })();
+
+// ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l6-N.html) ----------
+// Прежняя домашка HW (docs/hw/l6-*.html) остаётся для старого сайта. 8 новых слов — по 4 в части, третья часть — весь урок.
+LESSONS[6].DZ=[
+ {t:'Ботинки, когда, дай · стр. 53–55',words:['hidha','sahih','mata','yuti'],per:3,ru:{lru:2,rul:2},match:1,build:3,gap:2,ld:2,prev:1},
+ {t:'Далеко, близко, высокий, низкий · стр. 53–57',words:['baid','qarib','qasir','tawil'],per:3,ru:{lru:2,rul:2},match:1,build:3,gap:2,ld:2,prev:1},
+ {t:'Весь урок · стр. 53–62',per:1,ru:{lru:3,rul:3},match:2,build:3,gap:2,ld:3,prev:1}];

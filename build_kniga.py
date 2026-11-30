@@ -48,7 +48,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
         src.replace('/*TITLE*/', title, 1).replace('/*META*/', meta, 1).replace('/*DATA*/', '\n'.join(data)))
     print(f'docs/kniga/{n}.html')
 # ---------- домашка «живой книги»: LESSONS[N].DZ -> docs/kniga/dz/lN-i.html (src/domashka.html) ----------
-# Превью ссылок: node tools/make_dz_previews.js -> docs/kniga/dz/lN-i.jpg (запускать до этой сборки).
+# Превью ссылок: node tools/make_kniga_previews.js -> docs/kniga/dz/lN-i.jpg (запускать до этой сборки).
 SITE = 'https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/dz/'
 dzsrc = open(f'{root}/src/domashka.html', encoding='utf-8').read()
 os.makedirs(f'{root}/docs/kniga/dz', exist_ok=True)

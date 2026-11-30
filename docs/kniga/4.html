@@ -1299,7 +1299,7 @@ R.lines=(box)=>{const L=D.LINES;const f=h('<div class="field"></div>');const sen
   {t:'↺ Заново',fn:()=>{act=null;reset()}}]};
 
 // ---------- уроки 1–3: новые виды заданий (id и CSS с префиксом u1, данные — в data.js урока) ----------
-document.title='Живая книга · урок '+N+' · '+D.meta.t;
+document.title=/^r/.test(N)?'Живая книга · '+D.meta.ru+' · '+D.meta.t:'Живая книга · урок '+N+' · '+D.meta.t;
 // буквы, которые сравниваются в задании, выделяются цветом (с огласовкой)
 function u1hl(s,ls){if(!ls)return AR(s);let o='';for(let i=0;i<s.length;i++){const ch=s[i];const x=ls.indexOf(ch);if(x>=0){let j=i+1;while(j<s.length&&/[ً-ْ]/.test(s[j]))j++;o+=`<b class="u1-hc${x}">${s.slice(i,j)}</b>`;i=j-1}else o+=ch}return `<span class="ar">${o}</span>`}
 // картинка страницы: K.PIC[id] = ключ картинки

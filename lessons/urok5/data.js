@@ -123,3 +123,11 @@ return {HW:[{t:'Диалог, слова и пары (стр. 43–47)',gaps:[0,
  ...L5,blueWords:['yusalli','yadhhab'],TREE_W,TREE_H,TREE,NAME,WHO,TF,PAIRS,femAns,NOTES,
  LX,BLOB,S1,S1C,S2,S3,S4,SUBW,R1,RCOL,RTEXT,RQ,R4,LET,ACT,ACOL,CONC,GAPS};
 })();
+
+// ---------- домашка «живой книги» (src/domashka.html → docs/kniga/dz/l5-N.html) ----------
+// Прежняя домашка HW (docs/hw/l5-*.html) остаётся для старого сайта. 12 новых слов — по 6 в части, третья часть — весь урок.
+// В каждой части 25 вопросов: слова (per), слушай → перевод и перевод → слово (ru), соедини (match), фразы диалога (build, gap, ld), слова урока 4 (prev).
+LESSONS[5].DZ=[
+ {t:'Семья · стр. 43–44',words:['jadd','akh','amm','khal','sadiq','bayt'],per:2,ru:{lru:3,rul:3},match:1,build:2,gap:2,ld:1,prev:1},
+ {t:'День, молитва, болезнь · стр. 43–45',words:['yawm','shafak','yusalli','yadhhab','asif','fi'],per:2,ru:{lru:3,rul:3},match:1,build:2,gap:2,ld:1,prev:1},
+ {t:'Весь урок · стр. 43–52',per:1,ru:{lru:2,rul:2},match:2,build:2,gap:2,ld:2,prev:1}];

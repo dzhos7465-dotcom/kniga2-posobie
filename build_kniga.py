@@ -17,6 +17,15 @@ def assets(d, n):
         A[os.path.splitext(name)[0]] = f'../a/{n}/{name}?h=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
     return A
 KN, SCENE, HWP = {}, {}, {}
+# Превью ссылок урока и главной: node tools/make_kniga_previews.js -> docs/kniga/N.jpg, index.jpg (запускать до этой сборки).
+KSITE = 'https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/'
+def og(title, desc, page, jpg):
+    f = f'{root}/docs/kniga/{jpg}'
+    v = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8] if os.path.exists(f) else '0'
+    return (f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:url" content="{KSITE}{page}">\n'
+            f'<meta property="og:image" content="{KSITE}{jpg}?v={v}">\n<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
 for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     n = int(re.search(r'urok(\d+)$', d).group(1))
     if not os.path.exists(f'{d}/data.js'):
@@ -25,7 +34,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     if 'scene' in A: SCENE[n] = A['scene']
     js = "const LESSONS={},KNIGA={};" + book + open(f'{d}/data.js', encoding='utf-8').read()
     if os.path.exists(f'{d}/kniga.js'): js += open(f'{d}/kniga.js', encoding='utf-8').read()
-    js += f"console.log(JSON.stringify({{hw:(LESSONS[{n}].HW||[]).map(p=>p.t),pages:KNIGA[{n}]?[...new Set(KNIGA[{n}].spreads.flatMap(s=>s.halves.map(x=>x.p)))]:null}}))"
+    js += f"console.log(JSON.stringify({{t:LESSONS[{n}].meta.t,p:(BOOK[{n}-1]||{{}}).p||'',hw:(LESSONS[{n}].HW||[]).map(p=>p.t),pages:KNIGA[{n}]?[...new Set(KNIGA[{n}].spreads.flatMap(s=>s.halves.map(x=>x.p)))]:null}}))"
     info = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
     if info['hw']: HWP[n] = info['hw']
     if not info['pages']:
@@ -33,10 +42,13 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     KN[n] = {'pages': info['pages']}
     data = ['const LESSONS={},KNIGA={};', book, open(f'{d}/data.js', encoding='utf-8').read(), open(f'{d}/kniga.js', encoding='utf-8').read(),
             f'const N={n},ASSET=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';']
-    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(src.replace('/*DATA*/', '\n'.join(data)))
+    title = f'Живая книга · урок {n} · {info["t"]}'
+    meta = og(f'Урок {n} · {info["t"]}', f'Живая книга · книга 2 · {info["p"]}', f'{n}.html', f'{n}.jpg')
+    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(
+        src.replace('/*TITLE*/', title, 1).replace('/*META*/', meta, 1).replace('/*DATA*/', '\n'.join(data)))
     print(f'docs/kniga/{n}.html')
 # ---------- домашка «живой книги»: LESSONS[N].DZ -> docs/kniga/dz/lN-i.html (src/domashka.html) ----------
-# Превью ссылок: node tools/make_dz_previews.js -> docs/kniga/dz/lN-i.jpg (запускать до этой сборки).
+# Превью ссылок: node tools/make_kniga_previews.js -> docs/kniga/dz/lN-i.jpg (запускать до этой сборки).
 SITE = 'https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/dz/'
 dzsrc = open(f'{root}/src/domashka.html', encoding='utf-8').read()
 os.makedirs(f'{root}/docs/kniga/dz', exist_ok=True)
@@ -74,6 +86,7 @@ for n, L in WL.items():
     print(f'docs/kniga/dz/l{n}-*.html', len(L['dz']))
 g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
 J = lambda o: json.dumps({str(k): v for k, v in o.items()}, ensure_ascii=False, separators=(',', ':'))
+g = g.replace('/*META*/', og('Живая книга · «العربية بين يدي أولادنا» · книга 2', 'Все уроки книги 2: слушай, смотри, читай', '', 'index.jpg'), 1)
 g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))};')
 open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8').write(g)
 print('docs/kniga/index.html', list(KN), list(SCENE), list(HWP))

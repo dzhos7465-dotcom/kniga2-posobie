@@ -43,3 +43,4 @@
 - Ссылка для детей: `…/kniga2-posobie/hw/l6-1.html` (урок 6, часть 1), `hw/l6.html` — весь урок. Страница показывает в WhatsApp/Telegram картинку урока и сразу открывает тест.
 - Картинки: `node tools/make_previews.js` → `docs/hw/*.jpg` (шрифты в `tools/fonts`). Страницы `docs/hw/*.html` пишет `python3 build.py`.
 - Новый урок: после `data.js` запустить `node tools/make_previews.js`, потом `python3 build.py`.
+- Превью «живой книги» (утверждено Джо 01.12, PR #32): `node tools/make_kniga_previews.js` → `docs/kniga/N.jpg` (урок: обложка `img/scene.jpg`, номер, название, «Открыть урок»), `docs/kniga/dz/lN-i.jpg` (домашка: зелёный фон, красная лента «Домашнее задание», тетрадный лист, наклейка части), `docs/kniga/index.jpg` (главная: название, золотой ٢, 8 обложек). Потом `python3 build_kniga.py` вписывает og:-теги. Запускать после нового урока или новой домашки.

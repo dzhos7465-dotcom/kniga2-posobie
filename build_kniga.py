@@ -47,6 +47,26 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(
         src.replace('/*TITLE*/', title, 1).replace('/*META*/', meta, 1).replace('/*DATA*/', '\n'.join(data)))
     print(f'docs/kniga/{n}.html')
+# ---------- повторения «هَلْ تَذْكُرُونَ؟»: lessons/povtorK/{data.js,kniga.js,img,audio} -> docs/kniga/rK.html ----------
+# Картинки и звук копируются в docs/a/rK/ (build.py их не знает, поэтому эта сборка — после build.py).
+REV = {}
+for d in sorted(glob.glob(f'{root}/lessons/povtor*')):
+    if not os.path.exists(f'{d}/data.js'): continue
+    n = 'r' + re.search(r'povtor(\d+)$', d).group(1)
+    os.makedirs(f'{root}/docs/a/{n}', exist_ok=True)
+    for f in glob.glob(f'{d}/img/*') + glob.glob(f'{d}/audio/*'):
+        shutil.copy(f, f'{root}/docs/a/{n}/')
+    A = assets(d, n)
+    js = "const LESSONS={},KNIGA={};" + book + open(f'{d}/data.js', encoding='utf-8').read() + open(f'{d}/kniga.js', encoding='utf-8').read()
+    js += f"const L=LESSONS[{json.dumps(n)}];console.log(JSON.stringify({{t:L.meta.t,ru:L.meta.ru,p:L.meta.p,pages:[...new Set(KNIGA[{json.dumps(n)}].spreads.flatMap(s=>s.halves.map(x=>x.p)))]}}))"
+    info = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+    REV[n] = {'pages': info['pages'], 'ru': info['ru'], 'p': info['p']}
+    data = ['const LESSONS={},KNIGA={};', book, open(f'{d}/data.js', encoding='utf-8').read(), open(f'{d}/kniga.js', encoding='utf-8').read(),
+            f'const N={json.dumps(n)},ASSET=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';']
+    meta = og(f'{info["ru"]} · {info["t"]}', f'Живая книга · книга 2 · {info["p"]}', f'{n}.html', f'{n}.jpg')
+    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(
+        src.replace('/*TITLE*/', f'Живая книга · {info["ru"]}', 1).replace('/*META*/', meta, 1).replace('/*DATA*/', '\n'.join(data)))
+    print(f'docs/kniga/{n}.html')
 # ---------- домашка «живой книги»: LESSONS[N].DZ -> docs/kniga/dz/lN-i.html (src/domashka.html) ----------
 # Превью ссылок: node tools/make_kniga_previews.js -> docs/kniga/dz/lN-i.jpg (запускать до этой сборки).
 SITE = 'https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/dz/'
@@ -87,6 +107,6 @@ for n, L in WL.items():
 g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
 J = lambda o: json.dumps({str(k): v for k, v in o.items()}, ensure_ascii=False, separators=(',', ':'))
 g = g.replace('/*META*/', og('Живая книга · «العربية بين يدي أولادنا» · книга 2', 'Все уроки книги 2: слушай, смотри, читай', '', 'index.jpg'), 1)
-g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))};')
+g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))},REV={json.dumps(REV, ensure_ascii=False)};')
 open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8').write(g)
 print('docs/kniga/index.html', list(KN), list(SCENE), list(HWP))

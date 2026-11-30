@@ -16,6 +16,12 @@ for (const d of fs.readdirSync(root + '/lessons')) {
   if (fs.existsSync(`${root}/lessons/${d}/kniga.js`)) { eval(fs.readFileSync(`${root}/lessons/${d}/kniga.js`, 'utf8')); NUMS.push(+m[1]); }
 }
 NUMS.sort((a, b) => a - b);
+// повторения «هَلْ تَذْكُرُونَ؟»: lessons/povtorK -> docs/kniga/rK.jpg (коллаж из картинок слов повторения)
+const REVS = [];
+for (const d of fs.readdirSync(root + '/lessons')) {
+  const m = d.match(/^povtor(\d+)$/); if (!m || !fs.existsSync(`${root}/lessons/${d}/data.js`)) continue;
+  eval(fs.readFileSync(`${root}/lessons/${d}/data.js`, 'utf8')); REVS.push({ k: 'r' + m[1], dir: d });
+}
 const F = f => 'data:font/woff2;base64,' + fs.readFileSync(root + '/tools/fonts/' + f).toString('base64');
 const sc = n => 'data:image/jpeg;base64,' + fs.readFileSync(`${root}/lessons/urok${n}/img/scene.jpg`).toString('base64');
 const css = `@font-face{font-family:Lalezar;src:url(${F('lalezar-arabic-400-normal.woff2')});unicode-range:U+0600-06FF}
@@ -56,6 +62,18 @@ const dz = (n, part, sub) => { const b = BOOK[n - 1]; return pg(`
 <div style="font:900 36px/1.2 Nunito;color:#fff;margin-top:14px">Урок ${n} · ${RU[n]}</div>
 <div style="font:900 30px/1.25 Nunito;color:#d9f3cc;margin-top:8px">${sub}</div>
 <div class="btn gold" style="margin-top:28px">▶ Начать домашку</div></div>`); };
+const rimg = (dir, f) => 'data:image/jpeg;base64,' + fs.readFileSync(`${root}/lessons/${dir}/img/${f}.jpg`).toString('base64');
+const rev = ({ k, dir }) => { const L = LESSONS[k], ws = L.words.slice(0, 6); return pg(`
+<div style="position:absolute;right:40px;top:60px;width:600px;height:470px;border-radius:44px;background:#fff;padding:18px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.3);
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+${ws.map(w => `<div style="border-radius:22px;background:#fffaf0 url(${rimg(dir, 'w_' + w.k)}) center/contain no-repeat;box-shadow:inset 0 0 0 3px #ece2cc"></div>`).join('')}</div>
+<div style="position:absolute;left:60px;top:56px;width:520px">
+<div style="display:flex;align-items:center;gap:22px"><div class="gold" style="width:110px;height:110px;border-radius:32px;display:grid;place-items:center;font:92px/1 Lalezar">؟</div>
+<div style="font:900 30px/1.25 Nunito;color:#fff">Живая книга<br><span style="opacity:.8">Книга 2 · повторение</span></div></div>
+<div class="ar wh" style="font-size:84px;line-height:1.35;text-align:left;margin-top:14px">${L.meta.t}</div>
+<div style="font:900 40px/1.2 Nunito;color:#fff;margin-top:2px">${L.meta.ru}</div>
+<div style="font:900 30px/1.2 Nunito;color:#d9f3cc;margin-top:6px">${L.meta.p} · к экзамену</div>
+<div class="btn gold" style="margin-top:26px">▶ Повторить</div></div>`); };
 const main = () => pg(`
 <div style="position:absolute;left:0;right:0;top:34px;text-align:center;color:#fff">
 <div style="display:flex;justify-content:center;align-items:center;gap:30px">
@@ -73,6 +91,7 @@ ${BOOK.slice(0, 8).map((b, i) => `<div style="height:150px;border-radius:26px;ba
   for (const n of NUMS) await shot(lesson(n), `${root}/docs/kniga/${n}.jpg`);
   for (const n of Object.keys(LESSONS)) for (const [i, P] of (LESSONS[n].DZ || []).entries())
     await shot(dz(+n, i + 1, P.t), `${root}/docs/kniga/dz/l${n}-${i + 1}.jpg`);
+  for (const r of REVS) await shot(rev(r), `${root}/docs/kniga/${r.k}.jpg`);
   await shot(main(), `${root}/docs/kniga/index.jpg`);
   await br.close();
 })();

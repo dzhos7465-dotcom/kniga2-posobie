@@ -169,8 +169,10 @@ function seqB(){const out=[],used=new Set(),usedP=new Set();
  P.seq.forEach(bl=>{let ix=bl.q.map((_,i)=>i);if(bl.n)ix=pick(ix,bl.n);if(bl.mix)ix=shuffle(ix);else ix.sort((a,b)=>a-b);
   ix.forEach(i=>{const q={...bl.q[i]};
    if(q.t==='match'&&!q.ks)q.ks=pick(PW,4);
-   else if(q.t!=='bq'&&!q.k){if(q.prev){const c=shuffle((PV||[]).map(w=>w.k).filter(k=>!usedP.has(k)));q.k=c[0];usedP.add(q.k)}else q.k=free(q.t==='lru'||q.t==='rul')}
-   if(q.t!=='bq'&&!q.k&&q.t!=='match')return;out.push(q)})});
+   if(q.t==='gap'&&q.j==null){const ws=toks(q.i).map(clean);const c=ws.map((w,j)=>j).filter(j=>ws[j].length>2);q.j=c[Math.random()*c.length|0]??0}
+   else if(!['bq','build','gap','ld'].includes(q.t)&&!q.k){if(q.prev){const c=shuffle((PV||[]).map(w=>w.k).filter(k=>!usedP.has(k)));q.k=c[0];usedP.add(q.k)}else q.k=free(q.t==='lru'||q.t==='rul')}
+   if(['lp','rp','pw','lw','tf','lru','rul'].includes(q.t)&&!q.k)return;out.push(q)})});
+ if(P.mixAll){let o=shuffle(out);const ty=q=>q.t==='bq'?(q.pg||'')+q.n:q.t;for(let n=0;n<60;n++){let bad=false;for(let i=1;i<o.length;i++)if(ty(o[i])===ty(o[i-1])||o[i].k&&o[i].k===o[i-1].k){const j=Math.random()*o.length|0;[o[i],o[j]]=[o[j],o[i]];bad=true}if(!bad)break}return o}
  return out}
 function words1(k,types){return types.map(t=>({t,k}))}
 function build(){if(P.seq)return seqB();
@@ -214,6 +216,7 @@ function curQ(){return inSecond?QS[second[0]]:QS[cur]}
 function mark(ok,word,arText){const idx=inSecond?second[0]:cur;
  if(!inSecond){res[idx]=ok?'ok':'bad';first[idx]=ok;if(!ok){second.push(idx);const q=QS[idx];if(q.k)errs.add(q.k);if(q.ks)q.ks.forEach(k=>q.miss&&q.miss.has(k)&&errs.add(k));if(q.i!=null)errs.add('d'+q.i);if(q.rep)errsT.add(q.rep)}}
  const fb=$('#fb');fb.className='fb show '+(ok?'ok':'bad');fb.innerHTML=(ok?['Верно! 👏','Молодец! ⭐','Отлично! ✓'][Math.random()*3|0]:(arText?'Запомни так:':'Правильный ответ отмечен ✓'))+(arText?`<span class="ar">${arText}</span>`:'');
+ {const q=QS[idx];if(q.ex&&(!ok||q.exAll))fb.insertAdjacentHTML('beforeend',`<div class="ex">${q.ex}</div>`)}
  $('#nx').classList.add('show');$('#nx').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function go(){au.pause();if(inSecond){second.shift();second.length?ask():finish();return}
  cur++;if(cur<QS.length)ask();else if(second.length){inSecond=true;ask()}else finish()}
@@ -288,7 +291,7 @@ const R={
   if(!q.fix)opts=shuffle(opts);opts.forEach(o=>g.append(o.el));b.append(g);
   choose(b,opts,o=>o.i===q.c,ok=>{mark(ok);if(s&&s.querySelector('.s2'))s.classList.add('done');
    if(tx&&q.hl){const e=tx.querySelector(`[data-s="${q.hl}"]`);if(e)e.classList.add('hl')}
-   const fb=$('#fb');if(q.ex&&(!ok||q.exAll))fb.insertAdjacentHTML('beforeend',`<div class="ex">${q.ex}</div>`);
+   const fb=$('#fb');
    if(p)setTimeout(()=>play(A[q.au],p),300);fb.scrollIntoView({behavior:'smooth',block:'nearest'})})},
  // ----- перевод (P.ru): слушай → русское значение, русское → арабское слово -----
  lru(q){const b=frame('Послушай. Что это значит?');const p=plBtn(W[q.k].aud);b.append(p);

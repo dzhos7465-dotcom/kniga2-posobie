@@ -281,7 +281,7 @@ const R={
   if(q.h||q.pg)b.parentNode.insertBefore(h(`<div class="bkh">${q.pg?`<span class="pg">стр. ${q.pg}</span>`:''}${q.h?`<span class="ar">${q.n?q.n+' · ':''}${q.h}</span>`:''}</div>`),b.previousElementSibling);
   let tx=null,s=null,p=null;
   if(q.tx){tx=h(`<div class="htx">${q.img?`<img src="${A[q.img]}" alt="">`:''}<div class="ar">${q.tx.map(([id,t])=>`<span data-s="${id}">${t}</span>`).join(' ')}</div></div>`);b.append(tx)}
-  else if(q.img)b.append(h(`<img class="bqimg" src="${A[q.img]}" alt="">`));
+  else if(q.img)b.append(h(`<img class="bqimg"${q.big?' style="width:78%;max-width:340px;aspect-ratio:auto"':''} src="${A[q.img]}" alt="">`));
   const right=q.o[q.c];
   if(q.s){const s1=q.s.replace('___','<u>&nbsp;</u>');const s2=(q.s2||q.s).replace('___',`<span style="color:var(--g4)">${right}</span>`);
    s=h(`<div class="sent ar"><span class="s1">${s1}</span><span class="s2">${s2}</span></div>`);if(!q.s.includes('___')&&!q.s2)s.querySelector('.s2').remove();b.append(s)}

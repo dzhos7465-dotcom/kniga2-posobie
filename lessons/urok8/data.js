@@ -216,8 +216,9 @@ return Object.assign(L8,{NOTES:NOTES8});
 // Прежняя домашка HW (docs/hw/l8-*.html) остаётся для старого сайта; «Учителю» и главная «живой книги» дают ссылки на DZ.
 LESSONS[8].DZ=[
  // решение Джо 29.11: дни недели связываем с переводом (ru: lru — слушай → перевод, rul — перевод → арабское слово); «Поезд недели» убран
- {t:'Дни недели · стр. 73',words:['sabt','ahad','ithnayn','thulatha','arbia','khamis','jumua'],per:1,ru:{lru:7,rul:7},match:1,build:1,gap:1,ld:1},
- {t:'Навещаем родных · стр. 73–77',words:['yazur','khala','layla','wasat','usbu'],per:2,ru:{lru:5,rul:5},match:1,build:1,gap:1,ld:1,prev:1},
+ // части 1–2 — по новым правилам Джо 04.12 (seq — блоки, объяснения при ошибке): см. DZ12 ниже
+ {t:'Дни недели · стр. 73',words:['sabt','ahad','ithnayn','thulatha','arbia','khamis','jumua']},
+ {t:'Навещаем родных · стр. 73–77',words:['yazur','khala','layla','wasat','usbu']},
  // часть 3 — по просьбе Джо 02.12: в основном задания самой книги (seq — блоки по порядку книги, bq — вопрос с шапкой книги и объяснением)
  {t:'Весь урок · задания книги'}];
 
@@ -286,6 +287,49 @@ LESSONS[8].DZ3=(()=>{const L=LESSONS[8],W={};L.words.forEach(w=>W[w.k]=w);
   {n:2,mix:1,q:qPr},{n:1,q:q77}];
 })();
 LESSONS[8].DZ[2].seq=LESSONS[8].DZ3;
+
+// ---------- части 1 и 2 домашки (Джо 04.12): у каждой своя задача, задания книги, его/её, объяснения ----------
+LESSONS[8].DZ12=(()=>{const L=LESSONS[8],W={};L.words.forEach(w=>W[w.k]=w);
+ const a=t=>`<span class="a">${t.replace(/[.،]$/,'')}</span>`,wr=k=>a(W[k].w)+' = '+W[k].ru;
+ const DAYS=['sabt','ahad','ithnayn','thulatha','arbia','khamis','jumua'],NEW=['yazur','khala','layla','wasat','usbu'],T=['lp','rp','pw','lw','tf'];
+ const rnd=a=>[...a].sort(()=>Math.random()-.5);
+ const H75='اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ',x3=L.LX[0],x4=L.LX[1],x5=L.LX[2];
+ const LAY='لَيْلَةَ это вечер накануне: '+a('لَيْلَةَ الثُّلَاثَاءِ')+' = вечер понедельника.';
+ const dEx=i=>'Перевод: '+L.dialogRu[i]+(/لَيْلَةَ/.test(L.dialog[i][1])?' '+LAY:'');
+ const qx3=i=>{const [w1,w2,ans]=x3.items[i],k=ans==='a'?w1:w2;
+  return {t:'bq',n:'٣',h:'اِسْتَمِعْ، وَضَعْ (✓)',pg:'75',lead:'Послушай и выбери картинку',au:'x3_'+i,o:['w_'+w1,'w_'+w2],ot:'pic',c:ans==='a'?0:1,fix:1,ex:wr(k),rep:W[k].w}};
+ const qx4=i=>{const k=x4.key[i];const o=[k,...rnd(x4.pics.map(p=>p[1]).filter(x=>x!==k)).slice(0,3)].map(x=>'w_'+x);
+  return {t:'bq',n:'٤',h:H75,pg:'75',lead:'Послушай и выбери картинку',au:'x4_'+i,o,ot:'pic',c:0,ex:wr(k),rep:W[k].w}};
+ const qx5=(i,pool)=>{const k=x5.key[i];const o=[k,...rnd((pool||x5.key).filter(x=>x!==k)).slice(0,3)].map(x=>W[x].w);
+  return {t:'bq',n:'٥',h:H75,pg:'75',lead:'Послушай и выбери слово',au:'x5_'+i,o,ot:'ar',c:0,ex:wr(k),rep:W[k].w}};
+ const qsil=i=>{const [k,pa,pb,ans]=L.MATCH1.items[i];
+  return {t:'bq',n:'٢',h:'صِلْ',pg:'74',lead:'Послушай слово. Какая картинка, أ или ب?',au:'a_'+k,s:W[k].w,o:['w_'+pa,'w_'+pb],ot:'pic',c:ans==='a'?0:1,fix:1,ex:wr(k),rep:W[k].w}};
+ const word=(k,i)=>({t:T[i%T.length],k,ex:wr(k)+(k==='layla'?' '+LAY:'')});
+ // слушай день → русское значение (повторение дней во второй части)
+ const dayRu=k=>({t:'bq',lead:'Послушай. Что это значит?',au:'a_'+k,o:[W[k].ru,...rnd(DAYS.filter(x=>x!==k)).slice(0,3).map(x=>W[x].ru)],ot:'tx4',c:0,ex:wr(k),rep:W[k].w});
+ const HU=' '+a('ـهُ')+' «его» — про мужчину, '+a('ـهَا')+' «её» — про женщину.';
+ const H77='تَبَادَلِ السُّؤَالَ وَالْجَوَابَ مَعَ زَمِيلِكَ، كَمَا فِي الْمِثَالِ';
+ const fr=([img,q,d,f,who,n,pg])=>{const r=f?'أَزُورُهَا':'أَزُورُهُ';
+  return {t:'bq',n,h:H77,pg,img,lead:'Его или её? Выбери ответ',s:q+'<br>___ '+d+'.',fill:1,o:['أَزُورُهُ','أَزُورُهَا'],ot:'ar',c:f,fix:1,ex:'На картинке '+who+': '+a(r)+'.'+HU,rep:q+' '+r+' '+d+'.'}};
+ const FR_M=[['w_khal','مَتَى تَزُورُ خَالَكَ؟','يَوْمَ الْأَحَدِ',0,'дядя (брат мамы) — мужчина','٢','77'],['w_jadd','مَتَى تَزُورُ جَدَّكَ؟','يَوْمَ السَّبْتِ',0,'дедушка — мужчина','٢','77'],['w_sadiq','مَتَى تَزُورُ صَدِيقَكَ؟','يَوْمَ الثُّلَاثَاءِ',0,'друг — мужчина','٢','77']].map(fr),
+  FR_F=[['w_khala','مَتَى تَزُورُ خَالَتَكَ؟','يَوْمَ الْخَمِيسِ',1,'тётя (сестра мамы) — женщина','٣','77'],['w_jadda','مَتَى تَزُورُ جَدَّتَكَ؟','يَوْمَ الْأَحَدِ',1,'бабушка — женщина','٣','77'],['b_ibna','مَتَى تَزُورُ ابْنَتَكَ؟','يَوْمَ السَّبْتِ',1,'дочь — девочка','٣','77']].map(fr);
+ const dl=(t,i)=>({t,i,ex:dEx(i),rep:L.dialog[i][1]});
+ const P1=[
+  {n:7,mix:1,q:DAYS.map(word)},
+  {mix:1,q:[{t:'match'},{t:'match'},{t:'lru'},{t:'lru'},{t:'lru'},{t:'rul'},{t:'rul'},{t:'rul'}]},
+  {n:2,q:[0,1,2,3,4,5,6].map(i=>qx5(i,DAYS))},{n:1,q:[0,3].map(qx3)},
+  {n:1,q:[dl('build',1),dl('build',3)]},{n:1,q:[1,3,5].map(i=>dl('gap',i))},{n:1,q:[1,3,5].map(i=>dl('ld',i))}];
+ const P2=[
+  {mix:1,q:NEW.map(word)},
+  {mix:1,q:[{t:'match'},{t:'lru'},{t:'lru'},{t:'lru'},{t:'rul'},{t:'rul'}]},
+  {n:2,q:[5,7,8,10,11].map(qsil)},{n:2,q:[1,2,5,6].map(qx3)},{n:1,q:[0,1,4,5].map(qx4)},
+  {n:1,q:FR_M},{n:1,q:FR_F},
+  {n:1,q:[4,5,6,7].map(i=>dl('ld',i))},{n:1,q:[3,5,7].map(i=>dl('gap',i))},
+  {n:2,mix:1,q:DAYS.map(dayRu)},{n:1,q:[0,1,2,3,4,5,6].map(i=>qx5(i,DAYS))},
+  {mix:1,q:[{t:'lp',prev:1},{t:'rp',prev:1}]}];
+ return [P1,P2];
+})();
+LESSONS[8].DZ[0].seq=LESSONS[8].DZ12[0];LESSONS[8].DZ[1].seq=LESSONS[8].DZ12[1];LESSONS[8].DZ[0].mixAll=LESSONS[8].DZ[1].mixAll=1;
 
 // ---------- «Поезд недели» и «Неделя Мухаммада» (живая книга стр. ٧٣ и домашка) ----------
 // Опора для каждого дня — то, что дети уже знают: числа ١–٥ из книги 1 (الْأَحَد ← وَاحِد/أَحَد …), 🕌 у الْجُمُعَة.

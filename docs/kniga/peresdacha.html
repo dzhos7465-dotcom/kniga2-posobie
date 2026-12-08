@@ -54,6 +54,8 @@ a{color:inherit}
 .gold{color:#3b2a00;background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--gold2),0 10px 18px rgba(200,140,0,.25)}
 .dark{color:#fff;background:linear-gradient(180deg,var(--g3),var(--g4));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #14502a}
 .wht{color:var(--g4);background:linear-gradient(180deg,#fff,#f3f8ee);box-shadow:inset 0 0 0 2px #dcebd2,0 4px 0 #cfe0c2}
+.tnote{margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#fff7d6;box-shadow:inset 0 0 0 2px #ffe08a;font-size:14px;line-height:1.4;color:#7a5200}
+.tre{flex:none;width:36px;height:32px;border-radius:10px;background:rgba(255,255,255,.22);color:#fff;font:900 18px/1 Nunito}
 .hint{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
 /* экзамен: верхняя полоса */
 .bar{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;
@@ -397,6 +399,10 @@ const plBtn=(k,sm)=>{const b=h(`<button class="pl${sm?' sm':''}" aria-label="С�
 // S={name,mode,start,deadline,order:[номер вопроса],pick:{q:вариант},sh:{q:[порядок вариантов ответа]},ans:{q:ответ},cur,done,end,timeout}
 let S=LS.get(KEY),tick=null;
 const save=()=>LS.set(KEY,S);
+// учитель (вошёл кодом на главной или здесь): экзамен можно проходить сколько угодно раз
+const isT=()=>{try{return localStorage.getItem('knT')===TEACH_H}catch(e){return false}};
+function again(){LS.del(KEY);S=null;clearInterval(tick);au.pause();closeOv();startScreen()}
+function againAsk(){ov(`<h3>Пройти заново?</h3><p>Ответы этой попытки на этом устройстве удалятся.</p><button class="btn gold" id="ag">↺ Пройти заново</button><button class="btn wht" id="cl">Отмена</button>`);$('#ag').onclick=again;$('#cl').onclick=closeOv}
 const V=qi=>EKZ[qi].v[S.pick[qi]];
 const lesOf=qi=>V(qi).les||EKZ[qi].les,pgOf=qi=>V(qi).pg||EKZ[qi].pg;
 function newState(name){const other=LS.get(OTHER);const order=[];
@@ -419,6 +425,7 @@ function startScreen(){
  app.innerHTML=head()+`<div class="card"><div class="stats"><div class="stat"><b>${EKZ.length}</b><span>вопросов</span></div><div class="stat"><b>${EKZ_MINUTES}</b><span>минут</span></div><div class="stat"><b>100</b><span>баллов</span></div></div>
  <ul class="rules"><li><i>🎧</i><span>Включи звук или надень наушники.</span></li><li><i>☝️</i><span>Попытка одна. Ответ можно поменять, пока не нажал «Дальше».</span></li>
  <li><i>⏱</i><span>На всё ${EKZ_MINUTES} минут. Если закрыть страницу, время идёт дальше.</span></li><li><i>📖</i><span>Ошибки и объяснения — в конце.</span></li></ul>
+ ${isT()?'<div class="tnote">👨‍🏫 Вы вошли как учитель: экзамен можно проходить сколько угодно раз. Кнопка ↺ — начать заново.</div>':''}
  <input class="name" id="nm" placeholder="Твоё имя и фамилия" autocomplete="off" maxlength="30" value="${esc(LS.get('ekz2:name')||'')}">
  <button class="btn gold" id="go">${RE?"Начать пересдачу":"Начать экзамен"} ▶</button></div>`;
  longPress($('#bdg'));
@@ -432,11 +439,11 @@ function timeUp(){if(S.done)return;S.done=true;S.timeout=true;S.end=S.deadline;s
  $('#ok1').onclick=()=>{closeOv();result()}}
 function ask(){if(S.done)return result();if(Date.now()>=S.deadline)return timeUp();
  const qi=S.order[S.cur],q=EKZ[qi],v=V(qi);window.scrollTo(0,0);
- app.innerHTML=`<div class="bar"><div class="brow"><div class="sec"><b>${q.sec}</b>${EKZ_SEC[q.sec]}</div><div class="num">${S.cur+1} / ${EKZ.length}</div><div class="tm" id="tm"></div></div>
+ app.innerHTML=`<div class="bar"><div class="brow"><div class="sec"><b>${q.sec}</b>${EKZ_SEC[q.sec]}</div><div class="num">${S.cur+1} / ${EKZ.length}</div><div class="tm" id="tm"></div>${isT()?'<button class="tre" id="tre" aria-label="Заново">↺</button>':''}</div>
   <div class="prog">${S.order.map((_,i)=>`<i class="${i<S.cur?'d':i===S.cur?'n':''}"></i>`).join('')}</div></div>
   <div class="qcard"><div class="lead">${v.lead||q.lead}</div><div id="body"></div></div>
   <div class="foot"><button class="btn dark" id="nx" disabled>${S.cur+1<EKZ.length?'Дальше ›':'Закончить экзамен ✓'}</button></div>`;
- timer();const b=$('#body');const set=a=>{S.ans[qi]=a;save();$('#nx').disabled=a==null};
+ timer();if($('#tre'))$('#tre').onclick=againAsk;const b=$('#body');const set=a=>{S.ans[qi]=a;save();$('#nx').disabled=a==null};
  Q[q.t](b,qi,q,v,S.ans[qi],set,false);$('#nx').disabled=S.ans[qi]==null;
  $('#nx').onclick=()=>{FX.tap();au.pause();S.cur++;if(S.cur>=EKZ.length){S.done=true;S.end=Date.now();save();clearInterval(tick);result()}else{save();ask()}}}
 // ---------- виды вопросов: b — куда рисовать, ans — сохранённый ответ, set — записать ответ, pr — режим тренировки (сразу ✓/✕) ----------
@@ -500,9 +507,10 @@ function result(){clearInterval(tick);au.pause();if(!S.finFx){S.finFx=1;save();s
   <div class="shot">📸 Сделай скриншот этого экрана и отправь учителю</div>
   <div class="acts">${wrong.length?`<button class="btn gold" id="mis">📖 Мои ошибки <small>· ${wrong.length}</small></button>`:''}
   <button class="btn ${wrong.length?'dark':'gold'}" id="fix">💪 Исправь ошибки</button>
-  ${pass?'<button class="btn wht" id="cert">🎓 Моя грамота</button>':''}</div>`;
+  ${pass?'<button class="btn wht" id="cert">🎓 Моя грамота</button>':''}
+  ${isT()?'<button class="btn wht" id="agn">↺ Пройти заново <small>· учитель</small></button>':''}</div>`;
  longPress($('#bdg'));
- $('#mis')&&($('#mis').onclick=mistakes);$('#fix').onclick=practice;$('#cert')&&($('#cert').onclick=cert)}
+ $('#agn')&&($('#agn').onclick=againAsk);$('#mis')&&($('#mis').onclick=mistakes);$('#fix').onclick=practice;$('#cert')&&($('#cert').onclick=cert)}
 // ---------- мои ошибки ----------
 function goPage(l,p){try{localStorage.setItem('kn'+l+'pg',JSON.stringify(an(p)))}catch(e){}}
 function repLink(qi){const l=lesOf(qi),p=pgOf(qi);return `<a class="rep" href="${l}.html" target="_blank" data-l="${l}" data-p="${p}">📖 Повторить: урок ${l}, стр. ${p}</a>`}
@@ -571,7 +579,7 @@ function closeOv(){$('#ov').classList.remove('show')}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function teacherWin(){const known=LS.get('knT')===TEACH_H||localStorage.getItem('knT')===TEACH_H;
  const menu=()=>{ov(`<h3>Учителю</h3><p>Сбросить ${RE?'пересдачу':'экзамен'} на этом устройстве? Ответы ${S&&S.name?'«'+esc(S.name)+'» ':''}удалятся, можно начать заново.</p><button class="btn gold" id="rs">Сбросить попытку</button><button class="btn wht" id="cl">Отмена</button>`);
-  $('#rs').onclick=()=>{LS.del(KEY);S=null;clearInterval(tick);closeOv();startScreen()};$('#cl').onclick=closeOv};
+  $('#rs').onclick=again;$('#cl').onclick=closeOv};
  if(known)return menu();
  ov(`<h3>Учителю</h3><p>Введите код учителя</p><input type="password" inputmode="numeric" maxlength="8" id="pin" autocomplete="off"><div class="err" id="err"></div><button class="btn gold" id="in">Войти</button><button class="btn wht" id="cl">Отмена</button>`);
  const go1=async()=>{if(await sha('kniga2:'+$('#pin').value)===TEACH_H){try{localStorage.setItem('knT',TEACH_H)}catch(e){}menu()}else{$('#err').textContent='Неверный код';$('#pin').value=''}};

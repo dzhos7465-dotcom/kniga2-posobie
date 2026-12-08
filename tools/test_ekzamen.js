@@ -18,10 +18,11 @@ const [dev, out, wrongEvery = '3', page0 = 'ekzamen', shotAll = '1'] = process.a
   await p.goto(base + page0 + '.html'); await p.waitForTimeout(600); await shot('00-start'); await over('start');
   await p.fill('#nm', 'Тест Ученик'); await p.click('#go'); await p.waitForTimeout(400);
   let wrongN = 0;
-  for (let i = 0; i < 40; i++) {
+  const NQ = await p.evaluate(() => EKZ.length);
+  for (let i = 0; i < NQ; i++) {
     const t = await p.evaluate(() => { const qi = S.order[S.cur]; return { qi, t: EKZ[qi].t, id: EKZ[qi].id, n: (EKZ[qi].v[S.pick[qi]].m || EKZ[qi].v[S.pick[qi]].w || []).length } });
     const wrong = +wrongEvery && i % +wrongEvery === 1;
-    if (t.t === 'match') { for (let j = 0; j < t.n; j++) { const k = wrong && j < 2 ? 1 - j : j; await p.click(`.mt .o.ar[data-j="${j}"]:not([style*="grid-column: 1"])`, { position: { x: 10, y: 10 } }).catch(async () => { await p.locator('.mt > .o').filter({ has: p.locator(':scope') }).nth(0).click() });
+    if (t.t === 'match') { for (let j = 0; j < t.n; j++) { const k = wrong ? (j + 1) % t.n : j; await p.click(`.mt .o.ar[data-j="${j}"]:not([style*="grid-column: 1"])`, { position: { x: 10, y: 10 } }).catch(async () => { await p.locator('.mt > .o').filter({ has: p.locator(':scope') }).nth(0).click() });
         await p.locator(`.mt > .o[data-j="${k}"]`).nth(1).click(); } }
     else if (t.t === 'build') { const order = wrong ? [1, 0, 2] : [0, 1, 2]; for (const j of order) { const w = await p.evaluate(([qi, j]) => EKZ[qi].v[S.pick[qi]].w[j], [t.qi, j]); await p.locator('.chips .chip', { hasText: w }).first().click() } }
     else await p.click(`.opts .o[data-j="${wrong ? 1 : 0}"]`);

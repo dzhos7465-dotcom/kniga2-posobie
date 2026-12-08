@@ -232,12 +232,12 @@ const save=()=>LS.set(KEY,S);
 const V=qi=>EKZ[qi].v[S.pick[qi]];
 const lesOf=qi=>V(qi).les||EKZ[qi].les,pgOf=qi=>V(qi).pg||EKZ[qi].pg;
 function newState(name){const other=LS.get(OTHER);const order=[];
- SECS.forEach(sc=>order.push(...shuffle(EKZ.map((q,i)=>i).filter(i=>EKZ[i].sec===sc))));
+ SECS.forEach(sc=>[1,2,3].forEach(l=>order.push(...shuffle(EKZ.map((q,i)=>i).filter(i=>EKZ[i].sec===sc&&(EKZ[i].lv||2)===l)))));
  const pick={},sh={};EKZ.forEach((q,i)=>{let c=q.v.map((_,j)=>j);if(other&&other.pick&&c.length>1)c=c.filter(j=>j!==other.pick[i]);pick[i]=c[Math.random()*c.length|0];
   const v=q.v[pick[i]];if(q.t==='match')sh[i]={l:shuffle(v.m.map((_,j)=>j)),r:shuffle(v.m.map((_,j)=>j))};else if(q.t==='build')sh[i]=shuffle(v.w.map((_,j)=>j));else sh[i]=shuffle(v.o.map((_,j)=>j))});
  const t=Date.now();return{name,mode:MODE,start:t,deadline:t+EKZ_MINUTES*60000,order,pick,sh,ans:{},cur:0,done:false}}
 function right(qi,ans){const q=EKZ[qi],v=V(qi);if(ans==null)return false;
- if(q.t==='match')return v.m.every((_,j)=>ans[j]===j);
+ if(q.t==='match')return v.m.filter((_,j)=>ans[j]===j).length>=v.m.length-2; // «Соедини»: одна путаница (две пары поменяны местами) прощается
  if(q.t==='build')return ans.length===v.w.length&&ans.every((x,j)=>v.w[x]===v.w[j]);
  return ans===0}
 function score(){let n=0;EKZ.forEach((q,i)=>{if(right(i,S.ans[i]))n++});return n}
@@ -302,7 +302,7 @@ const Q={pic:choiceQ,ch:choiceQ,
    if(owner!=null&&!cur){delete a[owner];draw();if(!pr)set(full()?{...a}:null);return}
    if(!cur){e.animate&&e.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250});return}
    if(owner!=null)delete a[owner];a[+cur.dataset.j]=k;cur=null;draw();
-   if(pr){if(full()){const ok=v.m.every((_,j)=>a[j]===j);pr(ok,null,null,a)}}else set(full()?{...a}:null)};
+   if(pr){if(full()){const ok=v.m.filter((_,j)=>a[j]===j).length>=n-2;pr(ok,null,null,a)}}else set(full()?{...a}:null)};
   L.forEach(e=>e.onclick=()=>tapL(e));Rr.forEach(e=>e.onclick=()=>tapR(e));draw();
   return{lock(){[...L,...Rr].forEach(e=>e.onclick=null)},show(){L.forEach(e=>{const j=+e.dataset.j;const r=Rr.find(x=>+x.dataset.j===a[j]);const ok=a[j]===j;[e,r].forEach(x=>x&&x.classList.add(ok?'ok':'bad'))})}}},
  build(b,qi,q,v,ans,set,pr){b.append(h(`<div class="ru">${v.ru}</div>`));

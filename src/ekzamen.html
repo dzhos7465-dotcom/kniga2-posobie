@@ -119,6 +119,7 @@ a{color:inherit}
 .lvl .ar{display:block;font-size:30px;line-height:1.3;color:#ffe58a;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .lvl span{display:block;font-size:17px}
 .lvl.fail span{font-size:16px;line-height:1.3}
+.lvl .vr{display:block;font-size:13px;color:#eaffd9;margin-top:3px}
 .rbox{margin:12px 12px 0;padding:12px 14px;border-radius:22px;background:#fff;box-shadow:var(--sh)}
 .rh{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:13px;margin-bottom:6px}
 .srow{display:grid;grid-template-columns:26px 1fr 96px 40px;align-items:center;gap:8px;font-size:14px;height:22px}
@@ -240,16 +241,14 @@ function right(qi,ans){const q=EKZ[qi],v=V(qi);if(ans==null)return false;
  if(q.t==='build')return ans.length===v.w.length&&ans.every((x,j)=>v.w[x]===v.w[j]);
  return ans===0}
 function score(){let n=0;EKZ.forEach((q,i)=>{if(right(i,S.ans[i]))n++});return n}
-function level(sc){return EKZ_LEVELS.find(l=>sc>=l[0])||null}
-// код проверки: учитель сверяет на главной книги (учительская версия → Домашки → Экзамен)
-function code(name,sc,date,mode){const s=`ekz2|${name.trim().toLowerCase()}|${sc}|${date}|${mode}`;let x=5381;for(const ch of s)x=((x*33)^ch.codePointAt(0))>>>0;
- const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++){o+=A[x%32];x=Math.floor(x/32)}return o}
+const pts=n=>Math.round(n/EKZ.length*100); // баллы из 100
+function level(p){return EKZ_LEVELS.find(l=>p>=l[0])||null}
 const dstr=t=>new Date(t).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
 const mmss=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return m+':'+String(s).padStart(2,'0')};
 // ---------- экраны ----------
 function head(){return `<div class="hd"><div class="top"><div class="badge" id="bdg">🏆</div><div class="tt"><div class="ar">اِخْتِبَارٌ</div><small>Экзамен · книга 2 · уроки 1–8</small>${RE?'<span class="rtag">↺ Пересдача</span>':''}</div></div></div>`}
 function startScreen(){
- app.innerHTML=head()+`<div class="card"><div class="stats"><div class="stat"><b>${EKZ.length}</b><span>вопросов</span></div><div class="stat"><b>${EKZ_MINUTES}</b><span>минут</span></div><div class="stat"><b>🎧</b><span>со звуком</span></div></div>
+ app.innerHTML=head()+`<div class="card"><div class="stats"><div class="stat"><b>${EKZ.length}</b><span>вопросов</span></div><div class="stat"><b>${EKZ_MINUTES}</b><span>минут</span></div><div class="stat"><b>100</b><span>баллов</span></div></div>
  <ul class="rules"><li><i>🎧</i><span>Включи звук или надень наушники.</span></li><li><i>☝️</i><span>Попытка одна. Ответ можно поменять, пока не нажал «Дальше».</span></li>
  <li><i>⏱</i><span>На всё ${EKZ_MINUTES} минут. Если закрыть страницу, время идёт дальше.</span></li><li><i>📖</i><span>Ошибки и объяснения — в конце.</span></li></ul>
  <input class="name" id="nm" placeholder="Твоё имя и фамилия" autocomplete="off" maxlength="30" value="${esc(LS.get('ekz2:name')||'')}">
@@ -319,18 +318,17 @@ function stats(){const sec={},les={};EKZ.forEach((q,i)=>{const ok=right(i,S.ans[
   (sec[q.sec]=sec[q.sec]||[0,0])[1]++;if(ok)sec[q.sec][0]++;(les[l]=les[l]||[0,0])[1]++;if(ok)les[l][0]++});return{sec,les}}
 const colr=p=>p>=.8?'linear-gradient(90deg,#4cc46a,#1fa85a)':p>=.6?'linear-gradient(90deg,#ffd34d,#ffbf1f)':'linear-gradient(90deg,#ff9a8a,#e2574c)';
 function result(){clearInterval(tick);au.pause();if(!S.finFx){S.finFx=1;save();setTimeout(()=>FX.done(),300)}
- const sc=score(),n=EKZ.length,lv=level(sc)||[0,'نَاجِحٌ','Сдан'],pass=sc>=EKZ_PASS,{sec,les}=stats(),date=dstr(S.end||Date.now());
+ const sc=score(),n=EKZ.length,P=pts(sc),lv=level(P)||[0,'نَاجِحٌ','Сдан'],pass=P>=EKZ_PASS,{sec,les}=stats(),date=dstr(S.end||Date.now());
  const used=mmss(Math.min(S.end,S.deadline)-S.start),wrong=EKZ.map((_,i)=>i).filter(i=>!right(i,S.ans[i]));
  window.scrollTo(0,0);
  app.innerHTML=`<div class="res"><div class="rtop"><div class="badge" id="bdg">🏆</div><div class="rnm"><b>${esc(S.name)}</b><small>Экзамен · книга 2 · ${date} · ⏱ ${used}${S.timeout?' · время вышло':''}</small></div>
   <div class="att${RE?' re':''}">${RE?'↺ пересдача':'сдача'}</div></div>
-  <div class="rmid"><div class="ring" style="--p:${sc/n*100}"><div><span><b>${sc}</b><small>из ${n}</small></span></div></div>
-  <div class="lvl${pass?'':' fail'}">${pass?`<span class="ar">${lv[1]}</span><span>${lv[2]} · экзамен сдан ✓</span>`:`<span class="ar">حَاوِلْ مَرَّةً أُخْرَى</span><span>Не сдал. Нужно ${EKZ_PASS} из ${n}.<br>Будет пересдача.</span>`}</div></div></div>
+  <div class="rmid"><div class="ring" style="--p:${P}"><div><span><b>${P}</b><small>из 100</small></span></div></div>
+  <div class="lvl${pass?'':' fail'}">${pass?`<span class="ar">${lv[1]}</span><span>${lv[2]} · экзамен сдан ✓</span><small class="vr">верно ${sc} из ${n}</small>`:`<span class="ar">حَاوِلْ مَرَّةً أُخْرَى</span><span>Не сдал. Нужно ${EKZ_PASS} из 100.<br>Будет пересдача.</span><small class="vr">верно ${sc} из ${n}</small>`}</div></div></div>
   <div class="rbox"><div class="rh"><span>Разделы</span><span>верно</span></div>
   ${SECS.map(k=>{const [o,t]=sec[k];return `<div class="srow"><b>${k}</b><span class="t">${EKZ_SEC[k]}</span><div class="bb"><i style="width:${o/t*100}%;background:${colr(o/t)}"></i></div><span class="n">${o}/${t}</span></div>`}).join('')}
   <div class="rh" style="margin-top:8px"><span>Уроки</span><span>верно</span></div>
-  <div class="lrow">${[1,2,3,4,5,6,7,8].map(l=>{const [o,t]=les[l]||[0,0];return `<div class="lc"><div class="col"><i style="height:${t?o/t*100:0}%;background:${colr(t?o/t:0)}"></i></div><b>${o}/${t}</b>ур. ${l}</div>`}).join('')}</div>
-  <div class="code"><span>Код проверки</span><b>${code(S.name,sc,date,MODE)}</b></div></div>
+  <div class="lrow">${[1,2,3,4,5,6,7,8].map(l=>{const [o,t]=les[l]||[0,0];return `<div class="lc"><div class="col"><i style="height:${t?o/t*100:0}%;background:${colr(t?o/t:0)}"></i></div><b>${o}/${t}</b>ур. ${l}</div>`}).join('')}</div></div>
   <div class="shot">📸 Сделай скриншот этого экрана и отправь учителю</div>
   <div class="acts">${wrong.length?`<button class="btn gold" id="mis">📖 Мои ошибки <small>· ${wrong.length}</small></button>`:''}
   <button class="btn ${wrong.length?'dark':'gold'}" id="fix">💪 Исправь ошибки</button>
@@ -391,11 +389,11 @@ function practice(){const wrong=S.order.filter(i=>!right(i,S.ans[i]));
   $('#bk').onclick=$('#bk2').onclick=result;$('#again').onclick=practice};
  step()}
 // ---------- грамота ----------
-function cert(){const sc=score(),lv=level(sc)||[0,'نَاجِحٌ','Сдан'];window.scrollTo(0,0);
+function cert(){const sc=score(),P=pts(sc),lv=level(P)||[0,'نَاجِحٌ','Сдан'];window.scrollTo(0,0);
  app.innerHTML=`<div class="mh"><button class="back" id="bk">‹</button><h2>Моя грамота<small>сохрани скриншотом</small></h2></div>
  <div class="cert"><div class="ci"><div class="h">شَهَادَةٌ</div><div class="medal">🏆</div><div class="t1">Грамота вручается</div><div class="nm">${esc(S.name)}</div>
  <div class="t2">за успешную сдачу экзамена<br>по книге 2</div><div class="bk ar">الْعَرَبِيَّةُ بَيْنَ يَدَيْ أَوْلَادِنَا</div>
- <div class="lv"><span class="ar">${lv[1]}</span><span>${lv[2]} · ${sc} из ${EKZ.length}</span></div>
+ <div class="lv"><span class="ar">${lv[1]}</span><span>${lv[2]} · ${P} баллов из 100</span></div>
  <div class="ft"><span>${dstr(S.end)}</span><span class="ar" style="font-size:20px">بَارَكَ اللهُ فِيكَ</span></div></div></div>
  <div class="acts"><button class="btn gold" id="bk2">← К итогу</button></div>`;FX.done();
  $('#bk').onclick=$('#bk2').onclick=result}

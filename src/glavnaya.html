@@ -184,7 +184,7 @@ function ekzCard(){const c=$('#ekz');if(typeof EKZON==='undefined'||!EKZON)retur
  if(teacher){c.href='ekzamen.html';c.classList.add('on');$('.ic',c).textContent='🏆';$('.r',c).textContent='Экзамен по книге · уроки 1–8'}
  else{c.classList.add('lk');$('.ic',c).textContent='🔒';$('.r',c).textContent='Экзамен · откроет учитель';c.onclick=e=>{e.preventDefault();pinWin()}}}
 function ekzRows(){if(typeof EKZON==='undefined'||!EKZON)return '';
- return `<h4>🏆 Экзамен</h4><div class="hwl"><a href="ekzamen.html" target="_blank">Экзамен<small>для всех детей · детям на главной не видна</small></a><button class="cp" data-u="ekzamen.html">Копировать</button></div>
+ return `<h4>🏆 Экзамен</h4>${typeof PROBAON!=='undefined'&&PROBAON?`<div class="hwl"><a href="proba.html" target="_blank">Пробный экзамен<small>для урока в Zoom · по одному вопросу каждого вида</small></a><button class="cp" data-u="proba.html">Копировать</button></div>`:''}<div class="hwl"><a href="ekzamen.html" target="_blank">Экзамен<small>для всех детей · детям на главной не видна</small></a><button class="cp" data-u="ekzamen.html">Копировать</button></div>
  <div class="hwl"><a href="peresdacha.html" target="_blank">Пересдача<small>только тем, кто не сдал · детям не видна</small></a><button class="cp" data-u="peresdacha.html">Копировать</button></div>`}
 function ekzBind(){}
 // окна

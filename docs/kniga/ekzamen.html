@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Экзамен · книга 2 · اِخْتِبَارٌ</title>
+<meta property="og:title" content="Экзамен · книга 2 · اِخْتِبَارٌ">
+<meta property="og:description" content="40 вопросов · 40 минут · уроки 1–8">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/ekzamen.html">
+<meta property="og:image" content="https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/ekzamen.jpg?v=316e3318">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f8a3d">
+<style>
+@font-face{font-family:'Lalezar';src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lalezar';src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Naskh';font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url(fonts/nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:'Nunito';font-weight:900;src:url(fonts/nunito-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:'Nunito';font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-03FF,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-03FF,U+2000-206F}
+:root{--g1:#9fdc6e;--g2:#5fb84f;--g3:#2f8a3d;--g4:#22713a;--bg:#f2f6ec;--ink:#24301f;--mute:#6f7b68;--gold:#ffbf1f;--gold2:#e79b00;
+ --ok:#1fa85a;--bad:#e2574c;--r2:18px;--r3:28px;--sh:0 1px 1px rgba(30,50,20,.06),0 4px 10px rgba(30,50,20,.07),0 14px 30px rgba(30,50,20,.09)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font:800 17px/1.35 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column}
+.ar{font-family:Naskh,serif;font-weight:700;direction:rtl}
+.a{font-family:Naskh,serif;font-weight:700;font-size:1.25em;color:var(--g4);unicode-bidi:isolate;direction:rtl}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+/* шапка */
+.hd{position:relative;padding:calc(18px + env(safe-area-inset-top)) 20px 62px;color:#fff;
+ background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 70%,var(--g4) 100%);border-radius:0 0 34px 34px;overflow:hidden}
+.hd::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;gap:12px}
+.badge{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:30px;color:#3b2a00;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 var(--gold2),0 8px 16px rgba(0,0,0,.18)}
+.tt{flex:1;min-width:0}.tt .ar{font-size:30px;line-height:1.35;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tt small{display:block;font-size:15px;color:#eaffd9}
+.rtag{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:10px;background:#fff3d6;color:#8a5a00;font-size:14px}
+/* карточка */
+.card{position:relative;margin:-44px 14px 18px;padding:20px 16px;border-radius:var(--r3);background:#fff;box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{padding:14px 6px;border-radius:var(--r2);background:#f3f8ee;text-align:center}
+.stat b{display:block;font:900 30px/1.1 Nunito;color:var(--g4)}.stat span{color:var(--mute);font-size:14px}
+.rules{list-style:none;margin:0 0 16px;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}.rules li i{font-style:normal;flex:none;width:28px;text-align:center}
+.name{width:100%;padding:16px;border-radius:var(--r2);border:3px solid #dcebd2;text-align:center;font:900 20px Nunito;color:var(--g4);outline:none;background:#fff}
+.name:focus{border-color:var(--g2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:14px;border-radius:var(--r2);font:900 21px Nunito;margin-top:14px;transition:transform .1s,opacity .2s}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.gold{color:#3b2a00;background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--gold2),0 10px 18px rgba(200,140,0,.25)}
+.dark{color:#fff;background:linear-gradient(180deg,var(--g3),var(--g4));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #14502a}
+.wht{color:var(--g4);background:linear-gradient(180deg,#fff,#f3f8ee);box-shadow:inset 0 0 0 2px #dcebd2,0 4px 0 #cfe0c2}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+/* экзамен: верхняя полоса */
+.bar{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;
+ background:linear-gradient(160deg,var(--g2),var(--g3) 60%,var(--g4));box-shadow:0 6px 18px rgba(20,60,20,.18);border-radius:0 0 22px 22px}
+.brow{display:flex;align-items:center;gap:10px}
+.sec{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec b{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:6px;border-radius:9px;background:rgba(255,255,255,.22);font:900 17px/1 Nunito}
+.num{padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.16);font-size:15px;white-space:nowrap}
+.tm{padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.95);color:var(--g4);font:900 17px/1 Nunito;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm.low{background:#fff3c4;color:#8a5a00;box-shadow:0 0 0 3px rgba(255,191,31,.6)}
+.prog{display:flex;gap:3px;margin-top:10px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+.prog i.d{background:#c9f7a8}.prog i.n{background:var(--gold)}
+.qcard{margin:16px 14px 0;padding:20px 16px 18px;border-radius:var(--r3);background:#fff;box-shadow:var(--sh);flex:1}
+.lead{text-align:center;color:var(--mute);font-size:17px;margin-bottom:14px}
+.foot{position:sticky;bottom:0;z-index:4;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(242,246,236,0),var(--bg) 30%)}
+.foot .btn{margin:0}
+/* содержимое вопросов */
+.pl{display:grid;place-items:center;margin:2px auto 16px;width:104px;height:104px;border-radius:50%;
+ background:linear-gradient(180deg,var(--g2),var(--g4));box-shadow:0 0 0 11px #e6f3dc,0 8px 18px rgba(30,90,40,.3);transition:box-shadow .3s}
+.pl svg{width:42px;height:42px;fill:#fff;margin-left:6px}
+.pl.on{box-shadow:0 0 0 11px #ffe9a8,0 0 30px 8px rgba(255,191,31,.55)}
+.pl.sm{width:52px;height:52px;margin:0;box-shadow:0 0 0 6px #e6f3dc,0 4px 10px rgba(30,90,40,.25);flex:none}
+.pl.sm svg{width:22px;height:22px;margin-left:3px}.pl.sm.on{box-shadow:0 0 0 6px #ffe9a8,0 0 18px 5px rgba(255,191,31,.55)}
+.sent{padding:14px;border-radius:var(--r2);background:#f3f8ee;text-align:center;font-size:30px;line-height:1.75;margin-bottom:16px}
+.sent u{display:inline-block;min-width:84px;height:1.2em;vertical-align:-.1em;border-bottom:3px dashed var(--g2);text-decoration:none;color:var(--g4)}
+.ru{text-align:center;font:900 26px/1.3 Nunito;color:var(--g4);margin-bottom:16px}
+.htx{padding:12px 14px;border-radius:var(--r2);background:#fffdf3;box-shadow:inset 0 0 0 2px #f1e6b8;margin-bottom:14px;font-size:23px;line-height:1.9;text-align:right}
+.htx span{border-radius:8px;padding:0 3px}.htx span.hl{background:#ffe58a;box-shadow:0 0 0 2px #ffd54a}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c1{grid-template-columns:1fr}
+.o{position:relative;min-height:64px;padding:12px 10px;border-radius:var(--r2);background:linear-gradient(180deg,#fff,#f6f9f2);
+ box-shadow:var(--sh),inset 0 0 0 2px #e4eedb;text-align:center;font-size:19px;transition:transform .15s,box-shadow .2s,background .2s}
+.o.ar{font-size:29px;line-height:1.5}
+.o.ar.long{font-size:23px}
+.o.pic{padding:6px}.o img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.o.sel{background:linear-gradient(180deg,#fff8de,#ffeeb0);box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,191,31,.45)}
+.o.sel::after{content:'✓';position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:#fff;font:900 16px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.o.ok{background:linear-gradient(180deg,#eafff0,#c9f5d6);box-shadow:0 0 0 3px var(--ok),0 0 22px rgba(31,168,90,.35)}
+.o.bad{background:linear-gradient(180deg,#fff1ee,#ffd9d2);box-shadow:0 0 0 3px var(--bad);animation:shk .4s}
+.o.ok::after,.o.bad::after{position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 16px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.o.ok::after{content:'✓';background:var(--ok)}.o.bad::after{content:'✕';background:var(--bad)}
+.o.dim{opacity:.45}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* соедини */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.mt .o{min-height:76px;display:flex;align-items:center;justify-content:center}
+.mt .o.pic img{width:76px;height:76px}
+.mt .o.ru{font-size:18px}
+.mt .o .pn{position:absolute;top:-9px;right:-9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 15px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.mt .o.cur{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,191,31,.5)}
+.mhint{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+/* собери фразу */
+.line{min-height:74px;padding:10px;border-radius:var(--r2);background:#f3f8ee;display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:rtl;margin-bottom:14px;box-shadow:inset 0 0 0 2px #dcebd2}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;min-height:60px}
+.chip{padding:6px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#f6f9f2);box-shadow:var(--sh),inset 0 0 0 2px #e4eedb;font-size:28px;line-height:1.5}
+.chip.in{background:#fff;box-shadow:inset 0 0 0 2px #cfe6bf}
+/* итог */
+.res{padding:calc(14px + env(safe-area-inset-top)) 16px 16px;color:#fff;background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 70%,var(--g4) 100%);border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.res::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.rtop{position:relative;display:flex;align-items:center;gap:12px}
+.rnm{flex:1;min-width:0}.rnm b{display:block;font:900 24px/1.15 Nunito;overflow-wrap:anywhere}.rnm small{display:block;font-size:13px;color:#eaffd9;margin-top:2px}
+.att{flex:none;padding:5px 10px;border-radius:10px;font-size:13px;background:rgba(255,255,255,.2)}.att.re{background:#fff3d6;color:#8a5a00}
+.rmid{position:relative;display:flex;align-items:center;gap:14px;margin-top:12px}
+.ring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;
+ background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.22) 0);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ring div{width:84px;height:84px;border-radius:50%;background:var(--g4);display:grid;place-items:center}
+.ring b{font:900 32px/1 Nunito}.ring small{display:block;font-size:12px;opacity:.85}
+.lvl .ar{display:block;font-size:30px;line-height:1.3;color:#ffe58a;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.lvl span{display:block;font-size:17px}
+.lvl.fail span{font-size:16px;line-height:1.3}
+.rbox{margin:12px 12px 0;padding:12px 14px;border-radius:22px;background:#fff;box-shadow:var(--sh)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:13px;margin-bottom:6px}
+.srow{display:grid;grid-template-columns:26px 1fr 96px 40px;align-items:center;gap:8px;font-size:14px;height:22px}
+.srow b{display:grid;place-items:center;width:24px;height:20px;border-radius:7px;background:#eef6e6;color:var(--g4);font-size:13px}
+.srow .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .n{text-align:right;color:var(--g4)}
+.bb{height:10px;border-radius:5px;background:#edf1e8;overflow:hidden}.bb i{display:block;height:100%;border-radius:5px}
+.lrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:4px}
+.lc{text-align:center;font-size:12px;color:var(--mute)}
+.lc .col{height:34px;border-radius:7px;background:#edf1e8;position:relative;overflow:hidden;margin-bottom:3px}
+.lc .col i{position:absolute;left:0;right:0;bottom:0;border-radius:7px}
+.lc b{display:block;color:var(--ink);font-size:13px}
+.code{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:2px dashed #e6eedf;font-size:13px;color:var(--mute)}
+.code b{font:900 18px/1 Nunito;letter-spacing:2px;color:var(--ink)}
+.shot{margin:10px 12px 0;padding:10px 12px;border-radius:16px;background:#fff7d6;box-shadow:inset 0 0 0 2px #ffe08a;text-align:center;font:900 15px/1.35 Nunito;color:#7a5200}
+.acts{padding:4px 12px 26px}
+.acts .btn{margin-top:12px}
+.acts .btn small{font-size:15px;opacity:.85}
+/* мои ошибки */
+.mh{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 14px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.back{width:48px;height:48px;border-radius:14px;background:#fff;box-shadow:var(--sh);font-size:22px;flex:none}
+.mh h2{flex:1;font:900 22px/1.2 Nunito;color:var(--g4)}
+.mh h2 small{display:block;font-size:14px;color:var(--mute)}
+.er{margin:0 14px 14px;padding:14px;border-radius:22px;background:#fff;box-shadow:var(--sh)}
+.etag{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.etag b{padding:3px 9px;border-radius:9px;background:#eef6e6;color:var(--g4)}
+.eq{font-size:15px;color:var(--mute);margin-bottom:6px}
+.eqs{font-size:25px;line-height:1.7;text-align:center;padding:6px 10px;border-radius:14px;background:#f3f8ee;margin-bottom:10px}
+.eqr{font:900 20px/1.3 Nunito;text-align:center;color:var(--g4);margin-bottom:10px}
+.ans{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;margin-top:8px;font-size:15px}
+.ans .lb{flex:none;width:72px;font-size:13px}
+.ans .v{flex:1;min-width:0}
+.ans .v.ar{font-size:24px;line-height:1.5;text-align:right}
+.ans.no{background:#fff1ee;color:#b23a2e;box-shadow:inset 0 0 0 2px #ffcdc4}
+.ans.yes{background:#eafff0;color:#137a40;box-shadow:inset 0 0 0 2px #b9ecc9}
+.ans img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.mp{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 8px;align-items:center;margin-top:8px;font-size:15px}
+.mp .ar{font-size:22px;line-height:1.4;text-align:center}
+.mp img{width:52px;height:52px;border-radius:10px;object-fit:cover;justify-self:center}
+.mp .x{color:var(--bad)}.mp .y{color:var(--ok)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fffbea;font-size:16px;line-height:1.5}
+.erow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.rep{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:14px;font-size:15px;color:var(--g4);background:linear-gradient(180deg,#fff,#f3f8ee);box-shadow:inset 0 0 0 2px #dcebd2,0 3px 0 #cfe0c2;text-decoration:none}
+.empty{margin:20px 14px;padding:26px 16px;border-radius:22px;background:#fff;box-shadow:var(--sh);text-align:center;font-size:18px}
+/* исправь ошибки */
+.fb{margin-top:14px;padding:12px 14px;border-radius:var(--r2);text-align:center;font-size:17px}
+.fb.ok{background:#e9f9ee;color:#137a40}.fb.bad{background:#fff3e8;color:#9a4a00}
+.fb .ex{margin-top:6px;font-size:16px;line-height:1.5;color:var(--ink)}
+.pdots{display:flex;gap:4px;margin:0 14px;direction:ltr}
+.pdots i{flex:1;height:7px;border-radius:4px;background:#dfe8d6}.pdots i.d{background:var(--ok)}
+/* грамота */
+.cert{margin:18px 14px;padding:12px;border-radius:30px;background:linear-gradient(135deg,#ffd34d,#e79b00 50%,#ffd34d);box-shadow:0 16px 40px rgba(120,80,0,.3)}
+.ci{position:relative;padding:28px 18px 24px;border-radius:22px;text-align:center;overflow:hidden;
+ background:radial-gradient(circle at 50% 0,#fffdf3,#fff7dc 70%);box-shadow:inset 0 0 0 3px #f1d27a,inset 0 0 0 9px #fffaf0,inset 0 0 0 11px #e8c25a}
+.ci::before,.ci::after{content:'✦';position:absolute;font-size:26px;color:#e0b43c}.ci::before{top:16px;left:20px}.ci::after{top:16px;right:20px}
+.ci .h{font:56px/1.3 Lalezar,Naskh;color:var(--g4)}
+.ci .medal{width:94px;height:94px;margin:6px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:48px;
+ background:radial-gradient(circle at 35% 30%,#fff1b8,#ffbf1f 60%,#e79b00);box-shadow:0 0 0 6px #fff,0 0 0 9px #f1d27a,0 10px 20px rgba(150,100,0,.3)}
+.ci .t1{font-size:15px;color:var(--mute)}
+.ci .nm{font:900 32px/1.2 Nunito;color:var(--ink);margin:6px 0 4px;overflow-wrap:anywhere}
+.ci .t2{font-size:16px;line-height:1.45}
+.ci .bk{font-size:24px;line-height:1.6;color:var(--g4)}
+.ci .lv{display:inline-block;margin-top:10px;padding:6px 22px;border-radius:16px;background:linear-gradient(180deg,var(--g2),var(--g4));color:#fff}
+.ci .lv .ar{display:block;font-size:30px;line-height:1.4}.ci .lv span{font-size:15px}
+.ci .ft{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;color:var(--mute)}
+/* окно */
+#ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:rgba(12,36,20,.55)}
+#ov.show{display:grid}
+.win{width:min(420px,100%);padding:24px 20px;border-radius:26px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4);text-align:center}
+.win h3{font:900 22px/1.3 Nunito;color:var(--g4);margin-bottom:8px}
+.win p{font-size:16px;line-height:1.45;color:var(--mute)}
+.win .big{font-size:56px;line-height:1.1;margin-bottom:6px}
+.win input{width:100%;margin-top:12px;padding:14px;border-radius:14px;border:3px solid #dcebd2;text-align:center;font:900 22px Nunito;outline:none}
+.win .err{color:var(--bad);min-height:20px;margin-top:6px;font-size:14px}
+@media (max-width:370px){.o.ar{font-size:25px}.o.ar.long{font-size:20px}.sent{font-size:26px}.chip{font-size:24px}.srow{grid-template-columns:24px 1fr 70px 38px}.ring{width:92px;height:92px}.ring div{width:74px;height:74px}.ring b{font-size:28px}}
+@media (min-width:700px){.app{max-width:600px}.qcard{margin:22px 18px 0;padding:26px 24px 22px}.card{margin-left:18px;margin-right:18px}}
+@media (min-width:700px) and (orientation:landscape){.app{max-width:640px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="app" id="app"></div><div id="ov"><div class="win" id="win"></div></div>
+<script>
+// ================= book map =================
+const BOOK=[
+ {n:'١',t:'تَعَارُفٌ «١»',c:'#2f8fd0',p:'стр. 1–10'},
+ {n:'٢',t:'مَنِ الْأَوَّلُ؟',c:'#3fa34d',p:'стр. 11–20'},
+ {n:'٣',t:'مَنِ الْأُولَى؟',c:'#ef8a2c',p:'стр. 21–30'},
+ {n:'٤',t:'تَعَارُفٌ «٢»',c:'#6a3d9a',p:'стр. 31–40'},
+ {n:'٥',t:'أُسْرَةُ مُحَمَّدٍ',c:'#b23a72',p:'стр. 43–52',ready:true},
+ {n:'٦',t:'حِذَائِي',c:'#8a5a3c',p:'стр. 53–62',ready:true},
+ {n:'٧',t:'أُسْرَةُ بَتُولَ',c:'#1f9c8f',p:'стр. 63–72',ready:true},
+ {n:'٨',t:'الْأَيَّامُ',c:'#8f9a2f',p:'стр. 73–82',ready:true}];
+
+// ================= ЭКЗАМЕН «اِخْتِبَارٌ» по книге 2 (уроки 1–8) =================
+// План: claude/ekzamen-kniga-2.md, список вопросов: claude/ekzamen-voprosy.md (утверждён Джо 08.12.2026).
+// ⏱ Время экзамена в минутах — меняется здесь одной цифрой, потом python3 build_kniga.py.
+const EKZ_MINUTES = 40;
+// Порог сдачи и уровни (баллы из 40).
+const EKZ_PASS = 24;
+const EKZ_LEVELS = [[36, 'مُمْتَازٌ', 'Отлично'], [30, 'جَيِّدٌ جِدًّا', 'Очень хорошо'], [24, 'جَيِّدٌ', 'Хорошо']];
+const EKZ_SEC = { 'А': 'Слушаю', 'Б': 'Слова и перевод', 'В': 'Вопрос и ответ', 'Г': 'Грамматика', 'Д': 'Звуки и чтение' };
+//
+// Вопрос: {id, sec, les, pg, t, lead, v:[вариант, вариант, вариант]}. В варианте первый ответ в o — верный (на экране перемешивается).
+//  t:'pic'   — 🔊 au → картинки o (ключи «урок/имя файла»)
+//  t:'ch'    — выбор: s (фраза, ___ = пропуск), au (звук в вопросе), tx (текст), o (варианты), ot:'ru'|'ar'|'yn'
+//  t:'match' — «Соедини»: m:[[слева, справа]…], rt:'pic'|'ru'|'ar' (балл, если все пары верны)
+//  t:'build' — собери фразу: ru (перевод), w (слова по порядку)
+//  ex — разбор (HTML), rau — звук в разборе, les/pg варианта — если отличается от вопроса.
+const a = s => `<span class="a" dir="rtl">${s}</span>`;
+const EKZ = [
+// ---------------- А. Слушаю ----------------
+{ id: 'А1', sec: 'А', les: 1, pg: 1, t: 'pic', lead: 'Послушай и выбери картинку', v: [
+  { au: '1/a_walid', o: ['1/w_walid', '1/w_ibn', '1/w_muallim'], w: 'وَالِدٌ', ex: `${a('وَالِدٌ')} = папа. ${a('ابْنٌ')} = сын, ${a('مُعَلِّمٌ')} = учитель.` },
+  { au: '1/a_ibn', o: ['1/w_ibn', '1/w_walid', '1/w_zamil'], w: 'ابْنٌ', ex: `${a('ابْنٌ')} = сын. ${a('وَالِدٌ')} = папа, ${a('زَمِيلٌ')} = коллега.` },
+  { au: '1/a_muallim', o: ['1/w_muallim', '1/w_zamil', '1/w_walid'], w: 'مُعَلِّمٌ', ex: `${a('مُعَلِّمٌ')} = учитель. ${a('زَمِيلٌ')} = коллега, ${a('وَالِدٌ')} = папа.` }] },
+{ id: 'А2', sec: 'А', les: 2, pg: 11, t: 'ch', ot: 'ru', lead: 'Послушай. Что это значит?', v: [
+  { au: '2/a_marid', o: ['больной', 'худой', 'толстый'], w: 'مَرِيضٌ', ex: `${a('مَرِيضٌ')} = больной. Худой — ${a('نَحِيفٌ')}, толстый — ${a('سَمِينٌ')}.` },
+  { au: '2/a_nahif', o: ['худой', 'толстый', 'больной'], w: 'نَحِيفٌ', ex: `${a('نَحِيفٌ')} = худой. Толстый — ${a('سَمِينٌ')}, больной — ${a('مَرِيضٌ')}.` },
+  { au: '2/a_akhir', o: ['последний', 'первый', 'десятый'], w: 'الْأَخِيرُ', ex: `${a('الْأَخِيرُ')} = последний. Первый — ${a('الْأَوَّلُ')}, десятый — ${a('الْعَاشِرُ')}.` }] },
+{ id: 'А3', sec: 'А', les: 4, pg: 31, t: 'pic', lead: 'Послушай и выбери картинку', v: [
+  { au: '4/a_walida', o: ['4/w_walida', '4/w_ibna', '4/w_zamila'], w: 'وَالِدَةٌ', ex: `${a('وَالِدَةٌ')} = мама. ${a('ابْنَةٌ')} = дочь, ${a('زَمِيلَةٌ')} = коллега.` },
+  { au: '4/a_ibna', o: ['4/w_ibna', '4/w_walida', '4/w_zamila'], w: 'ابْنَةٌ', ex: `${a('ابْنَةٌ')} = дочь. ${a('وَالِدَةٌ')} = мама, ${a('زَمِيلَةٌ')} = коллега.` },
+  { au: '4/a_zamila', o: ['4/w_zamila', '4/w_walida', '4/w_ibna'], w: 'زَمِيلَةٌ', ex: `${a('زَمِيلَةٌ')} = коллега (женщина). ${a('وَالِدَةٌ')} = мама, ${a('ابْنَةٌ')} = дочь.` }] },
+{ id: 'А4', sec: 'А', les: 5, pg: 43, t: 'pic', lead: 'Послушай и выбери картинку', v: [
+  { au: '5/a_jadd', o: ['5/w_jadd', '5/w_akh', '5/w_bayt'], w: 'جَدٌّ', ex: `${a('جَدٌّ')} = дедушка. ${a('أَخٌ')} = брат, ${a('بَيْتٌ')} = дом.` },
+  { au: '5/a_bayt', o: ['5/w_bayt', '5/w_yusalli', '5/w_jadd'], w: 'بَيْتٌ', ex: `${a('بَيْتٌ')} = дом. ${a('يُصَلِّي')} = молится, ${a('جَدٌّ')} = дедушка.` },
+  { au: '5/a_yusalli', o: ['5/w_yusalli', '5/w_yadhhab', '5/w_bayt'], w: 'يُصَلِّي', ex: `${a('يُصَلِّي')} = молится. ${a('يَذْهَبُ')} = уходит, ${a('بَيْتٌ')} = дом.` }] },
+{ id: 'А5', sec: 'А', les: 6, pg: 53, t: 'pic', lead: 'Послушай и выбери картинку', v: [
+  { au: '6/a_tawil', o: ['6/w_tawil', '6/w_qasir', '6/w_hidha'], w: 'طَوِيلٌ', ex: `${a('طَوِيلٌ')} = высокий. Наоборот — ${a('قَصِيرٌ')} = низкий.` },
+  { au: '6/a_qarib', o: ['6/w_qarib', '6/w_baid', '6/w_hidha'], w: 'قَرِيبٌ', ex: `${a('قَرِيبٌ')} = близко. Наоборот — ${a('بَعِيدٌ')} = далеко.` },
+  { au: '6/a_hidha', o: ['6/w_hidha', '6/w_tawil', '6/w_qarib'], w: 'حِذَاءٌ', ex: `${a('حِذَاءٌ')} = обувь, ботинки. ${a('طَوِيلٌ')} = высокий, ${a('قَرِيبٌ')} = близко.` }] },
+{ id: 'А6', sec: 'А', les: 7, pg: 63, t: 'pic', lead: 'Послушай и выбери картинку', v: [
+  { au: '7/a_zawja', o: ['7/w_zawja', '7/w_zawj', '7/w_jadda'], w: 'زَوْجَةٌ', ex: `${a('زَوْجَةٌ')} = жена. ${a('زَوْجٌ')} = муж, ${a('جَدَّةٌ')} = бабушка.` },
+  { au: '7/a_jadda', o: ['7/w_jadda', '7/w_sadiqa', '7/w_zawja'], w: 'جَدَّةٌ', ex: `${a('جَدَّةٌ')} = бабушка. ${a('صَدِيقَةٌ')} = подруга, ${a('زَوْجَةٌ')} = жена.` },
+  { au: '7/a_atfal', o: ['7/w_atfal', '7/w_zawj', '7/w_jadda'], w: 'أَطْفَالٌ', ex: `${a('أَطْفَالٌ')} = дети. ${a('زَوْجٌ')} = муж, ${a('جَدَّةٌ')} = бабушка.` }] },
+{ id: 'А7', sec: 'А', les: 8, pg: 73, t: 'ch', ot: 'ru', lead: 'Послушай. Какой это день?', v: [
+  { au: '8/a_sabt', o: ['суббота', 'воскресенье', 'пятница'], w: 'السَّبْتُ', ex: `${a('السَّبْتُ')} = суббота. Воскресенье — ${a('الْأَحَدُ')}, пятница — ${a('الْجُمُعَةُ')}.` },
+  { au: '8/a_khamis', o: ['четверг', 'среда', 'пятница'], w: 'الْخَمِيسُ', ex: `${a('الْخَمِيسُ')} = четверг. Среда — ${a('الْأَرْبِعَاءُ')}, пятница — ${a('الْجُمُعَةُ')}.` },
+  { au: '8/a_jumua', o: ['пятница', 'четверг', 'суббота'], w: 'الْجُمُعَةُ', ex: `${a('الْجُمُعَةُ')} = пятница, день джума. Четверг — ${a('الْخَمِيسُ')}, суббота — ${a('السَّبْتُ')}.` }] },
+{ id: 'А8', sec: 'А', les: 5, pg: 43, t: 'ch', ot: 'ru', lead: 'Послушай фразу. Что она значит?', v: [
+  { au: '5/d_3', o: ['Мой дядя ушёл.', 'Где твой дядя?', 'Я болею.'], w: 'عَمِّي ذَهَبَ.', ex: `${a('عَمِّي ذَهَبَ')} = Мой дядя (брат папы) ушёл. Это ответ на ${a('أَيْنَ عَمُّكَ؟')}` },
+  { au: '5/d_5', o: ['Извини, я болею.', 'Выздоравливай.', 'Мой дядя ушёл.'], w: 'آسِفٌ، أَنَا مَرِيضٌ.', ex: `${a('آسِفٌ، أَنَا مَرِيضٌ')} = Извини, я болею. «Выздоравливай» — ${a('شَفَاكَ اللهُ')}.` },
+  { au: '5/d_4', o: ['Где ты сегодня?', 'Где твой дядя?', 'Где ты молился сегодня?'], w: 'أَيْنَ أَنْتَ الْيَوْمَ؟', ex: `${a('أَيْنَ أَنْتَ الْيَوْمَ؟')} = Где ты сегодня? ${a('أَيْنَ')} = где, ${a('الْيَوْمَ')} = сегодня.` }] },
+
+// ---------------- Б. Слова и перевод ----------------
+{ id: 'Б1', sec: 'Б', les: 1, pg: 1, t: 'ch', ot: 'ru', lead: 'Что значит это слово?', v: [
+  { s: 'زَمِيلٌ', rau: '1/a_zamil', o: ['коллега, товарищ', 'учитель', 'сын'], ex: `${a('زَمِيلٌ')} = коллега, товарищ. Учитель — ${a('مُعَلِّمٌ')}, сын — ${a('ابْنٌ')}.` },
+  { s: 'عُمْرٌ', rau: '1/a_umr', o: ['возраст', 'годы', 'кто?'], ex: `${a('عُمْرٌ')} = возраст: ${a('كَمْ عُمْرُكَ؟')} «Сколько тебе лет?». Годы — ${a('سَنَوَاتٌ')}.` },
+  { s: 'مُعَلِّمٌ', rau: '1/a_muallim', o: ['учитель', 'коллега', 'папа'], ex: `${a('مُعَلِّمٌ')} = учитель: ${a('أَنَا مُعَلِّمٌ')} «Я учитель».` }] },
+{ id: 'Б2', sec: 'Б', les: 2, pg: 11, t: 'ch', ot: 'ar', lead: 'Как это по-арабски?', v: [
+  { r: 'третий', rau: '2/a_thalith', o: ['الثَّالِثُ', 'الثَّانِي', 'الْخَامِسُ'], ex: `«Третий» — ${a('الثَّالِثُ')} (3). ${a('الثَّانِي')} = второй, ${a('الْخَامِسُ')} = пятый.` },
+  { r: 'седьмой', rau: '2/a_sabi', o: ['السَّابِعُ', 'السَّادِسُ', 'التَّاسِعُ'], ex: `«Седьмой» — ${a('السَّابِعُ')} (7). ${a('السَّادِسُ')} = шестой, ${a('التَّاسِعُ')} = девятый.` },
+  { r: 'десятый', rau: '2/a_ashir', o: ['الْعَاشِرُ', 'الْأَوَّلُ', 'الرَّابِعُ'], ex: `«Десятый» — ${a('الْعَاشِرُ')} (10). ${a('الْأَوَّلُ')} = первый, ${a('الرَّابِعُ')} = четвёртый.` }] },
+{ id: 'Б3', sec: 'Б', les: 3, pg: 21, t: 'ch', ot: 'ru', lead: 'Что значит это слово?', v: [
+  { s: 'أُخْتٌ', rau: '3/a_ukht', o: ['сестра', 'мама', 'дочь'], ex: `${a('أُخْتٌ')} = сестра: ${a('الْعَاشِرَةُ أُخْتِي نَذِيرَةُ')} «Десятая — моя сестра Назира».` },
+  { s: 'مُبَارَكٌ', rau: '3/a_mubarak', o: ['поздравляю!', 'замолчи', 'не (буду)'], ex: `${a('مُبَارَكٌ')} = поздравляю! «Замолчи» — ${a('اُسْكُتِي')}, «не» — ${a('لَنْ')}.` },
+  { s: 'لَنْ', rau: '3/a_lan', o: ['не (буду)', 'кто?', 'первая'], ex: `${a('لَنْ')} = «не (буду)»: ${a('لَنْ أَسْكُتَ')} «Не замолчу!».` }] },
+{ id: 'Б4', sec: 'Б', les: 4, pg: 31, t: 'ch', ot: 'ar', lead: 'Как это по-арабски?', v: [
+  { r: 'сорок', rau: '4/a_arbaun', o: ['أَرْبَعُونَ', 'عَامٌ', 'سَنَوَاتٌ'], ex: `«Сорок» — ${a('أَرْبَعُونَ')}: ${a('عُمْرِي أَرْبَعُونَ عَامًا')} «Мне сорок лет».` },
+  { r: 'год', rau: '4/a_am', o: ['عَامٌ', 'عُمْرٌ', 'أَرْبَعُونَ'], ex: `«Год» — ${a('عَامٌ')}. ${a('عُمْرٌ')} = возраст, ${a('أَرْبَعُونَ')} = сорок.` },
+  { r: 'дочь', rau: '4/a_ibna', o: ['ابْنَةٌ', 'وَالِدَةٌ', 'أُخْتٌ'], ex: `«Дочь» — ${a('ابْنَةٌ')}: ${a('هَذِهِ ابْنَتِي')} «Это моя дочь». ${a('وَالِدَةٌ')} = мама.` }] },
+{ id: 'Б5', sec: 'Б', les: 5, pg: 44, t: 'match', rt: 'pic', lead: 'Соедини слово с картинкой', v: [
+  { m: [['جَدٌّ', '5/w_jadd'], ['أَخٌ', '5/w_akh'], ['صَدِيقٌ', '5/w_sadiq'], ['بَيْتٌ', '5/w_bayt']], ex: `${a('جَدٌّ')} дедушка · ${a('أَخٌ')} брат · ${a('صَدِيقٌ')} друг · ${a('بَيْتٌ')} дом` },
+  { m: [['يَوْمٌ', '5/w_yawm'], ['يُصَلِّي', '5/w_yusalli'], ['يَذْهَبُ', '5/w_yadhhab'], ['آسِفٌ', '5/w_asif']], ex: `${a('يَوْمٌ')} день · ${a('يُصَلِّي')} молится · ${a('يَذْهَبُ')} уходит · ${a('آسِفٌ')} извини` },
+  { m: [['جَدٌّ', '5/w_jadd'], ['خَالٌ', '5/w_khal'], ['شَفَاكَ اللهُ', '5/w_shafak'], ['فِي', '5/w_fi']], ex: `${a('جَدٌّ')} дедушка · ${a('خَالٌ')} брат мамы · ${a('شَفَاكَ اللهُ')} выздоравливай · ${a('فِي')} в` }] },
+{ id: 'Б6', sec: 'Б', les: 5, pg: 44, t: 'ch', ot: 'ar', lead: 'Как это по-арабски?', v: [
+  { r: 'дядя, брат папы', rau: '5/a_amm', o: ['عَمٌّ', 'خَالٌ', 'جَدٌّ'], ex: `Брат папы — ${a('عَمٌّ')}, брат мамы — ${a('خَالٌ')}. На дереве Халид — ${a('عَمّ')} для Исы.` },
+  { r: 'дядя, брат мамы', rau: '5/a_khal', o: ['خَالٌ', 'عَمٌّ', 'أَخٌ'], ex: `Брат мамы — ${a('خَالٌ')}, брат папы — ${a('عَمٌّ')}. На дереве Халид — ${a('خَال')} для Басима.` },
+  { r: 'дедушка', rau: '5/a_jadd', o: ['جَدٌّ', 'أَخٌ', 'عَمٌّ'], ex: `«Дедушка» — ${a('جَدٌّ')}: ${a('هَذَا جَدِّي')} «Это мой дедушка». ${a('أَخٌ')} = брат.` }] },
+{ id: 'Б7', sec: 'Б', les: 6, pg: 53, t: 'match', rt: 'ar', lead: 'Соедини противоположные слова', v: [
+  { m: [['بَعِيدٌ', 'قَرِيبٌ'], ['قَصِيرٌ', 'طَوِيلٌ'], ['نَحِيفٌ', 'سَمِينٌ'], ['الْأَوَّلُ', 'الْأَخِيرُ']], ex: `далеко ↔ близко · низкий ↔ высокий · худой ↔ толстый · первый ↔ последний` },
+  { m: [['قَرِيبٌ', 'بَعِيدٌ'], ['طَوِيلٌ', 'قَصِيرٌ'], ['سَمِينٌ', 'نَحِيفٌ'], ['الْأَخِيرُ', 'الْأَوَّلُ']], ex: `близко ↔ далеко · высокий ↔ низкий · толстый ↔ худой · последний ↔ первый` },
+  { m: [['طَوِيلٌ', 'قَصِيرٌ'], ['بَعِيدٌ', 'قَرِيبٌ'], ['الْأَخِيرُ', 'الْأَوَّلُ'], ['نَحِيفٌ', 'سَمِينٌ']], ex: `высокий ↔ низкий · далеко ↔ близко · последний ↔ первый · худой ↔ толстый` }] },
+{ id: 'Б8', sec: 'Б', les: 7, pg: 63, t: 'ch', ot: 'ar', lead: 'Как это по-арабски?', v: [
+  { r: 'бабушка', rau: '7/a_jadda', o: ['جَدَّةٌ', 'جَدٌّ', 'زَوْجَةٌ'], ex: `«Бабушка» — ${a('جَدَّةٌ')}, «дедушка» — ${a('جَدٌّ')}. У женщины в конце ${a('ـة')}.` },
+  { r: 'подруга', rau: '7/a_sadiqa', o: ['صَدِيقَةٌ', 'صَدِيقٌ', 'أُخْتٌ'], ex: `«Подруга» — ${a('صَدِيقَةٌ')}, «друг» — ${a('صَدِيقٌ')}. У женщины в конце ${a('ـة')}.` },
+  { r: 'муж', rau: '7/a_zawj', o: ['زَوْجٌ', 'زَوْجَةٌ', 'أَخٌ'], ex: `«Муж» — ${a('زَوْجٌ')}, «жена» — ${a('زَوْجَةٌ')}. У жены в конце ${a('ـة')}.` }] },
+{ id: 'Б9', sec: 'Б', les: 8, pg: 73, t: 'match', rt: 'ru', lead: 'Соедини день с переводом', v: [
+  { m: [['السَّبْتُ', 'суббота'], ['الْأَحَدُ', 'воскресенье'], ['الثُّلَاثَاءُ', 'вторник'], ['الْجُمُعَةُ', 'пятница']], ex: `${a('السَّبْتُ')} суббота · ${a('الْأَحَدُ')} воскресенье · ${a('الثُّلَاثَاءُ')} вторник (← ${a('ثَلَاثَة')} 3) · ${a('الْجُمُعَةُ')} пятница` },
+  { m: [['الْأَرْبِعَاءُ', 'среда'], ['الْخَمِيسُ', 'четверг'], ['السَّبْتُ', 'суббота'], ['الْأَحَدُ', 'воскресенье']], ex: `${a('الْأَرْبِعَاءُ')} среда (← ${a('أَرْبَعَة')} 4) · ${a('الْخَمِيسُ')} четверг (← ${a('خَمْسَة')} 5) · ${a('السَّبْتُ')} суббота · ${a('الْأَحَدُ')} воскресенье` },
+  { m: [['الثُّلَاثَاءُ', 'вторник'], ['الْخَمِيسُ', 'четверг'], ['الْجُمُعَةُ', 'пятница'], ['الْأَرْبِعَاءُ', 'среда']], ex: `${a('الثُّلَاثَاءُ')} вторник · ${a('الْخَمِيسُ')} четверг · ${a('الْجُمُعَةُ')} пятница · ${a('الْأَرْبِعَاءُ')} среда` }] },
+{ id: 'Б10', sec: 'Б', les: 8, pg: 73, t: 'ch', ot: 'ru', lead: 'Что значит это слово?', v: [
+  { s: 'الْأُسْبُوعُ', rau: '8/a_usbu', o: ['неделя', 'день', 'середина'], ex: `${a('الْأُسْبُوعُ')} = неделя: ${a('وَسَطَ الْأُسْبُوعِ')} «в середине недели». День — ${a('يَوْمٌ')}.` },
+  { s: 'خَالَةٌ', rau: '8/a_khala', o: ['тётя (сестра мамы)', 'дядя (брат мамы)', 'бабушка'], ex: `${a('خَالَةٌ')} = тётя, сестра мамы. Брат мамы — ${a('خَالٌ')}. У женщины в конце ${a('ـة')}.` },
+  { s: 'يَزُورُ', rau: '8/a_yazur', o: ['навещает', 'уходит', 'молится'], ex: `${a('يَزُورُ')} = навещает: ${a('مَتَى تَزُورُ جَدَّكَ؟')} «Когда ты навещаешь дедушку?»` }] },
+
+// ---------------- В. Вопрос → ответ ----------------
+{ id: 'В1', sec: 'В', les: 1, pg: 4, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'مَنْ أَنْتَ؟', o: ['أَنَا مُعَلِّمٌ.', 'هَذَا عَقِيلٌ.', 'كَمْ عُمْرُكَ؟'], ex: `«Кто ты?» — «Я учитель». О себе говорим ${a('أَنَا')} «я».` },
+  { s: 'مَنْ هَذَا؟', o: ['هَذَا عَقِيلٌ.', 'أَنَا عَقِيلٌ.', 'أَهْلًا وَسَهْلًا.'], ex: `«Кто это?» — «Это Акыль». О другом говорим ${a('هَذَا')} «это».` },
+  { s: 'كَمْ عُمْرُكَ يَا مُحَمَّدُ؟', pg: 5, rau: '1/d_8', o: ['عُمْرِي تِسْعُ سَنَوَاتٍ.', 'أَنَا مُعَلِّمٌ.', 'هَذَا ابْنِي مُحَمَّدٌ.'], ex: `«Сколько тебе лет, Мухаммад?» — «Мне девять лет». ${a('عُمْرِي')} = мой возраст.` }] },
+{ id: 'В2', sec: 'В', les: 2, pg: 14, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'مَنِ الْأَوَّلُ؟', o: ['خَيْرِيٌّ الْأَوَّلُ.', 'أَنَا مَرِيضٌ.', 'أَنْتَ سَمِينٌ.'], ex: `«Кто первый?» — «Хайри первый».` },
+  { s: 'وَمَنِ الْأَخِيرُ؟', pg: 15, o: ['أَنْتَ الْأَخِيرُ.', 'هُوَ نَحِيفٌ.', 'مَنِ الْأَوَّلُ؟'], ex: `«А кто последний?» — «Ты последний».` },
+  { s: 'أَنْتَ الْأَخِيرُ.', pg: 11, rau: '2/d_8', o: ['أَنَا مَرِيضٌ.', 'مَنِ الثَّانِي؟', 'خَيْرِيٌّ الْأَوَّلُ.'], ex: `«Ты последний». — «Я болею». Так Фадль отвечает в диалоге.` }] },
+{ id: 'В3', sec: 'В', les: 3, pg: 24, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'اُسْكُتِي.', o: ['لَنْ أَسْكُتَ.', 'مُبَارَكٌ.', 'الْأُولَى.'], ex: `«Замолчи!» — ${a('لَنْ أَسْكُتَ')} «Не замолчу!».` },
+  { s: 'الْعَاشِرَةُ أُخْتِي نَذِيرَةُ.', rau: '3/d_7', o: ['مُبَارَكٌ.', 'لَنْ أَسْكُتَ.', 'الْأُولَى.'], ex: `«Десятая — моя сестра Назира». — ${a('مُبَارَكٌ')} «Поздравляю!».` },
+  { s: 'اُسْكُتْ.', o: ['لَنْ أَسْكُتَ.', 'مُبَارَكٌ.', 'الْأَوَّلُ أَحْمَدُ.'], ex: `«Замолчи!» (мальчику) — ${a('لَنْ أَسْكُتَ')} «Не замолчу!».` }] },
+{ id: 'В4', sec: 'В', les: 4, pg: 35, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'كَمْ عُمْرُكِ يَا لَطِيفَةُ؟', o: ['عُمْرِي أَرْبَعُونَ سَنَةً.', 'هَذِهِ ابْنَتِي.', 'أَهْلًا وَسَهْلًا.'], ex: `«Сколько тебе лет, Латыфа?» — «Мне сорок лет».` },
+  { s: 'هَذِهِ أُخْتِي سَارَةُ.', pg: 34, o: ['أَهْلًا وَسَهْلًا.', 'عُمْرِي سَبْعُ سَنَوَاتٍ.', 'هَذِهِ وَالِدَتِي.'], ex: `«Это моя сестра Сара». — ${a('أَهْلًا وَسَهْلًا')} «Добро пожаловать». Так отвечаем, когда знакомят.` },
+  { s: 'السَّلَامُ عَلَيْكُمْ.', pg: 31, o: ['وَعَلَيْكُمُ السَّلَامُ.', 'هَذِهِ وَالِدَتِي.', 'عُمْرِي أَرْبَعُونَ عَامًا.'], ex: `«Мир вам». — ${a('وَعَلَيْكُمُ السَّلَامُ')} «И вам мир».` }] },
+{ id: 'В5', sec: 'В', les: 5, pg: 46, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'أَيْنَ أَنْتَ الْيَوْمَ؟', rau: '5/d_5', o: ['آسِفٌ، أَنَا مَرِيضٌ.', 'عَمِّي ذَهَبَ.', 'شَفَاكَ اللهُ.'], ex: `«Где ты сегодня?» — «Извини, я болею».` },
+  { s: 'أَيْنَ عَمُّكَ؟', rau: '5/d_3', o: ['عَمِّي ذَهَبَ.', 'آسِفٌ، أَنَا مَرِيضٌ.', 'شَفَاكَ اللهُ.'], ex: `«Где твой дядя?» — «Мой дядя ушёл».` },
+  { s: 'أَيْنَ صَلَّيْتَ الْيَوْمَ؟', pg: 47, rau: '5/d_7', o: ['صَلَّيْتُ فِي الْبَيْتِ أَنَا وَخَالِي.', 'عَمِّي ذَهَبَ.', 'شَفَاكَ اللهُ.'], ex: `«Где ты сегодня молился?» — «Я молился дома, я и мой дядя».` }] },
+{ id: 'В6', sec: 'В', les: 6, pg: 55, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'الْحِذَاءُ بَعِيدٌ.', rau: '6/d_1', o: ['صَحِيحٌ، بَعِيدٌ.', 'خُذِ الْحِذَاءَ.', 'مَتَى تُعْطِينِي الْحِذَاءَ؟'], ex: `«Ботинки далеко». — «Верно, далеко». ${a('صَحِيحٌ')} = верно.` },
+  { s: 'أَعْطِنِي الْحِذَاءَ.', pg: 56, rau: '6/d_3', o: ['لَنْ أُعْطِيَكَ الْحِذَاءَ.', 'صَحِيحٌ، بَعِيدٌ.', 'أَنَا قَصِيرٌ.'], ex: `«Дай мне ботинки». — «Не дам тебе ботинки».` },
+  { s: 'مَتَى تُعْطِينِي الْحِذَاءَ؟', pg: 56, rau: '6/d_7', o: ['حَسَنًا، خُذِ الْحِذَاءَ.', 'الْحِذَاءُ بَعِيدٌ.', 'أَعْطِنِي الْحِذَاءَ.'], ex: `«Когда ты дашь мне ботинки?» — «Ладно, возьми ботинки». ${a('خُذْ')} = возьми.` }] },
+{ id: 'В7', sec: 'В', les: 7, pg: 65, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'مَنْ هَذِهِ مِنْ فَضْلِكِ؟', rau: '7/d_3', o: ['هَذِهِ جَدَّتِي عَلْيَاءُ.', 'زَوْجِي فِي السَّيَّارَةِ.', 'مَعَ السَّلَامَةِ.'], ex: `«Кто это, пожалуйста?» — «Это моя бабушка Алья».` },
+  { s: 'أَيْنَ زَوْجُكِ؟', pg: 66, rau: '7/d_8', o: ['زَوْجِي فِي السَّيَّارَةِ مَعَ أَطْفَالِي.', 'هَذِهِ صَدِيقَتِي.', 'أَهْلًا وَسَهْلًا.'], ex: `«Где твой муж?» — «Мой муж в машине с моими детьми».` },
+  { s: 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ.', pg: 63, rau: '7/d_1', o: ['وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ.', 'مَعَ السَّلَامَةِ.', 'هَذِهِ أُخْتِي.'], ex: `На приветствие отвечаем ${a('وَعَلَيْكُمُ السَّلَامُ…')} «И вам мир…». ${a('مَعَ السَّلَامَةِ')} = до свидания.` }] },
+{ id: 'В8', sec: 'В', les: 8, pg: 73, t: 'ch', ot: 'ar', lead: 'Что ответить?', v: [
+  { s: 'مَتَى تَزُورُ عَمَّكَ؟', rau: '8/d_1', o: ['يَوْمَ السَّبْتِ، وَيَوْمَ الْإِثْنَيْنِ.', 'عَمِّي ذَهَبَ.', 'هَذَا عَمِّي.'], ex: `${a('مَتَى')} = когда? В ответе — день: «В субботу и в понедельник».` },
+  { s: 'مَتَى تَزُورُ خَالَكَ؟', rau: '8/d_7', o: ['أَزُورُهُ وَسَطَ الْأُسْبُوعِ.', 'خَالِي ذَهَبَ.', 'صَلَّيْتُ فِي الْبَيْتِ.'], ex: `${a('مَتَى')} = когда? Ответ: «Навещаю его в середине недели».` },
+  { s: 'مَتَى تَزُورُ وَالِدَتَكَ؟', pg: 76, o: ['أَزُورُهَا يَوْمَ الْإِثْنَيْنِ.', 'هَذِهِ وَالِدَتِي.', 'وَالِدَتِي فِي الْبَيْتِ.'], ex: `${a('مَتَى')} = когда? Ответ: «Навещаю её в понедельник».` }] },
+
+// ---------------- Г. Грамматика ----------------
+{ id: 'Г1', sec: 'Г', les: 4, pg: 31, t: 'ch', ot: 'ar', lead: 'هَذَا или هَذِهِ? Выбери слово', v: [
+  { s: '___ وَالِدَتِي.', o: ['هَذِهِ', 'هَذَا'], ex: `Мама — женщина: ${a('هَذِهِ وَالِدَتِي')}. О мужчине — ${a('هَذَا')}, о женщине — ${a('هَذِهِ')}.` },
+  { s: '___ وَالِدِي مُطِيعٌ.', o: ['هَذَا', 'هَذِهِ'], ex: `Папа — мужчина: ${a('هَذَا وَالِدِي')}. О мужчине — ${a('هَذَا')}, о женщине — ${a('هَذِهِ')}.` },
+  { s: '___ ابْنَتِي.', pg: 34, o: ['هَذِهِ', 'هَذَا'], ex: `Дочь — девочка: ${a('هَذِهِ ابْنَتِي')}. О мужчине — ${a('هَذَا')}, о женщине — ${a('هَذِهِ')}.` }] },
+{ id: 'Г2', sec: 'Г', les: 3, pg: 25, t: 'ch', ot: 'ar', lead: 'Выбери слово', v: [
+  { r: 'Ахмад — первый', s: '___ أَحْمَدُ.', o: ['الْأَوَّلُ', 'الْأُولَى'], ex: `Ахмад — мальчик: ${a('الْأَوَّلُ')}. О девочке — ${a('الْأُولَى')}.` },
+  { r: 'Самира — первая', s: '___ سَمِيرَةُ.', o: ['الْأُولَى', 'الْأَوَّلُ'], ex: `Самира — девочка: ${a('الْأُولَى')}. О мальчике — ${a('الْأَوَّلُ')}.` },
+  { r: 'Наджля — четвёртая', s: '___ نَجْلَاءُ.', o: ['الرَّابِعَةُ', 'الرَّابِعُ'], ex: `Наджля — девочка: ${a('الرَّابِعَةُ')} с ${a('ـة')} на конце. О мальчике — ${a('الرَّابِعُ')}.` }] },
+{ id: 'Г3', sec: 'Г', les: 5, pg: 46, t: 'ch', ot: 'ar', lead: 'Мой или твой? Выбери слово', v: [
+  { s: 'أَيْنَ عَمُّكَ؟<br>___ ذَهَبَ.', o: ['عَمِّي', 'عَمُّكَ'], ex: `Спрашивают «где твой дядя?» (${a('ـكَ')}). Отвечаешь про своего: ${a('عَمِّي')} «мой дядя» (${a('ـي')}).` },
+  { s: 'أَيْنَ جَدُّكَ؟<br>___ ذَهَبَ.', o: ['جَدِّي', 'جَدُّكَ'], ex: `Спрашивают «где твой дедушка?» (${a('ـكَ')}). Отвечаешь про своего: ${a('جَدِّي')} «мой дедушка» (${a('ـي')}).` },
+  { s: 'أَيْنَ زَمِيلُكَ؟<br>___ ذَهَبَ.', o: ['زَمِيلِي', 'زَمِيلُكَ'], ex: `Спрашивают «где твой коллега?» (${a('ـكَ')}). Отвечаешь про своего: ${a('زَمِيلِي')} «мой коллега» (${a('ـي')}).` }] },
+{ id: 'Г4', sec: 'Г', les: 4, pg: 35, t: 'ch', ot: 'ar', lead: 'Мальчику или девочке? Выбери слово', v: [
+  { s: 'كَمْ ___ يَا لَطِيفَةُ؟', o: ['عُمْرُكِ', 'عُمْرُكَ'], ex: `Латыфа — женщина: ${a('عُمْرُكِ')}. Мальчику — ${a('عُمْرُكَ')}.` },
+  { s: 'كَمْ ___ يَا مُحَمَّدُ؟', les: 1, pg: 5, o: ['عُمْرُكَ', 'عُمْرُكِ'], ex: `Мухаммад — мальчик: ${a('عُمْرُكَ')}. Девочке — ${a('عُمْرُكِ')}.` },
+  { s: 'كَمْ ___ يَا هَالَةُ؟', o: ['عُمْرُكِ', 'عُمْرُكَ'], ex: `Халя — девочка: ${a('عُمْرُكِ')}. Мальчику — ${a('عُمْرُكَ')}.` }] },
+{ id: 'Г5', sec: 'Г', les: 8, pg: 76, t: 'ch', ot: 'ar', lead: 'Его или её? Выбери слово', v: [
+  { s: 'مَتَى تَزُورُ خَالَكَ؟<br>___ يَوْمَ الْأَحَدِ.', o: ['أَزُورُهُ', 'أَزُورُهَا'], ex: `Дядя — мужчина: ${a('أَزُورُهُ')} «навещаю его». О женщине — ${a('أَزُورُهَا')} «навещаю её».` },
+  { s: 'مَتَى تَزُورُ وَالِدَتَكَ؟<br>___ يَوْمَ الْإِثْنَيْنِ.', o: ['أَزُورُهَا', 'أَزُورُهُ'], ex: `Мама — женщина: ${a('أَزُورُهَا')} «навещаю её». О мужчине — ${a('أَزُورُهُ')} «навещаю его».` },
+  { s: 'مَتَى تَزُورُ جَدَّكَ؟<br>___ يَوْمَ السَّبْتِ.', o: ['أَزُورُهُ', 'أَزُورُهَا'], ex: `Дедушка — мужчина: ${a('أَزُورُهُ')} «навещаю его». О женщине — ${a('أَزُورُهَا')} «навещаю её».` }] },
+{ id: 'Г6', sec: 'Г', les: 6, pg: 56, t: 'ch', ot: 'ar', lead: 'Как это по-арабски?', v: [
+  { r: 'Не дам тебе ботинки.', o: ['لَنْ أُعْطِيَكَ الْحِذَاءَ.', 'أَعْطِنِي الْحِذَاءَ.', 'خُذِ الْحِذَاءَ.'], ex: `${a('لَنْ')} = «не (буду)»: ${a('لَنْ أُعْطِيَكَ')} «не дам тебе». ${a('أَعْطِنِي')} «дай мне», ${a('خُذْ')} «возьми».` },
+  { r: 'Не дам тебе книгу.', o: ['لَنْ أُعْطِيَكَ الْكِتَابَ.', 'أَعْطِنِي الْكِتَابَ.', 'خُذِ الْكِتَابَ.'], ex: `${a('لَنْ')} = «не (буду)»: ${a('لَنْ أُعْطِيَكَ')} «не дам тебе». ${a('أَعْطِنِي')} «дай мне», ${a('خُذْ')} «возьми».` },
+  { r: 'Дай мне ручку.', o: ['أَعْطِنِي الْقَلَمَ.', 'لَنْ أُعْطِيَكَ الْقَلَمَ.', 'خُذِ الْقَلَمَ.'], ex: `«Дай мне» — ${a('أَعْطِنِي')}. С ${a('لَنْ')} получается «не дам тебе», ${a('خُذْ')} = «возьми».` }] },
+{ id: 'Г7', sec: 'Г', les: 7, pg: 63, t: 'build', lead: 'Собери фразу', v: [
+  { ru: 'Мой муж в машине.', w: ['زَوْجِي', 'فِي', 'السَّيَّارَةِ.'], rau: '7/d_8', ex: `${a('زَوْجِي فِي السَّيَّارَةِ')} — сначала «мой муж», потом «в машине». В диалоге дальше ${a('مَعَ أَطْفَالِي')} «с моими детьми».` },
+  { ru: 'Это моя бабушка Алья.', w: ['هَذِهِ', 'جَدَّتِي', 'عَلْيَاءُ.'], rau: '7/d_3', ex: `${a('هَذِهِ جَدَّتِي عَلْيَاءُ')} — «это», потом «моя бабушка», потом имя.` },
+  { ru: 'Кто это, пожалуйста?', w: ['مَنْ', 'هَذِهِ', 'مِنْ فَضْلِكِ؟'], rau: '7/d_2', ex: `${a('مَنْ هَذِهِ مِنْ فَضْلِكِ؟')} — «кто», «это», «пожалуйста».` }] },
+{ id: 'Г8', sec: 'Г', les: 8, pg: 73, t: 'ch', ot: 'ar', lead: 'Какое слово пропало?', v: [
+  { r: 'Навещаю его в середине недели.', s: 'أَزُورُهُ ___ الْأُسْبُوعِ.', rau: '8/d_7', o: ['وَسَطَ', 'لَيْلَةَ'], ex: `${a('وَسَطَ')} = в середине. ${a('لَيْلَةَ')} = вечером накануне.` },
+  { r: 'Когда ты навещаешь дедушку?', s: 'مَتَى ___ جَدَّكَ؟', rau: '8/d_2', o: ['تَزُورُ', 'تُعْطِينِي'], ex: `${a('تَزُورُ')} = навещаешь. ${a('تُعْطِينِي')} = даёшь мне (урок 6).` },
+  { r: 'В четверг и вечером накануне среды.', s: 'يَوْمَ الْخَمِيسِ، وَ___ الْأَرْبِعَاءِ.', rau: '8/d_5', o: ['لَيْلَةَ', 'وَسَطَ'], ex: `${a('لَيْلَةَ')} = вечером накануне. ${a('وَسَطَ')} = в середине.` }] },
+
+// ---------------- Д. Звуки и чтение ----------------
+{ id: 'Д1', sec: 'Д', les: 1, pg: 7, t: 'ch', ot: 'ar', lead: 'Найди слово с буквой', v: [
+  { r: `<span class="a" style="font-size:2em">ق</span>`, o: ['قَادَ', 'كَادَ'], ex: `${a('ق')} — две точки сверху и хвост вниз: ${a('قَادَ')}. ${a('ك')} — без точек, со значком внутри: ${a('كَادَ')}.` },
+  { r: `<span class="a" style="font-size:2em">ق</span>`, o: ['شَقَّ', 'شَكَّ'], ex: `${a('ق')} — две точки сверху и хвост вниз: ${a('شَقَّ')}. ${a('ك')} — без точек: ${a('شَكَّ')}.` },
+  { r: `<span class="a" style="font-size:2em">ك</span>`, o: ['شَكَّ', 'شَقَّ'], ex: `${a('ك')} — без точек, со значком внутри: ${a('شَكَّ')}. ${a('ق')} — с двумя точками: ${a('شَقَّ')}.` }] },
+{ id: 'Д2', sec: 'Д', les: 2, pg: 16, t: 'ch', ot: 'ar', lead: 'Послушай. Какое слово звучит?', v: [
+  { au: '2/s2_37', rau2: '2/s2_36', o: ['جَمَال', 'جَمَل'], ex: `Звучало ${a('جَمَال')}: с ${a('ا')} звук «а» долгий. В ${a('جَمَل')} — короткий ${a('ـَ')}.` },
+  { les: 3, pg: 26, au: '3/s2_6', rau2: '3/s2_7', o: ['دِن', 'دِين'], ex: `Звучало ${a('دِن')}: с ${a('ـِ')} звук «и» короткий. В ${a('دِين')} — долгий, с ${a('ي')}.` },
+  { les: 4, pg: 36, au: '4/s2_19', rau2: '4/s2_18', o: ['حُوت', 'حُت'], ex: `Звучало ${a('حُوت')}: с ${a('و')} звук «у» долгий. В ${a('حُت')} — короткий ${a('ـُ')}.` }] },
+{ id: 'Д3', sec: 'Д', les: 5, pg: 48, t: 'ch', ot: 'ar', lead: 'Послушай. Какое слово звучит?', v: [
+  { au: '5/s2_5', rau2: '5/s2_4', o: ['سِعْر', 'شِعْر'], ex: `Звучало ${a('سِعْر')} с ${a('س')}: свистит, как «с». ${a('ش')} шипит, как «ш».` },
+  { au: '5/s2_8', rau2: '5/s2_9', o: ['شَمَّ', 'سَمَّ'], ex: `Звучало ${a('شَمَّ')} с ${a('ش')}: шипит, как «ш». ${a('س')} свистит, как «с».` },
+  { au: '5/s2_27', rau2: '5/s2_26', o: ['فَرَس', 'فَرَش'], ex: `Звучало ${a('فَرَس')} с ${a('س')} в конце: свистит, как «с». ${a('ش')} шипит, как «ш».` }] },
+{ id: 'Д4', sec: 'Д', les: 6, pg: 58, t: 'ch', ot: 'ar', lead: 'Послушай. Какое слово звучит?', v: [
+  { au: '6/s2_2', rau2: '6/s2_3', o: ['ثَارَ', 'سَارَ'], ex: `Звучало ${a('ثَارَ')} с ${a('ث')}: кончик языка между зубами. ${a('س')} — язык за зубами, свист.` },
+  { au: '6/s2_15', rau2: '6/s2_14', o: ['عَسَرَ', 'عَثَرَ'], ex: `Звучало ${a('عَسَرَ')} с ${a('س')}: язык за зубами, свист. ${a('ث')} — кончик языка между зубами.` },
+  { au: '6/s2_24', rau2: '6/s2_25', o: ['حَدَثَ', 'حَدَسَ'], ex: `Звучало ${a('حَدَثَ')} с ${a('ث')}: кончик языка между зубами. ${a('س')} — свист.` }] },
+{ id: 'Д5', sec: 'Д', les: 8, pg: 78, t: 'ch', ot: 'ru', lead: 'Послушай. «ال» солнечная или лунная?', v: [
+  { au: '8/s1_12', s: 'الشَّمْسُ', o: ['☀️ солнечная', '🌙 лунная'], ex: `В ${a('الشَّمْسُ')} «ль» не слышно, ${a('ش')} звучит дважды (шадда). Это ☀️.` },
+  { au: '8/s1_20', s: 'الْقَلَمُ', o: ['🌙 лунная', '☀️ солнечная'], ex: `В ${a('الْقَلَمُ')} «ль» слышно хорошо (${a('لْ')} с сукуном). Это 🌙.` },
+  { au: '8/s1_27', s: 'الْيَوْمُ', o: ['🌙 лунная', '☀️ солнечная'], ex: `В ${a('الْيَوْمُ')} «ль» слышно хорошо (${a('لْ')} с сукуном). Это 🌙.` }] },
+{ id: 'Д6', sec: 'Д', les: 8, pg: 81, t: 'ch', ot: 'yn', lead: 'Прочитай текст. Это верно?',
+  tx: [['s1', 'اِسْمِي هِنْدٌ،'], ['s2', 'أَزُورُ جَدَّتِي فِي بَيْتِهَا يَوْمَ الْخَمِيسِ.'], ['s3', 'أَذْهَبُ أَنَا وَوَالِدِي وَوَالِدَتِي بِالسَّيَّارَةِ.'], ['s4', 'اِسْمُ جَدَّتِي لَيْلَى.']], v: [
+  { s: 'تَزُورُ هِنْدٌ جَدَّتَهَا يَوْمَ السَّبْتِ.', o: ['✗', '✓'], hl: 's2', ex: `Неверно. Хинд навещает бабушку ${a('يَوْمَ الْخَمِيسِ')} — в четверг, а не в субботу.` },
+  { s: 'اِسْمُ جَدَّةِ هِنْدٍ لَيْلَى.', o: ['✓', '✗'], hl: 's4', ex: `Верно: ${a('اِسْمُ جَدَّتِي لَيْلَى')} «Мою бабушку зовут Ляйля».` },
+  { s: 'اِسْمُ وَالِدَةِ هِنْدٍ لَيْلَى.', o: ['✗', '✓'], hl: 's4', ex: `Неверно. Ляйля — ${a('جَدَّة')} (бабушка) Хинд, а не мама: ${a('اِسْمُ جَدَّتِي لَيْلَى')}.` }] },
+];
+
+const MODE='exam',TEACH_H='f70f484e11c15528388a053eb118783ec88504ef04c3fd638156c5c441b14d6d',ASSET={"1/a_walid":"../a/1/a_walid.mp3?h=4fe883bf","1/w_walid":"../a/1/w_walid.jpg?h=aa173a46","1/w_ibn":"../a/1/w_ibn.jpg?h=56e4b719","1/w_muallim":"../a/1/w_muallim.jpg?h=a7b45f31","1/a_ibn":"../a/1/a_ibn.mp3?h=f6c3df39","1/w_zamil":"../a/1/w_zamil.jpg?h=91e8b31c","1/a_muallim":"../a/1/a_muallim.mp3?h=216b5dbd","2/a_marid":"../a/2/a_marid.mp3?h=055bd1f2","2/a_nahif":"../a/2/a_nahif.mp3?h=bd772579","2/a_akhir":"../a/2/a_akhir.mp3?h=5c882fd0","4/a_walida":"../a/4/a_walida.mp3?h=bf4190cd","4/w_walida":"../a/4/w_walida.jpg?h=bc18cf45","4/w_ibna":"../a/4/w_ibna.jpg?h=4bde543a","4/w_zamila":"../a/4/w_zamila.jpg?h=cf3b2ab9","4/a_ibna":"../a/4/a_ibna.mp3?h=ab43433f","4/a_zamila":"../a/4/a_zamila.mp3?h=2cd56384","5/a_jadd":"../a/5/a_jadd.mp3?h=a6a6e0e4","5/w_jadd":"../a/5/w_jadd.jpg?h=2fd3f279","5/w_akh":"../a/5/w_akh.jpg?h=8dc8d276","5/w_bayt":"../a/5/w_bayt.jpg?h=b0d3031b","5/a_bayt":"../a/5/a_bayt.mp3?h=80109ab0","5/w_yusalli":"../a/5/w_yusalli.jpg?h=7cc8f28b","5/a_yusalli":"../a/5/a_yusalli.mp3?h=32cb8e74","5/w_yadhhab":"../a/5/w_yadhhab.jpg?h=7068e2cc","6/a_tawil":"../a/6/a_tawil.mp3?h=2e994992","6/w_tawil":"../a/6/w_tawil.jpg?h=432bd08f","6/w_qasir":"../a/6/w_qasir.jpg?h=d4d2465b","6/w_hidha":"../a/6/w_hidha.jpg?h=a9d0fc03","6/a_qarib":"../a/6/a_qarib.mp3?h=9aab7bb9","6/w_qarib":"../a/6/w_qarib.jpg?h=dc7a10ad","6/w_baid":"../a/6/w_baid.jpg?h=aa363838","6/a_hidha":"../a/6/a_hidha.mp3?h=0d74392e","7/a_zawja":"../a/7/a_zawja.mp3?h=4822a88e","7/w_zawja":"../a/7/w_zawja.jpg?h=030c5e4e","7/w_zawj":"../a/7/w_zawj.jpg?h=407d805c","7/w_jadda":"../a/7/w_jadda.jpg?h=3023161c","7/a_jadda":"../a/7/a_jadda.mp3?h=b5b44a23","7/w_sadiqa":"../a/7/w_sadiqa.jpg?h=fbe8709c","7/a_atfal":"../a/7/a_atfal.mp3?h=b49a6e20","7/w_atfal":"../a/7/w_atfal.jpg?h=0fe1b56b","8/a_sabt":"../a/8/a_sabt.mp3?h=375c79fc","8/a_khamis":"../a/8/a_khamis.mp3?h=16331f69","8/a_jumua":"../a/8/a_jumua.mp3?h=558a3dec","5/d_3":"../a/5/d_3.mp3?h=b35722a1","5/d_5":"../a/5/d_5.mp3?h=0f312a89","5/d_4":"../a/5/d_4.mp3?h=c7c13a2b","1/a_zamil":"../a/1/a_zamil.mp3?h=1a0197d5","1/a_umr":"../a/1/a_umr.mp3?h=a3d0ca1a","2/a_thalith":"../a/2/a_thalith.mp3?h=0acc6c85","2/a_sabi":"../a/2/a_sabi.mp3?h=a8a94458","2/a_ashir":"../a/2/a_ashir.mp3?h=67335a55","3/a_ukht":"../a/3/a_ukht.mp3?h=ff5eb982","3/a_mubarak":"../a/3/a_mubarak.mp3?h=c23e203b","3/a_lan":"../a/3/a_lan.mp3?h=7c98503f","4/a_arbaun":"../a/4/a_arbaun.mp3?h=12e43de4","4/a_am":"../a/4/a_am.mp3?h=e08f545e","5/w_sadiq":"../a/5/w_sadiq.jpg?h=81a98546","5/w_yawm":"../a/5/w_yawm.jpg?h=1e732d6a","5/w_asif":"../a/5/w_asif.jpg?h=255be4e2","5/w_khal":"../a/5/w_khal.jpg?h=592a7ad0","5/w_shafak":"../a/5/w_shafak.jpg?h=65354a05","5/w_fi":"../a/5/w_fi.jpg?h=787ec01d","5/a_amm":"../a/5/a_amm.mp3?h=5c2dfd7a","5/a_khal":"../a/5/a_khal.mp3?h=eedb79de","7/a_sadiqa":"../a/7/a_sadiqa.mp3?h=ca8cf19c","7/a_zawj":"../a/7/a_zawj.mp3?h=ea31aba6","8/a_usbu":"../a/8/a_usbu.mp3?h=431de77c","8/a_khala":"../a/8/a_khala.mp3?h=c4d09aae","8/a_yazur":"../a/8/a_yazur.mp3?h=e52e9c82","1/d_8":"../a/1/d_8.mp3?h=2838eaf2","2/d_8":"../a/2/d_8.mp3?h=873352c6","3/d_7":"../a/3/d_7.mp3?h=d5fd308f","5/d_7":"../a/5/d_7.mp3?h=0207b649","6/d_1":"../a/6/d_1.mp3?h=41932898","6/d_3":"../a/6/d_3.mp3?h=2356a364","6/d_7":"../a/6/d_7.mp3?h=268dd0cf","7/d_3":"../a/7/d_3.mp3?h=98f05ea0","7/d_8":"../a/7/d_8.mp3?h=8df6dde9","7/d_1":"../a/7/d_1.mp3?h=0fd10544","8/d_1":"../a/8/d_1.mp3?h=eec6da9e","8/d_7":"../a/8/d_7.mp3?h=049db888","7/d_2":"../a/7/d_2.mp3?h=a68fbdff","8/d_2":"../a/8/d_2.mp3?h=b1196a77","8/d_5":"../a/8/d_5.mp3?h=a8c799bb","2/s2_37":"../a/2/s2_37.mp3?h=eab88b7a","2/s2_36":"../a/2/s2_36.mp3?h=2becd20c","3/s2_6":"../a/3/s2_6.mp3?h=7034a9b9","3/s2_7":"../a/3/s2_7.mp3?h=ffa6482d","4/s2_19":"../a/4/s2_19.mp3?h=3ce90998","4/s2_18":"../a/4/s2_18.mp3?h=39dbf6da","5/s2_5":"../a/5/s2_5.mp3?h=0a5d5cd7","5/s2_4":"../a/5/s2_4.mp3?h=22aed4bb","5/s2_8":"../a/5/s2_8.mp3?h=78c390f4","5/s2_9":"../a/5/s2_9.mp3?h=78d3012d","5/s2_27":"../a/5/s2_27.mp3?h=6871f34c","5/s2_26":"../a/5/s2_26.mp3?h=1a110f69","6/s2_2":"../a/6/s2_2.mp3?h=2f2e5981","6/s2_3":"../a/6/s2_3.mp3?h=66e4b844","6/s2_15":"../a/6/s2_15.mp3?h=9c2b7de1","6/s2_14":"../a/6/s2_14.mp3?h=acd3437f","6/s2_24":"../a/6/s2_24.mp3?h=6a9ad9ae","6/s2_25":"../a/6/s2_25.mp3?h=1652f02c","8/s1_12":"../a/8/s1_12.mp3?h=7c7e2534","8/s1_20":"../a/8/s1_20.mp3?h=2d6bb7f5","8/s1_27":"../a/8/s1_27.mp3?h=3fcbd827"};
+</script>
+<script>
+// ===== Экзамен «اِخْتِبَارٌ» по книге 2. Данные: EKZ (вопросы), EKZ_MINUTES, EKZ_PASS, EKZ_LEVELS, EKZ_SEC, BOOK, ASSET, MODE ('exam' | 'retake') =====
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
+const h=s=>{const t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const DIG='٠١٢٣٤٥٦٧٨٩',an=n=>String(n).replace(/\d/g,d=>DIG[d]);
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
+const SECS=Object.keys(EKZ_SEC),RE=MODE==='retake',KEY='ekz2:'+MODE,OTHER='ekz2:'+(RE?'exam':'retake');
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const src=k=>ASSET[k]||'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- мягкие звуки (Web Audio, без файлов), выключатель общий с книгой: localStorage.knSfx ----------
+const FX=(()=>{let C=null;const on=()=>{try{return localStorage.getItem('knSfx')!=='0'}catch(e){return true}};
+ const ctx=()=>{if(!C){try{C=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(C&&C.state==='suspended')C.resume();return C};
+ const tone=(f,t0,d,v,type)=>{const c=ctx();if(!c||!on())return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
+  const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)};
+ return{tap(){tone(660,0,.06,.025,'triangle')},ok(){tone(784,0,.35,.05);tone(1175,.09,.45,.04)},bad(){tone(220,0,.28,.04,'triangle')},
+  done(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.5,.045))},unlock:ctx}})();
+// ---------- звук ----------
+const au=new Audio();au.preload='auto';let glow=null;
+function play(k,el){if(glow)glow.classList.remove('on');au.pause();if(!k)return;au.src=src(k);glow=el||null;if(el)el.classList.add('on');
+ const end=()=>{if(el)el.classList.remove('on');au.onended=au.onerror=null};au.onended=end;au.onerror=end;au.play().catch(end)}
+const plBtn=(k,sm)=>{const b=h(`<button class="pl${sm?' sm':''}" aria-label="Слушать">${PLAY}</button>`);b.onclick=e=>{e.stopPropagation();play(k,b)};return b};
+// ---------- состояние ----------
+// S={name,mode,start,deadline,order:[номер вопроса],pick:{q:вариант},sh:{q:[порядок вариантов ответа]},ans:{q:ответ},cur,done,end,timeout}
+let S=LS.get(KEY),tick=null;
+const save=()=>LS.set(KEY,S);
+const V=qi=>EKZ[qi].v[S.pick[qi]];
+const lesOf=qi=>V(qi).les||EKZ[qi].les,pgOf=qi=>V(qi).pg||EKZ[qi].pg;
+function newState(name){const other=LS.get(OTHER);const order=[];
+ SECS.forEach(sc=>order.push(...shuffle(EKZ.map((q,i)=>i).filter(i=>EKZ[i].sec===sc))));
+ const pick={},sh={};EKZ.forEach((q,i)=>{let c=q.v.map((_,j)=>j);if(other&&other.pick&&c.length>1)c=c.filter(j=>j!==other.pick[i]);pick[i]=c[Math.random()*c.length|0];
+  const v=q.v[pick[i]];if(q.t==='match')sh[i]={l:shuffle(v.m.map((_,j)=>j)),r:shuffle(v.m.map((_,j)=>j))};else if(q.t==='build')sh[i]=shuffle(v.w.map((_,j)=>j));else sh[i]=shuffle(v.o.map((_,j)=>j))});
+ const t=Date.now();return{name,mode:MODE,start:t,deadline:t+EKZ_MINUTES*60000,order,pick,sh,ans:{},cur:0,done:false}}
+function right(qi,ans){const q=EKZ[qi],v=V(qi);if(ans==null)return false;
+ if(q.t==='match')return v.m.every((_,j)=>ans[j]===j);
+ if(q.t==='build')return ans.length===v.w.length&&ans.every((x,j)=>v.w[x]===v.w[j]);
+ return ans===0}
+function score(){let n=0;EKZ.forEach((q,i)=>{if(right(i,S.ans[i]))n++});return n}
+function level(sc){return EKZ_LEVELS.find(l=>sc>=l[0])||null}
+// код проверки: учитель сверяет на главной книги (учительская версия → Домашки → Экзамен)
+function code(name,sc,date,mode){const s=`ekz2|${name.trim().toLowerCase()}|${sc}|${date}|${mode}`;let x=5381;for(const ch of s)x=((x*33)^ch.codePointAt(0))>>>0;
+ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++){o+=A[x%32];x=Math.floor(x/32)}return o}
+const dstr=t=>new Date(t).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
+const mmss=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return m+':'+String(s).padStart(2,'0')};
+// ---------- экраны ----------
+function head(){return `<div class="hd"><div class="top"><div class="badge" id="bdg">🏆</div><div class="tt"><div class="ar">اِخْتِبَارٌ</div><small>Экзамен · книга 2 · уроки 1–8</small>${RE?'<span class="rtag">↺ Пересдача</span>':''}</div></div></div>`}
+function startScreen(){
+ app.innerHTML=head()+`<div class="card"><div class="stats"><div class="stat"><b>${EKZ.length}</b><span>вопросов</span></div><div class="stat"><b>${EKZ_MINUTES}</b><span>минут</span></div><div class="stat"><b>🎧</b><span>со звуком</span></div></div>
+ <ul class="rules"><li><i>🎧</i><span>Включи звук или надень наушники.</span></li><li><i>☝️</i><span>Попытка одна. Ответ можно поменять, пока не нажал «Дальше».</span></li>
+ <li><i>⏱</i><span>На всё ${EKZ_MINUTES} минут. Если закрыть страницу, время идёт дальше.</span></li><li><i>📖</i><span>Ошибки и объяснения — в конце.</span></li></ul>
+ <input class="name" id="nm" placeholder="Твоё имя и фамилия" autocomplete="off" maxlength="30" value="${esc(LS.get('ekz2:name')||'')}">
+ <button class="btn gold" id="go">${RE?"Начать пересдачу":"Начать экзамен"} ▶</button></div>`;
+ longPress($('#bdg'));
+ $('#go').onclick=()=>{const nm=$('#nm').value.trim();if(nm.length<2){$('#nm').focus();$('#nm').style.borderColor='var(--gold)';return}
+  LS.set('ekz2:name',nm);FX.unlock();au.src=src(EKZ[0].v[0].au)||'';au.muted=true;au.play().then(()=>{au.pause();au.muted=false}).catch(()=>{au.muted=false});
+  S=newState(nm);save();ask()}}
+function timer(){clearInterval(tick);const up=()=>{const left=S.deadline-Date.now();const el=$('#tm');if(el){el.textContent='⏱ '+mmss(left);el.classList.toggle('low',left<5*60000)}
+  if(left<=0){clearInterval(tick);timeUp()}};up();tick=setInterval(up,1000)}
+function timeUp(){if(S.done)return;S.done=true;S.timeout=true;S.end=S.deadline;save();au.pause();
+ ov(`<div class="big">⏰</div><h3>Время вышло</h3><p>Твои ответы сохранены. Вопросы без ответа считаются ошибкой.</p><button class="btn gold" id="ok1">Посмотреть итог</button>`);
+ $('#ok1').onclick=()=>{closeOv();result()}}
+function ask(){if(S.done)return result();if(Date.now()>=S.deadline)return timeUp();
+ const qi=S.order[S.cur],q=EKZ[qi],v=V(qi);window.scrollTo(0,0);
+ app.innerHTML=`<div class="bar"><div class="brow"><div class="sec"><b>${q.sec}</b>${EKZ_SEC[q.sec]}</div><div class="num">${S.cur+1} / ${EKZ.length}</div><div class="tm" id="tm"></div></div>
+  <div class="prog">${S.order.map((_,i)=>`<i class="${i<S.cur?'d':i===S.cur?'n':''}"></i>`).join('')}</div></div>
+  <div class="qcard"><div class="lead">${v.lead||q.lead}</div><div id="body"></div></div>
+  <div class="foot"><button class="btn dark" id="nx" disabled>${S.cur+1<EKZ.length?'Дальше ›':'Закончить экзамен ✓'}</button></div>`;
+ timer();const b=$('#body');const set=a=>{S.ans[qi]=a;save();$('#nx').disabled=a==null};
+ Q[q.t](b,qi,q,v,S.ans[qi],set,false);$('#nx').disabled=S.ans[qi]==null;
+ $('#nx').onclick=()=>{FX.tap();au.pause();S.cur++;if(S.cur>=EKZ.length){S.done=true;S.end=Date.now();save();clearInterval(tick);result()}else{save();ask()}}}
+// ---------- виды вопросов: b — куда рисовать, ans — сохранённый ответ, set — записать ответ, pr — режим тренировки (сразу ✓/✕) ----------
+function prompt(b,q,v,auto){
+ if(v.r)b.append(h(`<div class="ru">${v.r}</div>`));
+ if(q.tx)b.append(h(`<div class="htx ar">${q.tx.map(([id,t])=>`<span data-s="${id}">${t}</span>`).join(' ')}</div>`));
+ if(v.s)b.append(h(`<div class="sent ar">${v.s.replace('___','<u>&nbsp;</u>')}</div>`));
+ if(v.au){const p=plBtn(v.au);b.append(p);if(auto!==false)setTimeout(()=>play(v.au,p),300)}}
+const optTxt=(q,v,j)=>q.t==='pic'?`<img src="${src(v.o[j])}" alt="">`:v.o[j];
+function choiceQ(b,qi,q,v,ans,set,pr){prompt(b,q,v);
+ const ord=pr?shuffle(v.o.map((_,j)=>j)):S.sh[qi];const isAr=q.ot==='ar'||q.ot==='yn';const long=isAr&&v.o.some(t=>t.length>16);
+ const g=h(`<div class="opts${q.t==='pic'?' c3':v.o.length===2&&!long?'':' c1'}"></div>`);
+ const els=ord.map(j=>{const e=h(`<button class="o${q.t==='pic'?' pic':isAr?' ar'+(long?' long':''):''}"${q.ot==='yn'?' style="font-size:34px"':''}>${optTxt(q,v,j)}</button>`);e.dataset.j=j;g.append(e);return e});b.append(g);
+ if(ans!=null&&!pr)els.forEach(e=>e.classList.toggle('sel',+e.dataset.j===ans));
+ els.forEach(e=>e.onclick=()=>{const j=+e.dataset.j;if(pr){if(g.dataset.done)return;g.dataset.done=1;pr(j===0,e,els);return}
+  FX.tap();els.forEach(x=>x.classList.toggle('sel',x===e));set(j)})}
+const Q={pic:choiceQ,ch:choiceQ,
+ match(b,qi,q,v,ans,set,pr){const n=v.m.length,sh=pr?{l:shuffle([...Array(n).keys()]),r:shuffle([...Array(n).keys()])}:S.sh[qi];
+  const COL=['#2f9a45','#e79b00','#2f80d1','#c0457d'];let a=ans?{...ans}:{},cur=null;
+  const g=h('<div class="mt"></div>');b.append(g);
+  const L=sh.l.map((j,r)=>{const e=h(`<button class="o ar">${v.m[j][0]}</button>`);e.style.gridColumn=2;e.style.gridRow=r+1;e.dataset.j=j;g.append(e);return e});
+  const Rr=sh.r.map((j,r)=>{const t=v.m[j][1];const e=h(`<button class="o ${q.rt==='pic'?'pic':q.rt==='ru'?'ru':'ar'}">${q.rt==='pic'?`<img src="${src(t)}" alt="">`:t}</button>`);e.style.gridColumn=1;e.style.gridRow=r+1;e.dataset.j=j;g.append(e);return e});
+  b.append(h(`<div class="mhint">Нажми слово, потом его пару. Нажми ещё раз, чтобы отменить.</div>`));
+  const draw=()=>{[...L,...Rr].forEach(e=>{e.querySelector('.pn')?.remove();e.style.boxShadow='';e.classList.remove('cur')});
+   let c=0;L.forEach(e=>{const j=+e.dataset.j;if(a[j]!=null){const col=COL[c++%4];const r=Rr.find(x=>+x.dataset.j===a[j]);
+    [e,r].forEach(x=>{x.style.boxShadow=`0 0 0 3px ${col},0 0 14px ${col}55`;x.append(h(`<span class="pn" style="background:${col}">${c}</span>`))})}});
+   if(cur)cur.classList.add('cur')};
+  const full=()=>Object.keys(a).length===n;
+  const tapL=e=>{const j=+e.dataset.j;FX.tap();if(a[j]!=null){delete a[j];cur=null}else cur=cur===e?null:e;draw();if(!pr)set(full()?{...a}:null)};
+  const tapR=e=>{const k=+e.dataset.j;const owner=Object.keys(a).find(j=>a[j]===k);FX.tap();
+   if(owner!=null&&!cur){delete a[owner];draw();if(!pr)set(full()?{...a}:null);return}
+   if(!cur){e.animate&&e.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250});return}
+   if(owner!=null)delete a[owner];a[+cur.dataset.j]=k;cur=null;draw();
+   if(pr){if(full()){const ok=v.m.every((_,j)=>a[j]===j);pr(ok,null,null,a)}}else set(full()?{...a}:null)};
+  L.forEach(e=>e.onclick=()=>tapL(e));Rr.forEach(e=>e.onclick=()=>tapR(e));draw();
+  return{lock(){[...L,...Rr].forEach(e=>e.onclick=null)},show(){L.forEach(e=>{const j=+e.dataset.j;const r=Rr.find(x=>+x.dataset.j===a[j]);const ok=a[j]===j;[e,r].forEach(x=>x&&x.classList.add(ok?'ok':'bad'))})}}},
+ build(b,qi,q,v,ans,set,pr){b.append(h(`<div class="ru">${v.ru}</div>`));
+  const ord=pr?shuffle(v.w.map((_,j)=>j)):S.sh[qi];let a=ans?[...ans]:[];
+  const line=h('<div class="line ar"></div>'),ch=h('<div class="chips"></div>');b.append(line,ch);
+  const draw=()=>{line.innerHTML='';ch.innerHTML='';a.forEach((j,i)=>{const c=h(`<button class="chip ar in">${v.w[j]}</button>`);c.onclick=()=>{FX.tap();a.splice(i,1);draw();upd()};line.append(c)});
+   ord.filter(j=>!a.includes(j)).forEach(j=>{const c=h(`<button class="chip ar">${v.w[j]}</button>`);c.onclick=()=>{FX.tap();a.push(j);draw();upd()};ch.append(c)})};
+  const upd=()=>{const full=a.length===v.w.length;if(pr){if(full)pr(a.every((x,j)=>v.w[x]===v.w[j]),null,null,a)}else set(full?[...a]:null)};
+  b.append(h('<div class="mhint">Нажимай слова по порядку. Нажми слово в строке, чтобы убрать.</div>'));draw();
+  return{lock(){line.querySelectorAll('button').forEach(e=>e.onclick=null);ch.querySelectorAll('button').forEach(e=>e.onclick=null)}}}};
+// ---------- итог ----------
+function stats(){const sec={},les={};EKZ.forEach((q,i)=>{const ok=right(i,S.ans[i]),l=lesOf(i);
+  (sec[q.sec]=sec[q.sec]||[0,0])[1]++;if(ok)sec[q.sec][0]++;(les[l]=les[l]||[0,0])[1]++;if(ok)les[l][0]++});return{sec,les}}
+const colr=p=>p>=.8?'linear-gradient(90deg,#4cc46a,#1fa85a)':p>=.6?'linear-gradient(90deg,#ffd34d,#ffbf1f)':'linear-gradient(90deg,#ff9a8a,#e2574c)';
+function result(){clearInterval(tick);au.pause();if(!S.finFx){S.finFx=1;save();setTimeout(()=>FX.done(),300)}
+ const sc=score(),n=EKZ.length,lv=level(sc)||[0,'نَاجِحٌ','Сдан'],pass=sc>=EKZ_PASS,{sec,les}=stats(),date=dstr(S.end||Date.now());
+ const used=mmss(Math.min(S.end,S.deadline)-S.start),wrong=EKZ.map((_,i)=>i).filter(i=>!right(i,S.ans[i]));
+ window.scrollTo(0,0);
+ app.innerHTML=`<div class="res"><div class="rtop"><div class="badge" id="bdg">🏆</div><div class="rnm"><b>${esc(S.name)}</b><small>Экзамен · книга 2 · ${date} · ⏱ ${used}${S.timeout?' · время вышло':''}</small></div>
+  <div class="att${RE?' re':''}">${RE?'↺ пересдача':'сдача'}</div></div>
+  <div class="rmid"><div class="ring" style="--p:${sc/n*100}"><div><span><b>${sc}</b><small>из ${n}</small></span></div></div>
+  <div class="lvl${pass?'':' fail'}">${pass?`<span class="ar">${lv[1]}</span><span>${lv[2]} · экзамен сдан ✓</span>`:`<span class="ar">حَاوِلْ مَرَّةً أُخْرَى</span><span>Не сдал. Нужно ${EKZ_PASS} из ${n}.<br>Будет пересдача.</span>`}</div></div></div>
+  <div class="rbox"><div class="rh"><span>Разделы</span><span>верно</span></div>
+  ${SECS.map(k=>{const [o,t]=sec[k];return `<div class="srow"><b>${k}</b><span class="t">${EKZ_SEC[k]}</span><div class="bb"><i style="width:${o/t*100}%;background:${colr(o/t)}"></i></div><span class="n">${o}/${t}</span></div>`}).join('')}
+  <div class="rh" style="margin-top:8px"><span>Уроки</span><span>верно</span></div>
+  <div class="lrow">${[1,2,3,4,5,6,7,8].map(l=>{const [o,t]=les[l]||[0,0];return `<div class="lc"><div class="col"><i style="height:${t?o/t*100:0}%;background:${colr(t?o/t:0)}"></i></div><b>${o}/${t}</b>ур. ${l}</div>`}).join('')}</div>
+  <div class="code"><span>Код проверки</span><b>${code(S.name,sc,date,MODE)}</b></div></div>
+  <div class="shot">📸 Сделай скриншот этого экрана и отправь учителю</div>
+  <div class="acts">${wrong.length?`<button class="btn gold" id="mis">📖 Мои ошибки <small>· ${wrong.length}</small></button>`:''}
+  <button class="btn ${wrong.length?'dark':'gold'}" id="fix">💪 Исправь ошибки</button>
+  ${pass?'<button class="btn wht" id="cert">🎓 Моя грамота</button>':''}</div>`;
+ longPress($('#bdg'));
+ $('#mis')&&($('#mis').onclick=mistakes);$('#fix').onclick=practice;$('#cert')&&($('#cert').onclick=cert)}
+// ---------- мои ошибки ----------
+function goPage(l,p){try{localStorage.setItem('kn'+l+'pg',JSON.stringify(an(p)))}catch(e){}}
+function repLink(qi){const l=lesOf(qi),p=pgOf(qi);return `<a class="rep" href="${l}.html" target="_blank" data-l="${l}" data-p="${p}">📖 Повторить: урок ${l}, стр. ${p}</a>`}
+function ansView(qi,q,v,ans){const no=x=>`<div class="ans no"><span class="lb">Твой ответ</span>${x}</div>`,yes=x=>`<div class="ans yes"><span class="lb">Верно</span>${x}</div>`;
+ if(q.t==='match'){const rt=t=>q.rt==='pic'?`<img src="${src(t)}" alt="">`:q.rt==='ru'?`<span>${t}</span>`:`<span class="ar">${t}</span>`;
+  return v.m.map((p,j)=>{const g=ans&&ans[j]!=null?v.m[ans[j]][1]:null,ok=ans&&ans[j]===j;
+   return `<div class="mp"><span class="ar">${p[0]}</span><span class="${ok?'y':'x'}">${ok?'✓':'✕'}</span><div style="display:flex;gap:6px;align-items:center;justify-content:center">${ok?rt(p[1]):`${g?`<span class="x" style="opacity:.75;text-decoration:line-through">${rt(g)}</span>`:'<span class="x">—</span>'}<span class="y">→</span>${rt(p[1])}`}</div></div>`}).join('')}
+ if(q.t==='build'){return (ans?no(`<span class="v ar">${ans.map(j=>v.w[j]).join(' ')}</span>`):no('<span class="v">нет ответа</span>'))+yes(`<span class="v ar">${v.w.join(' ')}</span>`)}
+ const vv=j=>q.t==='pic'?`<img src="${src(v.o[j])}" alt="">`:`<span class="v${q.ot==='ar'||q.ot==='yn'?' ar':''}">${v.o[j]}</span>`;
+ return (ans!=null?no(vv(ans)):no('<span class="v">нет ответа</span>'))+yes(vv(0))}
+function mistakes(){const wrong=S.order.filter(i=>!right(i,S.ans[i]));window.scrollTo(0,0);
+ app.innerHTML=`<div class="mh"><button class="back" id="bk">‹</button><h2>Мои ошибки<small>${wrong.length} из ${EKZ.length} · прочитай и послушай</small></h2></div><div id="list"></div>
+ <div class="acts"><button class="btn gold" id="fix">💪 Исправь ошибки</button><button class="btn wht" id="bk2">← К итогу</button></div>`;
+ const L=$('#list');
+ wrong.forEach((qi,k)=>{const q=EKZ[qi],v=V(qi),e=h(`<div class="er"><div class="etag"><b>${q.sec} · ${EKZ_SEC[q.sec]}</b><span>вопрос ${S.order.indexOf(qi)+1}</span></div><div class="eq">${v.lead||q.lead}</div></div>`);
+  if(v.r||q.t==='build')e.append(h(`<div class="eqr">${v.r||v.ru}</div>`));
+  if(q.tx)e.append(h(`<div class="htx ar" style="font-size:20px">${q.tx.map(([id,t])=>`<span data-s="${id}" class="${id===v.hl?'hl':''}">${t}</span>`).join(' ')}</div>`));
+  if(v.s)e.append(h(`<div class="eqs ar">${v.s.replace('___','<u style="text-decoration:none;border-bottom:3px dashed #5fb84f;display:inline-block;min-width:60px">&nbsp;</u>')}</div>`));
+  e.insertAdjacentHTML('beforeend',ansView(qi,q,v,S.ans[qi]));
+  if(v.ex)e.append(h(`<div class="exp">💡 ${v.ex}</div>`));
+  const row=h('<div class="erow"></div>');[v.au,v.rau,v.rau2].filter(Boolean).forEach(k=>row.append(plBtn(k,1)));row.insertAdjacentHTML('beforeend',repLink(qi));e.append(row);L.append(e)});
+ $$('.rep').forEach(a=>a.onclick=()=>goPage(a.dataset.l,a.dataset.p));
+ $('#bk').onclick=$('#bk2').onclick=result;$('#fix').onclick=practice}
+// ---------- исправь ошибки: те же правила в другом виде, пока не получится; баллы не меняются ----------
+function practice(){const wrong=S.order.filter(i=>!right(i,S.ans[i]));
+ let items=[];
+ if(wrong.length)wrong.forEach(qi=>{const q=EKZ[qi];items.push({qi,vi:S.pick[qi]});const o=q.v.map((_,j)=>j).filter(j=>j!==S.pick[qi]);items.push({qi,vi:o[Math.random()*o.length|0]})});
+ else shuffle(EKZ.map((_,i)=>i)).slice(0,6).forEach(qi=>{const q=EKZ[qi],o=q.v.map((_,j)=>j).filter(j=>j!==S.pick[qi]);items.push({qi,vi:o[Math.random()*o.length|0]})});
+ // сначала вид «другой вариант», потом тот же вопрос; одинаковые подряд не ставим
+ items=shuffle(items);for(let t=0;t<30;t++){let bad=0;for(let i=1;i<items.length;i++)if(items[i].qi===items[i-1].qi){const j=Math.random()*items.length|0;[items[i],items[j]]=[items[j],items[i]];bad=1}if(!bad)break}
+ const total=items.length;let done=0;
+ const step=()=>{if(!items.length){fin();return}const it=items[0],q=EKZ[it.qi],v=q.v[it.vi];window.scrollTo(0,0);
+  app.innerHTML=`<div class="mh"><button class="back" id="bk">‹</button><h2>Исправь ошибки<small>${wrong.length?'пока не получится':'ошибок не было — разминка'} · баллы не меняются</small></h2></div>
+  <div class="pdots">${Array.from({length:total},(_,i)=>`<i class="${i<done?'d':''}"></i>`).join('')}</div>
+  <div class="qcard"><div class="lead">${v.lead||q.lead}</div><div id="body"></div><div id="fb"></div></div>
+  <div class="foot"><button class="btn dark" id="nx" style="display:none">Дальше ›</button></div>`;
+  $('#bk').onclick=result;const b=$('#body');
+  const after=(ok,el,els,a)=>{FX[ok?'ok':'bad']();
+   if(els){el.classList.add(ok?'ok':'bad');if(!ok)els.filter(x=>+x.dataset.j===0).forEach(x=>x.classList.add('ok'));els.forEach(x=>{if(!x.classList.contains('ok')&&!x.classList.contains('bad'))x.classList.add('dim')})}
+   if(ctl&&ctl.lock)ctl.lock();if(ctl&&ctl.show)ctl.show();
+   if(q.tx&&v.hl)b.querySelector(`[data-s="${v.hl}"]`)?.classList.add('hl');
+   const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
+   fb.innerHTML=(ok?['Верно! 👏','Молодец! ⭐','Получилось! ✓'][Math.random()*3|0]:'Пока нет — запомни и попробуй потом ещё раз')+
+    (q.t==='build'&&!ok?`<div class="ar" style="font-size:26px;margin-top:4px">${v.w.join(' ')}</div>`:'')+(v.ex?`<div class="ex">${v.ex}</div>`:'');
+   if(ok){done++;items.shift()}else items.push(items.shift());
+   const k=v.au||v.rau;if(k&&(ok||!v.au))setTimeout(()=>play(k),350);
+   $('#nx').style.display='flex';$('#nx').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  const ctl=Q[q.t](b,it.qi,q,v,null,null,after);$('#nx').onclick=()=>{FX.tap();au.pause();step()}};
+ const fin=()=>{FX.done();window.scrollTo(0,0);app.innerHTML=`<div class="mh"><button class="back" id="bk">‹</button><h2>Исправь ошибки</h2></div>
+  <div class="empty"><div style="font-size:60px">🌟</div><div class="ar" style="font-size:34px;color:var(--g4);margin:6px 0">أَحْسَنْتَ!</div>Всё получилось! Теперь ты знаешь эти слова и правила.</div>
+  <div class="acts"><button class="btn gold" id="bk2">← К итогу</button><button class="btn wht" id="again">↺ Ещё раз</button></div>`;
+  $('#bk').onclick=$('#bk2').onclick=result;$('#again').onclick=practice};
+ step()}
+// ---------- грамота ----------
+function cert(){const sc=score(),lv=level(sc)||[0,'نَاجِحٌ','Сдан'];window.scrollTo(0,0);
+ app.innerHTML=`<div class="mh"><button class="back" id="bk">‹</button><h2>Моя грамота<small>сохрани скриншотом</small></h2></div>
+ <div class="cert"><div class="ci"><div class="h">شَهَادَةٌ</div><div class="medal">🏆</div><div class="t1">Грамота вручается</div><div class="nm">${esc(S.name)}</div>
+ <div class="t2">за успешную сдачу экзамена<br>по книге 2</div><div class="bk ar">الْعَرَبِيَّةُ بَيْنَ يَدَيْ أَوْلَادِنَا</div>
+ <div class="lv"><span class="ar">${lv[1]}</span><span>${lv[2]} · ${sc} из ${EKZ.length}</span></div>
+ <div class="ft"><span>${dstr(S.end)}</span><span class="ar" style="font-size:20px">بَارَكَ اللهُ فِيكَ</span></div></div></div>
+ <div class="acts"><button class="btn gold" id="bk2">← К итогу</button></div>`;FX.done();
+ $('#bk').onclick=$('#bk2').onclick=result}
+// ---------- окно; учитель: долгое нажатие на 🏆 → код → сбросить попытку на этом устройстве (если на одном телефоне пишут двое детей) ----------
+function ov(x){$('#win').innerHTML=x;$('#ov').classList.add('show')}
+function closeOv(){$('#ov').classList.remove('show')}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function teacherWin(){const known=LS.get('knT')===TEACH_H||localStorage.getItem('knT')===TEACH_H;
+ const menu=()=>{ov(`<h3>Учителю</h3><p>Сбросить ${RE?'пересдачу':'экзамен'} на этом устройстве? Ответы ${S&&S.name?'«'+esc(S.name)+'» ':''}удалятся, можно начать заново.</p><button class="btn gold" id="rs">Сбросить попытку</button><button class="btn wht" id="cl">Отмена</button>`);
+  $('#rs').onclick=()=>{LS.del(KEY);S=null;clearInterval(tick);closeOv();startScreen()};$('#cl').onclick=closeOv};
+ if(known)return menu();
+ ov(`<h3>Учителю</h3><p>Введите код учителя</p><input type="password" inputmode="numeric" maxlength="8" id="pin" autocomplete="off"><div class="err" id="err"></div><button class="btn gold" id="in">Войти</button><button class="btn wht" id="cl">Отмена</button>`);
+ const go1=async()=>{if(await sha('kniga2:'+$('#pin').value)===TEACH_H){try{localStorage.setItem('knT',TEACH_H)}catch(e){}menu()}else{$('#err').textContent='Неверный код';$('#pin').value=''}};
+ $('#in').onclick=go1;$('#pin').onkeydown=e=>{if(e.key==='Enter')go1()};$('#cl').onclick=closeOv;setTimeout(()=>$('#pin').focus(),50)}
+function longPress(el){if(!el)return;let t=null;el.addEventListener('pointerdown',()=>{t=setTimeout(teacherWin,800)});
+ ['pointerup','pointerleave','pointercancel'].forEach(e=>el.addEventListener(e,()=>clearTimeout(t)));el.addEventListener('contextmenu',e=>e.preventDefault())}
+// ---------- запуск ----------
+if(!S||!S.order)startScreen();else if(S.done)result();else ask();
+</script></body></html>

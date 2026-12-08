@@ -147,7 +147,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 2px 2px rgba(40,30,10,.06),
  <div class="rep">
   <a class="rc" data-rev="r1"><div class="ic">🔁</div><div><span class="t ar">هَلْ تَذْكُرُونَ؟ ١–٤</span><div class="r">Уроки 1–4 · стр. 41–42</div></div></a>
   <a class="rc" data-rev="r2"><div class="ic">🔁</div><div><span class="t ar">هَلْ تَذْكُرُونَ؟ ٥–٨</span><div class="r">Уроки 5–8 · стр. 83–84</div></div></a>
-  <a class="rc" id="ekz"><div class="ic">🏆</div><div><span class="t ar">اِخْتِبَارٌ</span><div class="r">Экзамен по книге · скоро</div></div></a>
+  <a class="rc teach" id="ekz"><div class="ic">🏆</div><div><span class="t ar">اِخْتِبَارٌ</span><div class="r">Экзамен по книге · скоро</div></div></a>
  </div>
 </main>
 <div id="ov"><div class="win" id="win"></div></div>
@@ -195,12 +195,12 @@ function render(){document.body.classList.toggle('kid',!teacher);document.body.c
 // повторения: карточка становится ссылкой, если страница собрана (REV из build_kniga.py)
 function revCards(){$$('[data-rev]').forEach(c=>{const k=c.dataset.rev,R=(typeof REV!=='undefined')&&REV[k];if(!R)return;c.href=k+'.html';c.classList.add('on');
  const d=LSg('kn'+k+'done',[]).filter(p=>R.pages.includes(p)).length;$('.pr',c)?.remove();if(teacher)c.querySelector('.r').insertAdjacentHTML('afterend',`<div class="pr">${d}/${R.pages.length} страниц пройдено</div>`)})}
-// экзамен: карточка на главной (детям — только ссылка экзамена); пересдача и проверка кода — у учителя в окне «Домашки»
-function ekzCard(){const c=$('#ekz');if(typeof EKZON==='undefined'||!EKZON)return;c.href='ekzamen.html';c.classList.add('on');$('.r',c).textContent='Экзамен по книге · уроки 1–8'}
+// экзамен: карточка только в учительской версии (решение Джо 08.12); детям учитель отправляет ссылку сам. Пересдача и проверка кода — в окне «Домашки»
+function ekzCard(){const c=$('#ekz');if(typeof EKZON==='undefined'||!EKZON)return;c.href='ekzamen.html';c.classList.add('on');$('.r',c).textContent='Экзамен · видно только учителю'}
 function ekzCode(name,sc,date,mode){const s=`ekz2|${name.trim().toLowerCase()}|${sc}|${date}|${mode}`;let x=5381;for(const ch of s)x=((x*33)^ch.codePointAt(0))>>>0;
  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<4;i++){o+=A[x%32];x=Math.floor(x/32)}return o}
 function ekzRows(){if(typeof EKZON==='undefined'||!EKZON)return '';
- return `<h4>🏆 Экзамен</h4><div class="hwl"><a href="ekzamen.html" target="_blank">Экзамен<small>для всех детей · есть на главной</small></a><button class="cp" data-u="ekzamen.html">Копировать</button></div>
+ return `<h4>🏆 Экзамен</h4><div class="hwl"><a href="ekzamen.html" target="_blank">Экзамен<small>для всех детей · детям на главной не видна</small></a><button class="cp" data-u="ekzamen.html">Копировать</button></div>
  <div class="hwl"><a href="peresdacha.html" target="_blank">Пересдача<small>только тем, кто не сдал · детям не видна</small></a><button class="cp" data-u="peresdacha.html">Копировать</button></div>
  <div class="hwl ekc" style="flex-wrap:wrap"><b style="width:100%;color:var(--g2)">Проверить код со скриншота</b>
  <input id="ekn" placeholder="Имя, как на скриншоте" style="flex:2;min-width:150px;padding:10px;border-radius:10px;border:2px solid #e3dcc6;font:inherit">

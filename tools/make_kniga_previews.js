@@ -83,6 +83,23 @@ const main = () => pg(`
 <div style="position:absolute;left:40px;right:40px;bottom:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;direction:rtl">
 ${BOOK.slice(0, 8).map((b, i) => `<div style="height:150px;border-radius:26px;background:#fff url(${sc(i + 1)}) center/cover;border:5px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.22);position:relative">
 <div style="position:absolute;left:10px;bottom:-14px;width:62px;height:62px;border-radius:20px;background:${b.c};border:5px solid #fff;display:grid;place-items:center;font:46px/1 Lalezar;color:#fff">${b.n}</div></div>`).join('')}</div>`);
+// экзамен и пересдача: docs/kniga/ekzamen.jpg, peresdacha.jpg — коллаж обложек 8 уроков, кубок; у пересдачи оранжевая лента «ПЕРЕСДАЧА»
+const EK = fs.existsSync(root + '/lessons/ekzamen/data.js') ? eval(fs.readFileSync(root + '/lessons/ekzamen/data.js', 'utf8') + ';({min:EKZ_MINUTES,n:EKZ.length})') : null;
+const ekz = re => pg(`
+<div style="position:absolute;right:44px;top:70px;width:590px;height:450px;border-radius:44px;background:#fff;padding:16px;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.3);
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:rtl">
+${BOOK.slice(0, 8).map((b, i) => `<div style="border-radius:20px;background:url(${sc(i + 1)}) center/cover;position:relative">
+<div style="position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:14px;background:${b.c};border:4px solid #fff;display:grid;place-items:center;font:32px/1 Lalezar;color:#fff">${b.n}</div></div>`).join('')}
+<div style="position:absolute;left:-46px;top:-46px;width:124px;height:124px;border-radius:50%;display:grid;place-items:center;font-size:84px;
+ background:radial-gradient(circle at 35% 30%,#fff1b8,#ffbf1f 60%,#e79b00);border:8px solid #fff;box-shadow:0 14px 28px rgba(0,0,0,.3);transform:rotate(-3deg)">🏆</div></div>
+${re ? `<div style="position:absolute;left:0;top:40px;padding:14px 34px 14px 60px;border-radius:0 26px 26px 0;background:linear-gradient(180deg,#ffa24d,#e5683a);
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 8px 0 #b8482a,0 16px 26px rgba(0,0,0,.25);font:900 40px/1 Nunito;color:#fff;letter-spacing:2px">↺ ПЕРЕСДАЧА</div>` : ''}
+<div style="position:absolute;left:60px;top:${re ? 140 : 70}px;width:520px">
+${re ? '' : `<div style="font:900 30px/1.25 Nunito;color:#fff">Живая книга<br><span style="opacity:.8">Книга 2 · уроки 1–8</span></div>`}
+<div class="ar wh" style="font-size:118px;line-height:1.35;text-align:left;margin-top:${re ? 0 : 8}px">اِخْتِبَارٌ</div>
+<div style="font:900 44px/1.2 Nunito;color:#fff">${re ? 'Пересдача экзамена' : 'Экзамен по книге 2'}</div>
+<div style="font:900 30px/1.2 Nunito;color:#d9f3cc;margin-top:8px">${EK.n} вопросов · ${EK.min} минут</div>
+<div class="btn gold" style="margin-top:26px">▶ ${re ? 'Начать пересдачу' : 'Начать экзамен'}</div></div>`);
 (async () => {
   const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 1200, height: 630 } });
   const shot = async (html, out) => { await p.setContent(html); await p.waitForTimeout(200);
@@ -92,6 +109,7 @@ ${BOOK.slice(0, 8).map((b, i) => `<div style="height:150px;border-radius:26px;ba
   for (const n of Object.keys(LESSONS)) for (const [i, P] of (LESSONS[n].DZ || []).entries())
     await shot(dz(+n, i + 1, P.t), `${root}/docs/kniga/dz/l${n}-${i + 1}.jpg`);
   for (const r of REVS) await shot(rev(r), `${root}/docs/kniga/${r.k}.jpg`);
+  if (EK) { await shot(ekz(false), `${root}/docs/kniga/ekzamen.jpg`); await shot(ekz(true), `${root}/docs/kniga/peresdacha.jpg`); }
   await shot(main(), `${root}/docs/kniga/index.jpg`);
   await br.close();
 })();

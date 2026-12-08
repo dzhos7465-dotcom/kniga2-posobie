@@ -83,6 +83,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 2px 2px rgba(40,30,10,.06),
 .rc .r{direction:ltr;text-align:right;color:var(--mute);font-size:14px}
 .rc.on{opacity:1;cursor:pointer;transition:.2s;box-shadow:inset 0 0 0 2px #cfe8c4,var(--sh)}.rc.on:hover{transform:translateY(-3px)}
 .rc.on .ic{background:linear-gradient(180deg,#ffd75a,var(--gold) 50%,var(--gold2));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #c98400}
+.rc.lk{opacity:.45;cursor:pointer;filter:grayscale(.6)}
 .rc .pr{direction:ltr;text-align:right;font-size:12px;color:var(--g2);margin-top:4px}
 /* окна */
 #ov{position:fixed;inset:0;z-index:50;background:rgba(5,18,9,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
@@ -140,7 +141,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 2px 2px rgba(40,30,10,.06),
  <div class="rep">
   <a class="rc" data-rev="r1"><div class="ic">🔁</div><div><span class="t ar">هَلْ تَذْكُرُونَ؟ ١–٤</span><div class="r">Уроки 1–4 · стр. 41–42</div></div></a>
   <a class="rc" data-rev="r2"><div class="ic">🔁</div><div><span class="t ar">هَلْ تَذْكُرُونَ؟ ٥–٨</span><div class="r">Уроки 5–8 · стр. 83–84</div></div></a>
-  <div class="rc"><div class="ic">🏆</div><div><span class="t ar">اِخْتِبَارٌ</span><div class="r">Экзамен по книге · скоро</div></div></div>
+  <a class="rc" id="ekz"><div class="ic">🏆</div><div><span class="t ar">اِخْتِبَارٌ</span><div class="r">Экзамен по книге · скоро</div></div></a>
  </div>
 </main>
 <div id="ov"><div class="win" id="win"></div></div>
@@ -173,10 +174,19 @@ function render(){document.body.classList.toggle('kid',!teacher);document.body.c
   const pr=l.st==='new'?`<div class="prog teach"><div class="b"><i class="${l.done===l.pages.length?'full':''}" style="width:${l.done/l.pages.length*100}%"></i></div><div class="n">${l.done}/${l.pages.length} страниц пройдено</div></div>`:'';
   e.innerHTML=`<div class="pic">${l.img?`<img src="${l.img}" alt="" loading="lazy">`:`<div class="bn">${l.b.n}</div>`}</div>${chip}<div class="num">${l.b.n}</div>
    <div class="bd"><span class="t ar">${l.b.t}</span><div class="r">${RU[l.n]} · ${l.b.p}</div>${pr}</div>`;g.append(e)});
- revCards()}
+ revCards();ekzCard()}
 // повторения: карточка становится ссылкой, если страница собрана (REV из build_kniga.py)
 function revCards(){$$('[data-rev]').forEach(c=>{const k=c.dataset.rev,R=(typeof REV!=='undefined')&&REV[k];if(!R)return;c.href=k+'.html';c.classList.add('on');
  const d=LSg('kn'+k+'done',[]).filter(p=>R.pages.includes(p)).length;$('.pr',c)?.remove();if(teacher)c.querySelector('.r').insertAdjacentHTML('afterend',`<div class="pr">${d}/${R.pages.length} страниц пройдено</div>`)})}
+// экзамен (решение Джо 08.12): детям карточка бледная с замком, нажатие → код учителя; у учителя — полная, ведёт на экзамен. Детям ссылку отправляет учитель. Ссылки экзамена и пересдачи — в окне «Домашки»
+function ekzCard(){const c=$('#ekz');if(typeof EKZON==='undefined'||!EKZON)return;
+ c.classList.remove('on','lk');c.removeAttribute('href');c.onclick=null;
+ if(teacher){c.href='ekzamen.html';c.classList.add('on');$('.ic',c).textContent='🏆';$('.r',c).textContent='Экзамен по книге · уроки 1–8'}
+ else{c.classList.add('lk');$('.ic',c).textContent='🔒';$('.r',c).textContent='Экзамен · откроет учитель';c.onclick=e=>{e.preventDefault();pinWin()}}}
+function ekzRows(){if(typeof EKZON==='undefined'||!EKZON)return '';
+ return `<h4>🏆 Экзамен</h4><div class="hwl"><a href="ekzamen.html" target="_blank">Экзамен<small>для всех детей · детям на главной не видна</small></a><button class="cp" data-u="ekzamen.html">Копировать</button></div>
+ <div class="hwl"><a href="peresdacha.html" target="_blank">Пересдача<small>только тем, кто не сдал · детям не видна</small></a><button class="cp" data-u="peresdacha.html">Копировать</button></div>`}
+function ekzBind(){}
 // окна
 function openOv(h){$('#win').innerHTML='<button class="x" title="Закрыть">✕</button>'+h;$('#ov').classList.add('show');$('#win .x').onclick=closeOv}
 function closeOv(){$('#ov').classList.remove('show')}
@@ -185,7 +195,7 @@ $('#ov').onclick=e=>{if(e.target.id==='ov')closeOv()};document.addEventListener(
 function hwRows(n){const u=i=>((typeof DZN!=='undefined'&&DZN.includes(+n))?'dz':'../hw')+`/l${n}-${i+1}.html`;return (HWP[n]||[]).map((t,i)=>`<div class="hwl"><a href="${u(i)}" target="_blank">Урок ${n} · часть ${i+1}<small>${t}</small></a><button class="cp" data-u="${u(i)}">Копировать</button></div>`).join('')}
 function bindCopy(){$$('#win [data-u]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(new URL(b.dataset.u,location.href).href);b.textContent='Скопировано ✓'})}
 function hwWin(n){openOv(`<h3>🔗 Домашка · урок ${n}</h3><p class="n">Ссылки для детей, по частям урока.</p>${hwRows(n)}`);bindCopy()}
-$('#hwb').onclick=()=>{openOv('<h3>🔗 Домашки по урокам</h3>'+Object.keys(HWP).map(n=>`<h4>Урок ${n}</h4>${hwRows(n)}`).join(''));bindCopy()};
+$('#hwb').onclick=()=>{openOv('<h3>🔗 Домашки по урокам</h3>'+ekzRows()+Object.keys(HWP).map(n=>`<h4>Урок ${n}</h4>${hwRows(n)}`).join(''));bindCopy();ekzBind()};
 // вход учителя: долгое нажатие на значок книги
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pinWin(){openOv('<h3>Учительская версия</h3><div class="pin"><input type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Код учителя"><div class="err"></div><button class="big">Войти</button></div>');

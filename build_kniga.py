@@ -104,9 +104,32 @@ for n, L in WL.items():
         open(f'{root}/docs/kniga/dz/{name}.html', 'w', encoding='utf-8').write(
             dzsrc.replace('/*TITLE*/', title).replace('/*META*/', meta).replace('/*DATA*/', data))
     print(f'docs/kniga/dz/l{n}-*.html', len(L['dz']))
+# ---------- экзамен «اِخْتِبَارٌ»: lessons/ekzamen/data.js + src/ekzamen.html -> docs/kniga/ekzamen.html и peresdacha.html ----------
+# Превью: node tools/make_kniga_previews.js -> docs/kniga/ekzamen.jpg, peresdacha.jpg (запускать до этой сборки).
+# Звук и картинки — из docs/a/N/ (кладёт build.py), ключи в данных «урок/имя файла».
+EKZ = None
+if os.path.exists(f'{root}/lessons/ekzamen/data.js'):
+    ed = open(f'{root}/lessons/ekzamen/data.js', encoding='utf-8').read()
+    refs = json.loads(subprocess.run(['node', '-e', ed + ";const r=new Set();EKZ.forEach(q=>q.v.forEach(v=>{['au','rau','rau2'].forEach(k=>v[k]&&r.add(v[k]));(v.o||[]).forEach(o=>/^\\d+\\//.test(o)&&r.add(o));(v.m||[]).forEach(p=>/^\\d+\\//.test(p[1])&&r.add(p[1]))}));console.log(JSON.stringify({r:[...r],min:EKZ_MINUTES,n:EKZ.length}))"],
+                                 capture_output=True, text=True, check=True).stdout)
+    AL, EA = {}, {}
+    for r in refs['r']:
+        n, f = r.split('/')
+        if n not in AL: AL[n] = assets(f'{root}/lessons/urok{n}', int(n))
+        if f not in AL[n]: raise SystemExit(f'экзамен: нет файла {r}')
+        EA[r] = AL[n][f]
+    th = re.search(r"const TEACH_H='([0-9a-f]+)'", open(f'{root}/src/glavnaya.html', encoding='utf-8').read()).group(1)
+    esrc = open(f'{root}/src/ekzamen.html', encoding='utf-8').read()
+    for mode, name, title, desc in [('exam', 'ekzamen', 'Экзамен · книга 2 · اِخْتِبَارٌ', f'{refs["n"]} вопросов · {refs["min"]} минут · уроки 1–8'),
+                                    ('retake', 'peresdacha', 'Пересдача экзамена · книга 2 · اِخْتِبَارٌ', f'Пересдача · {refs["n"]} вопросов · {refs["min"]} минут')]:
+        data = '\n'.join([book, ed, f"const MODE='{mode}',TEACH_H='{th}',ASSET=" + json.dumps(EA, ensure_ascii=False, separators=(',', ':')) + ';'])
+        open(f'{root}/docs/kniga/{name}.html', 'w', encoding='utf-8').write(
+            esrc.replace('/*TITLE*/', title, 1).replace('/*META*/', og(title, desc, f'{name}.html', f'{name}.jpg'), 1).replace('/*DATA*/', data, 1))
+        print(f'docs/kniga/{name}.html')
+    EKZ = 1
 g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
 J = lambda o: json.dumps({str(k): v for k, v in o.items()}, ensure_ascii=False, separators=(',', ':'))
 g = g.replace('/*META*/', og('Живая книга · «العربية بين يدي أولادنا» · книга 2', 'Все уроки книги 2: слушай, смотри, читай', '', 'index.jpg'), 1)
-g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))},REV={json.dumps(REV, ensure_ascii=False)};')
+g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))},REV={json.dumps(REV, ensure_ascii=False)},EKZON={1 if EKZ else 0};')
 open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8').write(g)
 print('docs/kniga/index.html', list(KN), list(SCENE), list(HWP))

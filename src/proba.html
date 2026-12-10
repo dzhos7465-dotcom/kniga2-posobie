@@ -211,6 +211,10 @@ a{color:inherit}
 .krow b{display:grid;place-items:center;width:24px;height:22px;border-radius:7px;background:#eef6e6;color:var(--g4);font-size:13px}
 .krow .n{text-align:center;color:var(--g4)}
 .res .lvl .ar{font-size:34px}
+.vpick{margin:4px 0 14px}.vpick .vh{font-size:14px;color:#6b7a62;text-align:center;margin-bottom:8px}
+.vrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vb{padding:12px 4px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #dfe8d6;font:800 16px/1.1 Nunito,sans-serif;color:var(--g4)}
+.vb.on{background:var(--g3);color:#fff;box-shadow:0 4px 0 var(--g4)}
 @media (max-width:370px){.how{font-size:14px}.nav{grid-template-columns:50px 1fr 1.1fr}.nav .btn{font-size:16px}}
 </style></head><body><div class="app" id="app"></div>
 <script>
@@ -240,7 +244,7 @@ const plBtn=(k,sm)=>{const b=h(`<button class="pl${sm?' sm':''}" aria-label="С�
 // ---------- виды вопросов: b — куда рисовать, ans — сохранённый ответ, set — записать ответ, pr — режим тренировки (сразу ✓/✕) ----------
 function prompt(b,q,v,auto){
  if(v.r)b.append(h(`<div class="ru">${v.r}</div>`));
- if(q.tx)b.append(h(`<div class="htx ar">${q.tx.map(([id,t])=>`<span data-s="${id}">${t}</span>`).join(' ')}</div>`));
+ const TX=v.tx||q.tx;if(TX)b.append(h(`<div class="htx ar">${TX.map(([id,t])=>`<span data-s="${id}">${t}</span>`).join(' ')}</div>`));
  if(v.s)b.append(h(`<div class="sent ar">${v.s.replace('___','<u>&nbsp;</u>')}</div>`));
  if(v.au){const p=plBtn(v.au);b.append(p);if(auto!==false)setTimeout(()=>play(v.au,p),300)}}
 const optTxt=(q,v,j)=>q.t==='pic'?`<img src="${src(v.o[j])}" alt="">`:v.o[j];
@@ -280,8 +284,11 @@ const Q={pic:choiceQ,ch:choiceQ,
   b.append(h('<div class="mhint">Нажимай слова по порядку. Нажми слово в строке, чтобы убрать.</div>'));draw();
   return{lock(){line.querySelectorAll('button').forEach(e=>e.onclick=null);ch.querySelectorAll('button').forEach(e=>e.onclick=null)}}}};
 // ---------- пробный экзамен: проходим вместе на уроке (Zoom). Без таймера, без ограничения попыток, сразу ✓ / ✕, объяснение и подсказка «Как решать». Ничего не сохраняется ----------
-const N=PROBA.length,first={};let cur=0;
-const V=qi=>PROBA[qi].v[0];
+// 3 варианта (решение Джо 10.12): вариант = v[vr]. Каждый повтор — следующий вариант. Устройство помнит, какой вариант следующий (только номер, ничего о детях).
+const N=PROBA.length,VN=Math.min(...PROBA.map(q=>q.v.length)),first={};let cur=0,vr=0;
+const V=qi=>PROBA[qi].v[vr];
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const nextV=()=>{const n=LS.get('proba2:next');return Number.isInteger(n)&&n>=0&&n<VN?n:0};
 function head(){return `<div class="hd"><div class="top"><div class="badge">🏆</div><div class="tt"><div class="ar">اِخْتِبَارٌ</div><small>Пробный экзамен · книга 2</small><span class="rtag">🧪 Пробуем вместе</span></div></div></div>`}
 function startScreen(){window.scrollTo(0,0);
  app.innerHTML=head()+`<div class="card"><div class="stats"><div class="stat"><b>${N}</b><span>видов вопросов</span></div><div class="stat"><b>∞</b><span>попыток</span></div><div class="stat"><b>0</b><span>баллов, не считаем</span></div></div>
@@ -289,10 +296,13 @@ function startScreen(){window.scrollTo(0,0);
  <li><i>💡</i><span>Над каждым вопросом — подсказка «Как решать».</span></li>
  <li><i>✓</i><span>Ответ проверяется сразу. Ошибся — читаем объяснение и пробуем ещё раз.</span></li>
  <li><i>⏱</i><span>Времени не считаем. На экзамене будет 40 минут.</span></li></ul>
+ <div class="vpick"><div class="vh">Выбери вариант — в каждом свои слова и фразы</div><div class="vrow">${[...Array(VN)].map((_,i)=>`<button class="vb${i===nextV()?' on':''}" data-v="${i}">Вариант ${i+1}</button>`).join('')}</div></div>
  <button class="btn gold" id="go">Начать ▶</button></div>`;
- $('#go').onclick=()=>{FX.unlock();cur=0;ask()}}
+ $$('.vb').forEach(e=>e.onclick=()=>{FX.tap();$$('.vb').forEach(x=>x.classList.toggle('on',x===e))});
+ $('#go').onclick=()=>{FX.unlock();go(+$('.vb.on').dataset.v)}}
+function go(n){vr=n;LS.set('proba2:next',(n+1)%VN);for(const k in first)delete first[k];cur=0;ask()}
 function ask(){const q=PROBA[cur],v=V(cur);window.scrollTo(0,0);au.pause();
- app.innerHTML=`<div class="bar"><div class="brow"><div class="sec"><b>${q.sec}</b>${PROBA_SEC[q.sec]}</div><div class="num">${cur+1} / ${N}</div><div class="tm pt">🧪 проба</div></div>
+ app.innerHTML=`<div class="bar"><div class="brow"><div class="sec"><b>${q.sec}</b>${PROBA_SEC[q.sec]}</div><div class="num">${cur+1} / ${N}</div><div class="tm pt">🧪 вар. ${vr+1}</div></div>
   <div class="prog">${PROBA.map((_,i)=>`<i class="${i<cur?'d':i===cur?'n':''}"></i>`).join('')}</div></div>
   <div class="qcard"><div class="lead">${v.lead||q.lead}</div><div class="how"><b>💡 Как решать</b>${q.how}</div><div id="body"></div><div id="fb"></div></div>
   <div class="foot"><div class="nav"><button class="btn wht" id="pv"${cur?'':' disabled'}>‹</button><button class="btn wht" id="rt" style="display:none">↺ Ещё раз</button><button class="btn dark" id="nx">${cur+1<N?'Дальше ›':'Готово ✓'}</button></div></div>`;
@@ -300,7 +310,7 @@ function ask(){const q=PROBA[cur],v=V(cur);window.scrollTo(0,0);au.pause();
  const after=(ok,el,els)=>{FX[ok?'ok':'bad']();if(first[cur]==null)first[cur]=ok;
   if(els){el.classList.add(ok?'ok':'bad');if(!ok)els.filter(x=>+x.dataset.j===0).forEach(x=>x.classList.add('ok'));els.forEach(x=>{if(!x.classList.contains('ok')&&!x.classList.contains('bad'))x.classList.add('dim')})}
   if(ctl&&ctl.lock)ctl.lock();if(ctl&&ctl.show)ctl.show();
-  if(q.tx&&v.hl)b.querySelector(`[data-s="${v.hl}"]`)?.classList.add('hl');
+  if((v.tx||q.tx)&&v.hl)b.querySelector(`[data-s="${v.hl}"]`)?.classList.add('hl');
   const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
   fb.innerHTML=(ok?['Верно! 👏','Молодец! ⭐','Получилось! ✓'][Math.random()*3|0]:'Пока нет. Прочитай объяснение и попробуй ещё раз')+
    (q.t==='build'&&!ok?`<div class="ar" style="font-size:26px;margin-top:4px">${v.w.join(' ')}</div>`:'')+(v.ex?`<div class="ex">${v.ex}</div>`:'');
@@ -312,12 +322,12 @@ function ask(){const q=PROBA[cur],v=V(cur);window.scrollTo(0,0);au.pause();
  $('#rt').onclick=()=>{FX.tap();ask()};
  $('#nx').onclick=()=>{FX.tap();au.pause();if(cur+1<N){cur++;ask()}else fin()}}
 function fin(){FX.done();window.scrollTo(0,0);au.pause();const ok=Object.values(first).filter(Boolean).length;
- app.innerHTML=`<div class="res"><div class="rtop"><div class="badge">🌟</div><div class="rnm"><b>Проба пройдена!</b><small>Пробный экзамен · книга 2</small></div><div class="att re">🧪 проба</div></div>
+ app.innerHTML=`<div class="res"><div class="rtop"><div class="badge">🌟</div><div class="rnm"><b>Проба пройдена!</b><small>Пробный экзамен · вариант ${vr+1} из ${VN}</small></div><div class="att re">🧪 проба</div></div>
  <div class="rmid"><div class="lvl"><span class="ar">أَحْسَنْتُمْ!</span><span>Теперь вы знаете все виды вопросов</span><small class="vr">с первой попытки: ${ok} из ${N}</small></div></div></div>
  <div class="rbox"><div class="rh"><span>Виды вопросов на экзамене</span><span>с 1-й попытки</span></div>
  ${PROBA.map((q,i)=>`<button class="krow" data-i="${i}"><b>${q.sec}</b><span class="t">${q.lead}</span><span class="n">${first[i]==null?'—':first[i]?'✓':'↺'}</span></button>`).join('')}</div>
- <div class="acts"><button class="btn gold" id="again">↺ Пройти ещё раз</button><button class="btn wht" id="home">← В начало</button></div>`;
+ <div class="acts"><button class="btn gold" id="again">↺ Вариант ${(vr+1)%VN+1} · новые слова</button><button class="btn wht" id="same">Повторить вариант ${vr+1}</button><button class="btn wht" id="home">← В начало</button></div>`;
  $$('.krow').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;ask()});
- $('#again').onclick=()=>{for(const k in first)delete first[k];cur=0;ask()};$('#home').onclick=startScreen}
+ $('#again').onclick=()=>go((vr+1)%VN);$('#same').onclick=()=>go(vr);$('#home').onclick=startScreen}
 startScreen();
 </script></body></html>

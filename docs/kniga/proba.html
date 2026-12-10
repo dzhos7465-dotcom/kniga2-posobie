@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Пробный экзамен · книга 2 · اِخْتِبَارٌ</title>
+<meta property="og:title" content="Пробный экзамен · книга 2 · اِخْتِبَارٌ">
+<meta property="og:description" content="Пробуем вместе · 17 видов вопросов · без таймера">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/proba.html">
+<meta property="og:image" content="https://dzhos7465-dotcom.github.io/kniga2-posobie/kniga/proba.jpg?v=95dfd4ac">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f8a3d">
+<style>
+@font-face{font-family:'Lalezar';src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lalezar';src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Naskh';font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url(fonts/nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:'Nunito';font-weight:900;src:url(fonts/nunito-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:'Nunito';font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-03FF,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-03FF,U+2000-206F}
+:root{--g1:#9fdc6e;--g2:#5fb84f;--g3:#2f8a3d;--g4:#22713a;--bg:#f2f6ec;--ink:#24301f;--mute:#6f7b68;--gold:#ffbf1f;--gold2:#e79b00;
+ --ok:#1fa85a;--bad:#e2574c;--r2:18px;--r3:28px;--sh:0 1px 1px rgba(30,50,20,.06),0 4px 10px rgba(30,50,20,.07),0 14px 30px rgba(30,50,20,.09)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font:800 17px/1.35 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
+.app{width:100%;max-width:560px;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column}
+.ar{font-family:Naskh,serif;font-weight:700;direction:rtl}
+.a{font-family:Naskh,serif;font-weight:700;font-size:1.25em;color:var(--g4);unicode-bidi:isolate;direction:rtl}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+/* шапка */
+.hd{position:relative;padding:calc(18px + env(safe-area-inset-top)) 20px 62px;color:#fff;
+ background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 70%,var(--g4) 100%);border-radius:0 0 34px 34px;overflow:hidden}
+.hd::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;gap:12px}
+.badge{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:30px;color:#3b2a00;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 var(--gold2),0 8px 16px rgba(0,0,0,.18)}
+.tt{flex:1;min-width:0}.tt .ar{font-size:30px;line-height:1.35;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tt small{display:block;font-size:15px;color:#eaffd9}
+.rtag{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:10px;background:#fff3d6;color:#8a5a00;font-size:14px}
+/* карточка */
+.card{position:relative;margin:-44px 14px 18px;padding:20px 16px;border-radius:var(--r3);background:#fff;box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{padding:14px 6px;border-radius:var(--r2);background:#f3f8ee;text-align:center}
+.stat b{display:block;font:900 30px/1.1 Nunito;color:var(--g4)}.stat span{color:var(--mute);font-size:14px}
+.rules{list-style:none;margin:0 0 16px;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}.rules li i{font-style:normal;flex:none;width:28px;text-align:center}
+.name{width:100%;padding:16px;border-radius:var(--r2);border:3px solid #dcebd2;text-align:center;font:900 20px Nunito;color:var(--g4);outline:none;background:#fff}
+.name:focus{border-color:var(--g2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:14px;border-radius:var(--r2);font:900 21px Nunito;margin-top:14px;transition:transform .1s,opacity .2s}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.gold{color:#3b2a00;background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--gold2),0 10px 18px rgba(200,140,0,.25)}
+.dark{color:#fff;background:linear-gradient(180deg,var(--g3),var(--g4));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #14502a}
+.wht{color:var(--g4);background:linear-gradient(180deg,#fff,#f3f8ee);box-shadow:inset 0 0 0 2px #dcebd2,0 4px 0 #cfe0c2}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+/* экзамен: верхняя полоса */
+.bar{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;
+ background:linear-gradient(160deg,var(--g2),var(--g3) 60%,var(--g4));box-shadow:0 6px 18px rgba(20,60,20,.18);border-radius:0 0 22px 22px}
+.brow{display:flex;align-items:center;gap:10px}
+.sec{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec b{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:6px;border-radius:9px;background:rgba(255,255,255,.22);font:900 17px/1 Nunito}
+.num{padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.16);font-size:15px;white-space:nowrap}
+.tm{padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.95);color:var(--g4);font:900 17px/1 Nunito;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm.low{background:#fff3c4;color:#8a5a00;box-shadow:0 0 0 3px rgba(255,191,31,.6)}
+.prog{display:flex;gap:3px;margin-top:10px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+.prog i.d{background:#c9f7a8}.prog i.n{background:var(--gold)}
+.qcard{margin:16px 14px 0;padding:20px 16px 18px;border-radius:var(--r3);background:#fff;box-shadow:var(--sh);flex:1}
+.lead{text-align:center;color:var(--mute);font-size:17px;margin-bottom:14px}
+.foot{position:sticky;bottom:0;z-index:4;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(242,246,236,0),var(--bg) 30%)}
+.foot .btn{margin:0}
+/* содержимое вопросов */
+.pl{display:grid;place-items:center;margin:2px auto 16px;width:104px;height:104px;border-radius:50%;
+ background:linear-gradient(180deg,var(--g2),var(--g4));box-shadow:0 0 0 11px #e6f3dc,0 8px 18px rgba(30,90,40,.3);transition:box-shadow .3s}
+.pl svg{width:42px;height:42px;fill:#fff;margin-left:6px}
+.pl.on{box-shadow:0 0 0 11px #ffe9a8,0 0 30px 8px rgba(255,191,31,.55)}
+.pl.sm{width:52px;height:52px;margin:0;box-shadow:0 0 0 6px #e6f3dc,0 4px 10px rgba(30,90,40,.25);flex:none}
+.pl.sm svg{width:22px;height:22px;margin-left:3px}.pl.sm.on{box-shadow:0 0 0 6px #ffe9a8,0 0 18px 5px rgba(255,191,31,.55)}
+.sent{padding:14px;border-radius:var(--r2);background:#f3f8ee;text-align:center;font-size:30px;line-height:1.75;margin-bottom:16px}
+.sent u{display:inline-block;min-width:84px;height:1.2em;vertical-align:-.1em;border-bottom:3px dashed var(--g2);text-decoration:none;color:var(--g4)}
+.ru{text-align:center;font:900 26px/1.3 Nunito;color:var(--g4);margin-bottom:16px}
+.htx{padding:12px 14px;border-radius:var(--r2);background:#fffdf3;box-shadow:inset 0 0 0 2px #f1e6b8;margin-bottom:14px;font-size:23px;line-height:1.9;text-align:right}
+.htx span{border-radius:8px;padding:0 3px}.htx span.hl{background:#ffe58a;box-shadow:0 0 0 2px #ffd54a}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c1{grid-template-columns:1fr}
+.o{position:relative;min-height:64px;padding:12px 10px;border-radius:var(--r2);background:linear-gradient(180deg,#fff,#f6f9f2);
+ box-shadow:var(--sh),inset 0 0 0 2px #e4eedb;text-align:center;font-size:19px;transition:transform .15s,box-shadow .2s,background .2s}
+.o.ar{font-size:29px;line-height:1.5}
+.o.ar.long{font-size:23px}
+.o.pic{padding:6px}.o img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.o.sel{background:linear-gradient(180deg,#fff8de,#ffeeb0);box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,191,31,.45)}
+.o.sel::after{content:'✓';position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:#fff;font:900 16px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.o.ok{background:linear-gradient(180deg,#eafff0,#c9f5d6);box-shadow:0 0 0 3px var(--ok),0 0 22px rgba(31,168,90,.35)}
+.o.bad{background:linear-gradient(180deg,#fff1ee,#ffd9d2);box-shadow:0 0 0 3px var(--bad);animation:shk .4s}
+.o.ok::after,.o.bad::after{position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 16px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.o.ok::after{content:'✓';background:var(--ok)}.o.bad::after{content:'✕';background:var(--bad)}
+.o.dim{opacity:.45}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* соедини */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.mt .o{min-height:76px;display:flex;align-items:center;justify-content:center}
+.mt .o.pic img{width:76px;height:76px}
+.mt .o.ru{font-size:18px}
+.mt .o .pn{position:absolute;top:-9px;right:-9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 15px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.mt .o.cur{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,191,31,.5)}
+.mhint{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+/* собери фразу */
+.line{min-height:74px;padding:10px;border-radius:var(--r2);background:#f3f8ee;display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:rtl;margin-bottom:14px;box-shadow:inset 0 0 0 2px #dcebd2}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;min-height:60px}
+.chip{padding:6px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#f6f9f2);box-shadow:var(--sh),inset 0 0 0 2px #e4eedb;font-size:28px;line-height:1.5}
+.chip.in{background:#fff;box-shadow:inset 0 0 0 2px #cfe6bf}
+/* итог */
+.res{padding:calc(14px + env(safe-area-inset-top)) 16px 16px;color:#fff;background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 70%,var(--g4) 100%);border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.res::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.rtop{position:relative;display:flex;align-items:center;gap:12px}
+.rnm{flex:1;min-width:0}.rnm b{display:block;font:900 24px/1.15 Nunito;overflow-wrap:anywhere}.rnm small{display:block;font-size:13px;color:#eaffd9;margin-top:2px}
+.att{flex:none;padding:5px 10px;border-radius:10px;font-size:13px;background:rgba(255,255,255,.2)}.att.re{background:#fff3d6;color:#8a5a00}
+.rmid{position:relative;display:flex;align-items:center;gap:14px;margin-top:12px}
+.ring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;
+ background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.22) 0);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ring div{width:84px;height:84px;border-radius:50%;background:var(--g4);display:grid;place-items:center}
+.ring b{font:900 32px/1 Nunito}.ring small{display:block;font-size:12px;opacity:.85}
+.lvl .ar{display:block;font-size:30px;line-height:1.3;color:#ffe58a;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.lvl span{display:block;font-size:17px}
+.lvl.fail span{font-size:16px;line-height:1.3}
+.lvl .vr{display:block;font-size:13px;color:#eaffd9;margin-top:3px}
+.rbox{margin:12px 12px 0;padding:12px 14px;border-radius:22px;background:#fff;box-shadow:var(--sh)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:13px;margin-bottom:6px}
+.srow{display:grid;grid-template-columns:26px 1fr 96px 40px;align-items:center;gap:8px;font-size:14px;height:22px}
+.srow b{display:grid;place-items:center;width:24px;height:20px;border-radius:7px;background:#eef6e6;color:var(--g4);font-size:13px}
+.srow .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .n{text-align:right;color:var(--g4)}
+.bb{height:10px;border-radius:5px;background:#edf1e8;overflow:hidden}.bb i{display:block;height:100%;border-radius:5px}
+.lrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:4px}
+.lc{text-align:center;font-size:12px;color:var(--mute)}
+.lc .col{height:34px;border-radius:7px;background:#edf1e8;position:relative;overflow:hidden;margin-bottom:3px}
+.lc .col i{position:absolute;left:0;right:0;bottom:0;border-radius:7px}
+.lc b{display:block;color:var(--ink);font-size:13px}
+.code{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:2px dashed #e6eedf;font-size:13px;color:var(--mute)}
+.code b{font:900 18px/1 Nunito;letter-spacing:2px;color:var(--ink)}
+.shot{margin:10px 12px 0;padding:10px 12px;border-radius:16px;background:#fff7d6;box-shadow:inset 0 0 0 2px #ffe08a;text-align:center;font:900 15px/1.35 Nunito;color:#7a5200}
+.acts{padding:4px 12px 26px}
+.acts .btn{margin-top:12px}
+.acts .btn small{font-size:15px;opacity:.85}
+/* мои ошибки */
+.mh{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 14px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.back{width:48px;height:48px;border-radius:14px;background:#fff;box-shadow:var(--sh);font-size:22px;flex:none}
+.mh h2{flex:1;font:900 22px/1.2 Nunito;color:var(--g4)}
+.mh h2 small{display:block;font-size:14px;color:var(--mute)}
+.er{margin:0 14px 14px;padding:14px;border-radius:22px;background:#fff;box-shadow:var(--sh)}
+.etag{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.etag b{padding:3px 9px;border-radius:9px;background:#eef6e6;color:var(--g4)}
+.eq{font-size:15px;color:var(--mute);margin-bottom:6px}
+.eqs{font-size:25px;line-height:1.7;text-align:center;padding:6px 10px;border-radius:14px;background:#f3f8ee;margin-bottom:10px}
+.eqr{font:900 20px/1.3 Nunito;text-align:center;color:var(--g4);margin-bottom:10px}
+.ans{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;margin-top:8px;font-size:15px}
+.ans .lb{flex:none;width:72px;font-size:13px}
+.ans .v{flex:1;min-width:0}
+.ans .v.ar{font-size:24px;line-height:1.5;text-align:right}
+.ans.no{background:#fff1ee;color:#b23a2e;box-shadow:inset 0 0 0 2px #ffcdc4}
+.ans.yes{background:#eafff0;color:#137a40;box-shadow:inset 0 0 0 2px #b9ecc9}
+.ans img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.mp{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 8px;align-items:center;margin-top:8px;font-size:15px}
+.mp .ar{font-size:22px;line-height:1.4;text-align:center}
+.mp img{width:52px;height:52px;border-radius:10px;object-fit:cover;justify-self:center}
+.mp .x{color:var(--bad)}.mp .y{color:var(--ok)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fffbea;font-size:16px;line-height:1.5}
+.erow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.rep{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:14px;font-size:15px;color:var(--g4);background:linear-gradient(180deg,#fff,#f3f8ee);box-shadow:inset 0 0 0 2px #dcebd2,0 3px 0 #cfe0c2;text-decoration:none}
+.empty{margin:20px 14px;padding:26px 16px;border-radius:22px;background:#fff;box-shadow:var(--sh);text-align:center;font-size:18px}
+/* исправь ошибки */
+.fb{margin-top:14px;padding:12px 14px;border-radius:var(--r2);text-align:center;font-size:17px}
+.fb.ok{background:#e9f9ee;color:#137a40}.fb.bad{background:#fff3e8;color:#9a4a00}
+.fb .ex{margin-top:6px;font-size:16px;line-height:1.5;color:var(--ink)}
+.pdots{display:flex;gap:4px;margin:0 14px;direction:ltr}
+.pdots i{flex:1;height:7px;border-radius:4px;background:#dfe8d6}.pdots i.d{background:var(--ok)}
+/* грамота */
+.cert{margin:18px 14px;padding:12px;border-radius:30px;background:linear-gradient(135deg,#ffd34d,#e79b00 50%,#ffd34d);box-shadow:0 16px 40px rgba(120,80,0,.3)}
+.ci{position:relative;padding:28px 18px 24px;border-radius:22px;text-align:center;overflow:hidden;
+ background:radial-gradient(circle at 50% 0,#fffdf3,#fff7dc 70%);box-shadow:inset 0 0 0 3px #f1d27a,inset 0 0 0 9px #fffaf0,inset 0 0 0 11px #e8c25a}
+.ci::before,.ci::after{content:'✦';position:absolute;font-size:26px;color:#e0b43c}.ci::before{top:16px;left:20px}.ci::after{top:16px;right:20px}
+.ci .h{font:56px/1.3 Lalezar,Naskh;color:var(--g4)}
+.ci .medal{width:94px;height:94px;margin:6px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:48px;
+ background:radial-gradient(circle at 35% 30%,#fff1b8,#ffbf1f 60%,#e79b00);box-shadow:0 0 0 6px #fff,0 0 0 9px #f1d27a,0 10px 20px rgba(150,100,0,.3)}
+.ci .t1{font-size:15px;color:var(--mute)}
+.ci .nm{font:900 32px/1.2 Nunito;color:var(--ink);margin:6px 0 4px;overflow-wrap:anywhere}
+.ci .t2{font-size:16px;line-height:1.45}
+.ci .bk{font-size:24px;line-height:1.6;color:var(--g4)}
+.ci .lv{display:inline-block;margin-top:10px;padding:6px 22px;border-radius:16px;background:linear-gradient(180deg,var(--g2),var(--g4));color:#fff}
+.ci .lv .ar{display:block;font-size:30px;line-height:1.4}.ci .lv span{font-size:15px}
+.ci .ft{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;color:var(--mute)}
+/* окно */
+#ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:rgba(12,36,20,.55)}
+#ov.show{display:grid}
+.win{width:min(420px,100%);padding:24px 20px;border-radius:26px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4);text-align:center}
+.win h3{font:900 22px/1.3 Nunito;color:var(--g4);margin-bottom:8px}
+.win p{font-size:16px;line-height:1.45;color:var(--mute)}
+.win .big{font-size:56px;line-height:1.1;margin-bottom:6px}
+.win input{width:100%;margin-top:12px;padding:14px;border-radius:14px;border:3px solid #dcebd2;text-align:center;font:900 22px Nunito;outline:none}
+.win .err{color:var(--bad);min-height:20px;margin-top:6px;font-size:14px}
+@media (max-width:370px){.o.ar{font-size:25px}.o.ar.long{font-size:20px}.sent{font-size:26px}.chip{font-size:24px}.srow{grid-template-columns:24px 1fr 70px 38px}.ring{width:92px;height:92px}.ring div{width:74px;height:74px}.ring b{font-size:28px}}
+@media (min-width:700px){.app{max-width:600px}.qcard{margin:22px 18px 0;padding:26px 24px 22px}.card{margin-left:18px;margin-right:18px}}
+@media (min-width:700px) and (orientation:landscape){.app{max-width:640px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* пробный экзамен */
+.tm.pt{background:#fff3d6;color:#8a5a00}
+.how{margin:-4px 0 16px;padding:10px 14px;border-radius:var(--r2);background:#fffbea;box-shadow:inset 0 0 0 2px #f6e3a1;font-size:15px;line-height:1.45;color:#5e4a10}
+.how b{display:block;font-size:14px;color:#8a5a00;margin-bottom:2px}
+.how .a{font-size:1.15em}
+.nav{display:grid;grid-template-columns:56px 1fr 1.2fr;gap:8px}
+.nav .btn{margin:0;min-height:60px;font-size:19px;padding:10px 6px;white-space:nowrap}
+.nav #rt[style*="none"]+#nx{grid-column:2/4}
+.fb .erow{justify-content:center}
+.krow{display:grid;grid-template-columns:26px 1fr 34px;align-items:center;gap:8px;width:100%;padding:7px 0;border-top:1px solid #eef3e8;font-size:15px;text-align:left}
+.krow b{display:grid;place-items:center;width:24px;height:22px;border-radius:7px;background:#eef6e6;color:var(--g4);font-size:13px}
+.krow .n{text-align:center;color:var(--g4)}
+.res .lvl .ar{font-size:34px}
+@media (max-width:370px){.how{font-size:14px}.nav{grid-template-columns:50px 1fr 1.1fr}.nav .btn{font-size:16px}}
+</style></head><body><div class="app" id="app"></div>
+<script>
+// ================= ПРОБНЫЙ ЭКЗАМЕН по книге 2 — для урока перед экзаменом (Zoom, вместе с учителем) =================
+// Решение Джо 08.12.2026: по одному вопросу каждого вида, слова не те, что в экзамене (lessons/ekzamen/data.js),
+// без таймера и без ограничения попыток, сразу ✓ / ✕ и объяснение, подсказка «Как решать».
+// Вид вопроса и подпись (lead) — точно как в экзамене, чтобы на экзамене дети узнали задание.
+// Формат вопроса — как в экзамене (t, sec, les, pg, lead, v:[вариант]); здесь один вариант, первый ответ в o — верный.
+// how — подсказка «Как решать» (HTML), показывается над заданием.
+// Одно исключение: «противоположные слова» — в книге всего 4 такие пары, и все они в экзамене, поэтому здесь те же слова в женской форме (с ـة).
+const a = s => `<span class="a" dir="rtl">${s}</span>`;
+const PROBA_SEC = { 'А': 'Слушаю', 'Б': 'Слова и перевод', 'В': 'Вопрос и ответ', 'Г': 'Грамматика', 'Д': 'Звуки и чтение' };
+const PROBA = [
+// ---------------- А. Слушаю ----------------
+{ id: 'А1', sec: 'А', les: 8, pg: 73, t: 'pic', lead: 'Послушай и выбери картинку',
+  how: 'Нажми ▶ и послушай слово. Слушать можно сколько угодно раз. Потом нажми картинку, которая подходит к слову.', v: [
+  { au: '8/a_khala', o: ['8/w_khala', '8/w_khal', '7/w_jadda'], ex: `${a('خَالَةٌ')} = тётя, сестра мамы. ${a('خَالٌ')} = дядя, брат мамы, ${a('جَدَّةٌ')} = бабушка.` }] },
+{ id: 'А2', sec: 'А', les: 2, pg: 11, t: 'ch', ot: 'ru', lead: 'Послушай фразу. Что она значит?',
+  how: 'Послушай фразу. Если не расслышал — нажми ▶ ещё раз. Подумай, что она значит, и выбери перевод. Так же бывает и со словом: «Послушай. Какой это день?»', v: [
+  { au: '2/d_9', o: ['Ты толстый.', 'Ты последний.', 'Я болею.'], ex: `${a('أَنْتَ سَمِينٌ')} = Ты толстый. «Ты последний» — ${a('أَنْتَ الْأَخِيرُ')}, «Я болею» — ${a('أَنَا مَرِيضٌ')}.` }] },
+// ---------------- Б. Слова и перевод ----------------
+{ id: 'Б1', sec: 'Б', les: 7, pg: 63, t: 'ch', ot: 'ru', lead: 'Что значит это слово?',
+  how: 'Прочитай арабское слово. Выбери, что оно значит по-русски.', v: [
+  { s: 'مَعَ', rau: '7/a_maa', o: ['с, вместе с', 'в', 'где?'], ex: `${a('مَعَ')} = с, вместе с: ${a('زَوْجِي فِي السَّيَّارَةِ مَعَ أَطْفَالِي')} «Мой муж в машине с моими детьми». ${a('فِي')} = в, ${a('أَيْنَ')} = где?` }] },
+{ id: 'Б2', sec: 'Б', les: 2, pg: 11, t: 'ch', ot: 'ar', lead: 'Как это по-арабски?',
+  how: 'Прочитай русское слово. Найди это слово по-арабски. Смотри внимательно: варианты похожи.', v: [
+  { r: 'восьмой', rau: '2/a_thamin', o: ['الثَّامِنُ', 'السَّادِسُ', 'التَّاسِعُ'], ex: `«Восьмой» — ${a('الثَّامِنُ')} (8). ${a('السَّادِسُ')} = шестой, ${a('التَّاسِعُ')} = девятый.` }] },
+{ id: 'Б3', sec: 'Б', les: 8, pg: 73, t: 'match', rt: 'pic', lead: 'Соедини слово с картинкой',
+  how: 'Нажми арабское слово справа, потом картинку к нему слева. Пара получит одинаковый цвет и номер. Ошибся — нажми слово ещё раз, пара отменится.', v: [
+  { m: [['أَهْلًا وَسَهْلًا', '1/w_ahlan'], ['الْأُسْبُوعُ', '8/w_usbu'], ['يُعْطِي', '6/w_yuti'], ['يَزُورُ', '8/w_yazur']], ex: `${a('أَهْلًا وَسَهْلًا')} добро пожаловать · ${a('الْأُسْبُوعُ')} неделя · ${a('يُعْطِي')} даёт · ${a('يَزُورُ')} навещает` }] },
+{ id: 'Б4', sec: 'Б', les: 6, pg: 53, t: 'match', rt: 'ar', lead: 'Соедини противоположные слова',
+  how: 'Противоположные — значит наоборот: высокий ↔ низкий, близко ↔ далеко. Нажми слово справа, потом его «наоборот» слева.', v: [
+  { m: [['طَوِيلَةٌ', 'قَصِيرَةٌ'], ['قَرِيبَةٌ', 'بَعِيدَةٌ'], ['سَمِينَةٌ', 'نَحِيفَةٌ'], ['الْأُولَى', 'الْأَخِيرَةُ']], ex: `высокая ↔ низкая · близкая ↔ далёкая · толстая ↔ худая · первая ↔ последняя. Это знакомые слова в женской форме, с ${a('ـة')}.` }] },
+{ id: 'Б5', sec: 'Б', les: 7, pg: 63, t: 'match', rt: 'ru', lead: 'Соедини слово с переводом',
+  how: 'Нажми арабское слово справа, потом его перевод слева. Так же соединяют дни недели: «Соедини день с переводом».', v: [
+  { m: [['سَنَوَاتٌ', 'годы'], ['مَتَى؟', 'когда?'], ['صَحِيحٌ', 'верно'], ['مِنْ فَضْلِكِ', 'пожалуйста']], ex: `${a('سَنَوَاتٌ')} годы · ${a('مَتَى؟')} когда? · ${a('صَحِيحٌ')} верно · ${a('مِنْ فَضْلِكِ')} пожалуйста` }] },
+// ---------------- В. Вопрос → ответ ----------------
+{ id: 'В1', sec: 'В', les: 2, pg: 11, t: 'ch', ot: 'ar', lead: 'Что ответить?',
+  how: 'Прочитай вопрос или фразу. Представь, что это сказали тебе. Выбери, что ответить — как в диалоге книги.', v: [
+  { s: 'وَمَنِ الثَّانِي؟', rau: '2/d_3', o: ['الثَّانِي أَحْمَدُ.', 'أَنَا مُعَلِّمٌ.', 'مُبَارَكٌ.'], ex: `«А кто второй?» — «Второй Ахмад». На вопрос ${a('مَنْ؟')} «кто?» отвечаем, кто это.` }] },
+// ---------------- Г. Грамматика ----------------
+{ id: 'Г1', sec: 'Г', les: 4, pg: 31, t: 'ch', ot: 'ar', lead: 'هَذَا или هَذِهِ? Выбери слово',
+  how: `Смотри, о ком фраза. О мужчине или мальчике — ${a('هَذَا')}, о женщине или девочке — ${a('هَذِهِ')}.`, v: [
+  { s: '___ أُخْتِي.', o: ['هَذِهِ', 'هَذَا'], ex: `Сестра — девочка: ${a('هَذِهِ أُخْتِي')}. О мужчине — ${a('هَذَا')}, о женщине — ${a('هَذِهِ')}.` }] },
+{ id: 'Г2', sec: 'Г', les: 5, pg: 46, t: 'ch', ot: 'ar', lead: 'Мой или твой? Выбери слово',
+  how: `Тебя спрашивают про «твоего» (${a('ـكَ')}). Ты отвечаешь про своего — «мой» (${a('ـي')}).`, v: [
+  { s: 'أَيْنَ صَدِيقُكَ؟<br>___ ذَهَبَ.', o: ['صَدِيقِي', 'صَدِيقُكَ'], ex: `Спрашивают «где твой друг?» (${a('ـكَ')}). Отвечаешь про своего: ${a('صَدِيقِي')} «мой друг» (${a('ـي')}).` }] },
+{ id: 'Г3', sec: 'Г', les: 8, pg: 76, t: 'ch', ot: 'ar', lead: 'Его или её? Выбери слово',
+  how: `Про мужчину — ${a('أَزُورُهُ')} «навещаю его» (${a('ـهُ')}). Про женщину — ${a('أَزُورُهَا')} «навещаю её» (${a('ـهَا')}).`, v: [
+  { s: 'مَتَى تَزُورُ خَالَتَكَ؟<br>___ يَوْمَ الْخَمِيسِ.', o: ['أَزُورُهَا', 'أَزُورُهُ'], ex: `Тётя — женщина: ${a('أَزُورُهَا')} «навещаю её». О мужчине — ${a('أَزُورُهُ')} «навещаю его».` }] },
+{ id: 'Г4', sec: 'Г', les: 2, pg: 11, t: 'build', lead: 'Собери фразу',
+  how: 'Прочитай русскую фразу. Нажимай арабские слова по порядку — они встают в строку справа налево. Ошибся — нажми слово в строке, и оно вернётся вниз.', v: [
+  { ru: 'Первый Муштак, он худой.', w: ['الْأَوَّلُ', 'مُشْتَاقٌ،', 'هُوَ', 'نَحِيفٌ.'], rau: '2/d_1', ex: `${a('الْأَوَّلُ مُشْتَاقٌ، هُوَ نَحِيفٌ')} — «первый», имя, потом «он худой».` }] },
+{ id: 'Г5', sec: 'Г', les: 8, pg: 73, t: 'ch', ot: 'ar', lead: 'Какое слово пропало?',
+  how: 'Сверху — перевод всей фразы. По переводу найди, какого слова не хватает на месте пропуска.', v: [
+  { r: 'В субботу и в понедельник.', s: 'يَوْمَ السَّبْتِ، وَيَوْمَ ___.', rau: '8/d_1', o: ['الْإِثْنَيْنِ', 'الْأَحَدِ'], ex: `${a('الْإِثْنَيْنِ')} = понедельник. ${a('الْأَحَدِ')} = воскресенье.` }] },
+// ---------------- Д. Звуки и чтение ----------------
+{ id: 'Д1', sec: 'Д', les: 1, pg: 7, t: 'ch', ot: 'ar', lead: 'Найди слово с буквой',
+  how: `Сверху буква. Найди слово, в котором она есть. Смотри на точки: у ${a('ق')} две точки сверху, у ${a('ك')} точек нет.`, v: [
+  { r: `<span class="a" style="font-size:2em">ق</span>`, o: ['قَلْب', 'كَلْب'], ex: `${a('ق')} — две точки сверху и хвост вниз: ${a('قَلْب')}. ${a('ك')} — без точек, со значком внутри: ${a('كَلْب')}.` }] },
+{ id: 'Д2', sec: 'Д', les: 5, pg: 48, t: 'ch', ot: 'ar', lead: 'Послушай. Какое слово звучит?',
+  how: `Послушай слово. ${a('س')} свистит, как «с». ${a('ش')} шипит, как «ш». Выбери слово, которое звучало.`, v: [
+  { au: '5/s2_15', rau2: '5/s2_14', o: ['نَسْر', 'نَشْر'], ex: `Звучало ${a('نَسْر')} с ${a('س')}: свистит, как «с». ${a('ش')} шипит, как «ш»: ${a('نَشْر')}.` }] },
+{ id: 'Д3', sec: 'Д', les: 8, pg: 78, t: 'ch', ot: 'ru', lead: 'Послушай. «ال» солнечная или лунная?',
+  how: `Послушай. «Ль» слышно хорошо (${a('لْ')} с сукуном) — 🌙 лунная. «Ль» не слышно, а следующая буква звучит дважды (шадда) — ☀️ солнечная.`, v: [
+  { au: '8/s1_13', s: 'الصَّلَاةُ', o: ['☀️ солнечная', '🌙 лунная'], ex: `В ${a('الصَّلَاةُ')} «ль» не слышно, ${a('ص')} звучит дважды (шадда). Это ☀️.` }] },
+{ id: 'Д4', sec: 'Д', les: 8, pg: 81, t: 'ch', ot: 'yn', lead: 'Прочитай текст. Это верно?',
+  how: 'Сначала прочитай текст. Потом прочитай фразу под ним и найди в тексте, где об этом сказано. Так и написано — ✓, написано по-другому — ✗.',
+  tx: [['s1', 'اِسْمِي عَلِيٌّ،'], ['s2', 'أَزُورُ عَمِّي فِي بَيْتِهِ يَوْمَ الْأَحَدِ.'], ['s3', 'عَمِّي طَوِيلٌ، وَأَنَا قَصِيرٌ.']], v: [
+  { s: 'يَزُورُ عَلِيٌّ عَمَّهُ يَوْمَ الْجُمُعَةِ.', o: ['✗', '✓'], hl: 's2', ex: `Неверно. Али навещает дядю ${a('يَوْمَ الْأَحَدِ')} — в воскресенье, а не в пятницу.` }] },
+];
+
+const ASSET={"8/a_khala":"../a/8/a_khala.mp3?h=c4d09aae","8/w_khala":"../a/8/w_khala.jpg?h=ed9d6af8","8/w_khal":"../a/8/w_khal.jpg?h=592a7ad0","7/w_jadda":"../a/7/w_jadda.jpg?h=3023161c","2/d_9":"../a/2/d_9.mp3?h=28dc20bb","7/a_maa":"../a/7/a_maa.mp3?h=b0f43e48","2/a_thamin":"../a/2/a_thamin.mp3?h=41d31054","1/w_ahlan":"../a/1/w_ahlan.jpg?h=b1aaf6f5","8/w_usbu":"../a/8/w_usbu.jpg?h=5b722264","6/w_yuti":"../a/6/w_yuti.jpg?h=cad790ec","8/w_yazur":"../a/8/w_yazur.jpg?h=c8e0bc2c","2/d_3":"../a/2/d_3.mp3?h=0574d20e","2/d_1":"../a/2/d_1.mp3?h=e4c44804","8/d_1":"../a/8/d_1.mp3?h=eec6da9e","5/s2_15":"../a/5/s2_15.mp3?h=06a483b4","5/s2_14":"../a/5/s2_14.mp3?h=df5387ec","8/s1_13":"../a/8/s1_13.mp3?h=61bbac65"};
+</script>
+<script>
+// ===== Пробный экзамен по книге 2. Данные: PROBA, PROBA_SEC, ASSET. Вид экрана и виды вопросов — как в src/ekzamen.html (скопированы оттуда) =====
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
+const h=s=>{const t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const DIG='٠١٢٣٤٥٦٧٨٩',an=n=>String(n).replace(/\d/g,d=>DIG[d]);
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
+const src=k=>ASSET[k]||'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- мягкие звуки (Web Audio, без файлов), выключатель общий с книгой: localStorage.knSfx ----------
+const FX=(()=>{let C=null;const on=()=>{try{return localStorage.getItem('knSfx')!=='0'}catch(e){return true}};
+ const ctx=()=>{if(!C){try{C=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(C&&C.state==='suspended')C.resume();return C};
+ const tone=(f,t0,d,v,type)=>{const c=ctx();if(!c||!on())return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
+  const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)};
+ return{tap(){tone(660,0,.06,.025,'triangle')},ok(){tone(784,0,.35,.05);tone(1175,.09,.45,.04)},bad(){tone(220,0,.28,.04,'triangle')},
+  done(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.5,.045))},unlock:ctx}})();
+// ---------- звук ----------
+const au=new Audio();au.preload='auto';let glow=null;
+function play(k,el){if(glow)glow.classList.remove('on');au.pause();if(!k)return;au.src=src(k);glow=el||null;if(el)el.classList.add('on');
+ const end=()=>{if(el)el.classList.remove('on');au.onended=au.onerror=null};au.onended=end;au.onerror=end;au.play().catch(end)}
+const plBtn=(k,sm)=>{const b=h(`<button class="pl${sm?' sm':''}" aria-label="Слушать">${PLAY}</button>`);b.onclick=e=>{e.stopPropagation();play(k,b)};return b};
+// ---------- виды вопросов: b — куда рисовать, ans — сохранённый ответ, set — записать ответ, pr — режим тренировки (сразу ✓/✕) ----------
+function prompt(b,q,v,auto){
+ if(v.r)b.append(h(`<div class="ru">${v.r}</div>`));
+ if(q.tx)b.append(h(`<div class="htx ar">${q.tx.map(([id,t])=>`<span data-s="${id}">${t}</span>`).join(' ')}</div>`));
+ if(v.s)b.append(h(`<div class="sent ar">${v.s.replace('___','<u>&nbsp;</u>')}</div>`));
+ if(v.au){const p=plBtn(v.au);b.append(p);if(auto!==false)setTimeout(()=>play(v.au,p),300)}}
+const optTxt=(q,v,j)=>q.t==='pic'?`<img src="${src(v.o[j])}" alt="">`:v.o[j];
+function choiceQ(b,qi,q,v,ans,set,pr){prompt(b,q,v);
+ const ord=pr?shuffle(v.o.map((_,j)=>j)):S.sh[qi];const isAr=q.ot==='ar'||q.ot==='yn';const long=isAr&&v.o.some(t=>t.length>16);
+ const g=h(`<div class="opts${q.t==='pic'?' c3':v.o.length===2&&!long?'':' c1'}"></div>`);
+ const els=ord.map(j=>{const e=h(`<button class="o${q.t==='pic'?' pic':isAr?' ar'+(long?' long':''):''}"${q.ot==='yn'?' style="font-size:34px"':''}>${optTxt(q,v,j)}</button>`);e.dataset.j=j;g.append(e);return e});b.append(g);
+ if(ans!=null&&!pr)els.forEach(e=>e.classList.toggle('sel',+e.dataset.j===ans));
+ els.forEach(e=>e.onclick=()=>{const j=+e.dataset.j;if(pr){if(g.dataset.done)return;g.dataset.done=1;pr(j===0,e,els);return}
+  FX.tap();els.forEach(x=>x.classList.toggle('sel',x===e));set(j)})}
+const Q={pic:choiceQ,ch:choiceQ,
+ match(b,qi,q,v,ans,set,pr){const n=v.m.length,sh=pr?{l:shuffle([...Array(n).keys()]),r:shuffle([...Array(n).keys()])}:S.sh[qi];
+  const COL=['#2f9a45','#e79b00','#2f80d1','#c0457d'];let a=ans?{...ans}:{},cur=null;
+  const g=h('<div class="mt"></div>');b.append(g);
+  const L=sh.l.map((j,r)=>{const e=h(`<button class="o ar">${v.m[j][0]}</button>`);e.style.gridColumn=2;e.style.gridRow=r+1;e.dataset.j=j;g.append(e);return e});
+  const Rr=sh.r.map((j,r)=>{const t=v.m[j][1];const e=h(`<button class="o ${q.rt==='pic'?'pic':q.rt==='ru'?'ru':'ar'}">${q.rt==='pic'?`<img src="${src(t)}" alt="">`:t}</button>`);e.style.gridColumn=1;e.style.gridRow=r+1;e.dataset.j=j;g.append(e);return e});
+  b.append(h(`<div class="mhint">Нажми слово, потом его пару. Нажми ещё раз, чтобы отменить.</div>`));
+  const draw=()=>{[...L,...Rr].forEach(e=>{e.querySelector('.pn')?.remove();e.style.boxShadow='';e.classList.remove('cur')});
+   let c=0;L.forEach(e=>{const j=+e.dataset.j;if(a[j]!=null){const col=COL[c++%4];const r=Rr.find(x=>+x.dataset.j===a[j]);
+    [e,r].forEach(x=>{x.style.boxShadow=`0 0 0 3px ${col},0 0 14px ${col}55`;x.append(h(`<span class="pn" style="background:${col}">${c}</span>`))})}});
+   if(cur)cur.classList.add('cur')};
+  const full=()=>Object.keys(a).length===n;
+  const tapL=e=>{const j=+e.dataset.j;FX.tap();if(a[j]!=null){delete a[j];cur=null}else cur=cur===e?null:e;draw();if(!pr)set(full()?{...a}:null)};
+  const tapR=e=>{const k=+e.dataset.j;const owner=Object.keys(a).find(j=>a[j]===k);FX.tap();
+   if(owner!=null&&!cur){delete a[owner];draw();if(!pr)set(full()?{...a}:null);return}
+   if(!cur){e.animate&&e.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250});return}
+   if(owner!=null)delete a[owner];a[+cur.dataset.j]=k;cur=null;draw();
+   if(pr){if(full()){const ok=v.m.filter((_,j)=>a[j]===j).length>=n-2;pr(ok,null,null,a)}}else set(full()?{...a}:null)};
+  L.forEach(e=>e.onclick=()=>tapL(e));Rr.forEach(e=>e.onclick=()=>tapR(e));draw();
+  return{lock(){[...L,...Rr].forEach(e=>e.onclick=null)},show(){L.forEach(e=>{const j=+e.dataset.j;const r=Rr.find(x=>+x.dataset.j===a[j]);const ok=a[j]===j;[e,r].forEach(x=>x&&x.classList.add(ok?'ok':'bad'))})}}},
+ build(b,qi,q,v,ans,set,pr){b.append(h(`<div class="ru">${v.ru}</div>`));
+  const ord=pr?shuffle(v.w.map((_,j)=>j)):S.sh[qi];let a=ans?[...ans]:[];
+  const line=h('<div class="line ar"></div>'),ch=h('<div class="chips"></div>');b.append(line,ch);
+  const draw=()=>{line.innerHTML='';ch.innerHTML='';a.forEach((j,i)=>{const c=h(`<button class="chip ar in">${v.w[j]}</button>`);c.onclick=()=>{FX.tap();a.splice(i,1);draw();upd()};line.append(c)});
+   ord.filter(j=>!a.includes(j)).forEach(j=>{const c=h(`<button class="chip ar">${v.w[j]}</button>`);c.onclick=()=>{FX.tap();a.push(j);draw();upd()};ch.append(c)})};
+  const upd=()=>{const full=a.length===v.w.length;if(pr){if(full)pr(a.every((x,j)=>v.w[x]===v.w[j]),null,null,a)}else set(full?[...a]:null)};
+  b.append(h('<div class="mhint">Нажимай слова по порядку. Нажми слово в строке, чтобы убрать.</div>'));draw();
+  return{lock(){line.querySelectorAll('button').forEach(e=>e.onclick=null);ch.querySelectorAll('button').forEach(e=>e.onclick=null)}}}};
+// ---------- пробный экзамен: проходим вместе на уроке (Zoom). Без таймера, без ограничения попыток, сразу ✓ / ✕, объяснение и подсказка «Как решать». Ничего не сохраняется ----------
+const N=PROBA.length,first={};let cur=0;
+const V=qi=>PROBA[qi].v[0];
+function head(){return `<div class="hd"><div class="top"><div class="badge">🏆</div><div class="tt"><div class="ar">اِخْتِبَارٌ</div><small>Пробный экзамен · книга 2</small><span class="rtag">🧪 Пробуем вместе</span></div></div></div>`}
+function startScreen(){window.scrollTo(0,0);
+ app.innerHTML=head()+`<div class="card"><div class="stats"><div class="stat"><b>${N}</b><span>видов вопросов</span></div><div class="stat"><b>∞</b><span>попыток</span></div><div class="stat"><b>0</b><span>баллов, не считаем</span></div></div>
+ <ul class="rules"><li><i>🧪</i><span>Это проба. Смотрим, какие вопросы будут на экзамене и как их решать. Слова здесь другие.</span></li>
+ <li><i>💡</i><span>Над каждым вопросом — подсказка «Как решать».</span></li>
+ <li><i>✓</i><span>Ответ проверяется сразу. Ошибся — читаем объяснение и пробуем ещё раз.</span></li>
+ <li><i>⏱</i><span>Времени не считаем. На экзамене будет 40 минут.</span></li></ul>
+ <button class="btn gold" id="go">Начать ▶</button></div>`;
+ $('#go').onclick=()=>{FX.unlock();cur=0;ask()}}
+function ask(){const q=PROBA[cur],v=V(cur);window.scrollTo(0,0);au.pause();
+ app.innerHTML=`<div class="bar"><div class="brow"><div class="sec"><b>${q.sec}</b>${PROBA_SEC[q.sec]}</div><div class="num">${cur+1} / ${N}</div><div class="tm pt">🧪 проба</div></div>
+  <div class="prog">${PROBA.map((_,i)=>`<i class="${i<cur?'d':i===cur?'n':''}"></i>`).join('')}</div></div>
+  <div class="qcard"><div class="lead">${v.lead||q.lead}</div><div class="how"><b>💡 Как решать</b>${q.how}</div><div id="body"></div><div id="fb"></div></div>
+  <div class="foot"><div class="nav"><button class="btn wht" id="pv"${cur?'':' disabled'}>‹</button><button class="btn wht" id="rt" style="display:none">↺ Ещё раз</button><button class="btn dark" id="nx">${cur+1<N?'Дальше ›':'Готово ✓'}</button></div></div>`;
+ const b=$('#body');let ctl=null;
+ const after=(ok,el,els)=>{FX[ok?'ok':'bad']();if(first[cur]==null)first[cur]=ok;
+  if(els){el.classList.add(ok?'ok':'bad');if(!ok)els.filter(x=>+x.dataset.j===0).forEach(x=>x.classList.add('ok'));els.forEach(x=>{if(!x.classList.contains('ok')&&!x.classList.contains('bad'))x.classList.add('dim')})}
+  if(ctl&&ctl.lock)ctl.lock();if(ctl&&ctl.show)ctl.show();
+  if(q.tx&&v.hl)b.querySelector(`[data-s="${v.hl}"]`)?.classList.add('hl');
+  const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?['Верно! 👏','Молодец! ⭐','Получилось! ✓'][Math.random()*3|0]:'Пока нет. Прочитай объяснение и попробуй ещё раз')+
+   (q.t==='build'&&!ok?`<div class="ar" style="font-size:26px;margin-top:4px">${v.w.join(' ')}</div>`:'')+(v.ex?`<div class="ex">${v.ex}</div>`:'');
+  const row=h('<div class="erow"></div>');[v.au,v.rau,v.rau2].filter(Boolean).forEach(k=>row.append(plBtn(k,1)));if(row.children.length)fb.append(row);
+  const k=v.au||v.rau;if(k&&(ok||!v.au))setTimeout(()=>play(k),350);
+  $('#rt').style.display=ok?'none':'flex';fb.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ ctl=Q[q.t](b,cur,q,v,null,null,after);
+ $('#pv').onclick=()=>{FX.tap();if(cur){cur--;ask()}};
+ $('#rt').onclick=()=>{FX.tap();ask()};
+ $('#nx').onclick=()=>{FX.tap();au.pause();if(cur+1<N){cur++;ask()}else fin()}}
+function fin(){FX.done();window.scrollTo(0,0);au.pause();const ok=Object.values(first).filter(Boolean).length;
+ app.innerHTML=`<div class="res"><div class="rtop"><div class="badge">🌟</div><div class="rnm"><b>Проба пройдена!</b><small>Пробный экзамен · книга 2</small></div><div class="att re">🧪 проба</div></div>
+ <div class="rmid"><div class="lvl"><span class="ar">أَحْسَنْتُمْ!</span><span>Теперь вы знаете все виды вопросов</span><small class="vr">с первой попытки: ${ok} из ${N}</small></div></div></div>
+ <div class="rbox"><div class="rh"><span>Виды вопросов на экзамене</span><span>с 1-й попытки</span></div>
+ ${PROBA.map((q,i)=>`<button class="krow" data-i="${i}"><b>${q.sec}</b><span class="t">${q.lead}</span><span class="n">${first[i]==null?'—':first[i]?'✓':'↺'}</span></button>`).join('')}</div>
+ <div class="acts"><button class="btn gold" id="again">↺ Пройти ещё раз</button><button class="btn wht" id="home">← В начало</button></div>`;
+ $$('.krow').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;ask()});
+ $('#again').onclick=()=>{for(const k in first)delete first[k];cur=0;ask()};$('#home').onclick=startScreen}
+startScreen();
+</script></body></html>

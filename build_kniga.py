@@ -127,9 +127,29 @@ if os.path.exists(f'{root}/lessons/ekzamen/data.js'):
             esrc.replace('/*TITLE*/', title, 1).replace('/*META*/', og(title, desc, f'{name}.html', f'{name}.jpg'), 1).replace('/*DATA*/', data, 1))
         print(f'docs/kniga/{name}.html')
     EKZ = 1
+# ---------- пробный экзамен для урока (Zoom): lessons/proba/data.js + src/proba.html -> docs/kniga/proba.html ----------
+# Превью: node tools/make_kniga_previews.js -> docs/kniga/proba.jpg. Ссылка — только в учительском окне «🔗 Домашки» на главной.
+PROBA = None
+if os.path.exists(f'{root}/lessons/proba/data.js'):
+    pd = open(f'{root}/lessons/proba/data.js', encoding='utf-8').read()
+    prefs = json.loads(subprocess.run(['node', '-e', pd + ";const r=new Set();PROBA.forEach(q=>q.v.forEach(v=>{['au','rau','rau2'].forEach(k=>v[k]&&r.add(v[k]));(v.o||[]).forEach(o=>/^\\d+\\//.test(o)&&r.add(o));(v.m||[]).forEach(p=>/^\\d+\\//.test(p[1])&&r.add(p[1]))}));console.log(JSON.stringify({r:[...r],n:PROBA.length}))"],
+                                  capture_output=True, text=True, check=True).stdout)
+    AL, PA = {}, {}
+    for r in prefs['r']:
+        n, f = r.split('/')
+        if n not in AL: AL[n] = assets(f'{root}/lessons/urok{n}', int(n))
+        if f not in AL[n]: raise SystemExit(f'пробный экзамен: нет файла {r}')
+        PA[r] = AL[n][f]
+    title = 'Пробный экзамен · книга 2 · اِخْتِبَارٌ'
+    data = '\n'.join([pd, 'const ASSET=' + json.dumps(PA, ensure_ascii=False, separators=(',', ':')) + ';'])
+    open(f'{root}/docs/kniga/proba.html', 'w', encoding='utf-8').write(
+        open(f'{root}/src/proba.html', encoding='utf-8').read().replace('/*TITLE*/', title, 1)
+        .replace('/*META*/', og(title, f'Пробуем вместе · {prefs["n"]} видов вопросов · без таймера', 'proba.html', 'proba.jpg'), 1).replace('/*DATA*/', data, 1))
+    print('docs/kniga/proba.html')
+    PROBA = 1
 g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
 J = lambda o: json.dumps({str(k): v for k, v in o.items()}, ensure_ascii=False, separators=(',', ':'))
 g = g.replace('/*META*/', og('Живая книга · «العربية بين يدي أولادنا» · книга 2', 'Все уроки книги 2: слушай, смотри, читай', '', 'index.jpg'), 1)
-g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))},REV={json.dumps(REV, ensure_ascii=False)},EKZON={1 if EKZ else 0};')
+g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))},REV={json.dumps(REV, ensure_ascii=False)},EKZON={1 if EKZ else 0},PROBAON={1 if PROBA else 0};')
 open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8').write(g)
 print('docs/kniga/index.html', list(KN), list(SCENE), list(HWP))

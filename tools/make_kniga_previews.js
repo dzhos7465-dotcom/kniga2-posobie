@@ -100,7 +100,7 @@ ${re ? `<div style="position:absolute;left:0;top:40px;padding:14px 34px 14px 60p
 ${re ? '' : `<div style="font:900 30px/1.25 Nunito;color:#fff">Живая книга<br><span style="opacity:.8">Книга 2 · уроки 1–8</span></div>`}
 <div class="ar wh" style="font-size:118px;line-height:1.35;text-align:left;margin-top:${re ? 0 : 8}px">اِخْتِبَارٌ</div>
 <div style="font:900 44px/1.2 Nunito;color:#fff">${pr ? 'Пробный экзамен' : re ? 'Пересдача экзамена' : 'Экзамен по книге 2'}</div>
-<div style="font:900 30px/1.2 Nunito;color:#d9f3cc;margin-top:8px">${pr ? `${PR.n} видов вопросов · без таймера` : `${EK.n} вопросов · ${EK.min} минут`}</div>
+<div style="font:900 30px/1.2 Nunito;color:#d9f3cc;margin-top:8px">${pr ? `${PR.n} видов вопросов · 3 варианта` : `${EK.n} вопросов · ${EK.min} минут`}</div>
 <div class="btn gold" style="margin-top:26px">▶ ${pr ? 'Пробуем вместе' : re ? 'Начать пересдачу' : 'Начать экзамен'}</div></div>`);
 (async () => {
   const br = await chromium.launch(), p = await br.newPage({ viewport: { width: 1200, height: 630 } });

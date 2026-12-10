@@ -144,7 +144,7 @@ if os.path.exists(f'{root}/lessons/proba/data.js'):
     data = '\n'.join([pd, 'const ASSET=' + json.dumps(PA, ensure_ascii=False, separators=(',', ':')) + ';'])
     open(f'{root}/docs/kniga/proba.html', 'w', encoding='utf-8').write(
         open(f'{root}/src/proba.html', encoding='utf-8').read().replace('/*TITLE*/', title, 1)
-        .replace('/*META*/', og(title, f'Пробуем вместе · {prefs["n"]} видов вопросов · без таймера', 'proba.html', 'proba.jpg'), 1).replace('/*DATA*/', data, 1))
+        .replace('/*META*/', og(title, f'Пробуем вместе · {prefs["n"]} видов вопросов · 3 варианта', 'proba.html', 'proba.jpg'), 1).replace('/*DATA*/', data, 1))
     print('docs/kniga/proba.html')
     PROBA = 1
 g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
